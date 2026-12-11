@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federica Mascolo · field notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+
+<!-- Data: copied verbatim from prototypes/data.js so this file works on its own -->
+<script>
+// Shared data for all prototypes. It comes from the CV, Google Scholar and the owner's own answers.
+// Dates are decimal years: m(2020, 4) means April 2020.
+// Fields marked "estimate" or "guess" are approximate, and the page must say so where they are shown.
+
+const m = (y, mo) => y + (mo - 1) / 12;
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+
+window.CAREER = {
+  person: {
+    name: 'Federica Mascolo',
+    roleNow: 'Data scientist at SWISS (Lufthansa Group), from January 2027',
+    background: 'PhD economist (University of St. Gallen): causal inference, causal machine learning, microeconometrics',
+    contactEmail: 'federica.mascolo@unisg.ch', // the ONLY personal detail allowed on the site
+    links: { scholar: 'https://scholar.google.com/citations?user=HNkJbvAAAAAJ' },
+    interests: ['hiking', 'traveling', 'cooking', 'gardening'],
+  },
+
+  // The main activity at each moment, contiguous in time.
+  // dsShare = share of working time spent on data science / ML, from 0 to 1.
+  // These are the owner's own rough estimates (confirmed by her), except the SWISS value, which is a guess.
+  periods: [
+    {a: m(2014, 9),  b: m(2017, 9),  dsShare: 0.00, kind: 'study', title: 'BSc Economics', org: 'University of Bologna', when: 'Sep 2014 – Jul 2017', city: 'Bologna', note: 'Final grade 109/110'},
+    {a: m(2017, 9),  b: m(2019, 5),  dsShare: 0.15, kind: 'study', title: 'MSc Economics', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna', note: '110/110 cum laude; exchange at VU Amsterdam, Sep–Dec 2018'},
+    {a: m(2019, 5),  b: m(2019, 10), dsShare: 0.70, kind: 'work',  title: 'Research assistant', org: 'University of Bologna', when: 'May – Sep 2019', city: 'Bologna', note: 'Built end-to-end machine-learning pipelines on student administrative data to predict and reduce dropout'},
+    {a: m(2019, 10), b: m(2020, 1),  dsShare: 0.15, kind: 'study', title: 'MSc Economics (final term)', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna', note: '110/110 cum laude'},
+    {a: m(2020, 1),  b: m(2020, 4),  dsShare: 0.10, kind: 'work',  title: 'Teaching: Intermediate Macroeconomics (Master)', org: 'Johns Hopkins SAIS', when: 'Jan – Mar 2020', city: 'Bologna'},
+    {a: m(2020, 4),  b: m(2021, 4),  dsShare: 0.80, kind: 'work',  title: 'Trainee, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr 2020 – Mar 2021', city: 'Frankfurt', note: 'Automated validation and update pipelines for loan-level data (PySpark, SQL); cleaned and maintained firm-level data (Orbis)'},
+    {a: m(2021, 4),  b: m(2022, 1),  dsShare: 0.60, kind: 'work',  title: 'Research analyst, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr – Dec 2021', city: 'Frankfurt', note: 'Quality of ECB microdata on banks, firms and loans; analysis and charts for Governing Council reports and press conferences; research on loan guarantees'},
+    {a: m(2022, 1),  b: m(2022, 3),  dsShare: 0.85, kind: 'work',  title: 'External consultant, Economics Department', org: 'OECD', when: 'Jan – Feb 2022', note: 'Text-analysis tool that classifies OECD macro-policy abstracts into policy categories'},
+    {a: m(2022, 3),  b: m(2024, 6),  dsShare: 0.50, kind: 'both',  title: 'PhD in Economics and Econometrics', org: 'University of St. Gallen (Swiss Institute for Empirical Economic Research)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal machine learning on Swiss unemployment microdata (SECO, BFS): heterogeneous effects of labour-market programmes, turned into targeting rules'},
+    {a: m(2024, 6),  b: m(2024, 10), dsShare: 0.50, kind: 'work',  title: 'PhD internship', org: 'European Bank for Reconstruction and Development', when: 'Jun – Sep 2024', city: 'London', note: 'Firm-level data on 1.8 million firms (Orbis); contributed to the Transition Report on industrial policies and firms'},
+    {a: m(2024, 10), b: m(2027, 1),  dsShare: 0.50, kind: 'both',  title: 'PhD in Economics and Econometrics', org: 'University of St. Gallen (Swiss Institute for Empirical Economic Research)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal machine learning on Swiss unemployment microdata (SECO, BFS): heterogeneous effects of labour-market programmes, turned into targeting rules'},
+    {a: m(2027, 1),  b: 2028,        dsShare: 0.80, kind: 'work',  future: true, dsShareIsGuess: true, title: 'Data scientist', org: 'SWISS (Lufthansa Group)', when: 'from January 2027', city: 'Zürich', note: 'The next chapter'},
+  ],
+
+  // Lanes for an overview: what she studied, and where she worked.
+  studies: [
+    {a: m(2014, 9), b: m(2017, 8), label: 'BSc Economics', short: 'BSc', place: 'Bologna'},
+    {a: m(2017, 9), b: m(2020, 1), label: 'MSc Economics', short: 'MSc', place: 'Bologna'},
+    {a: m(2018, 9), b: m(2019, 1), label: 'Exchange semester', short: 'exchange', place: 'Amsterdam'},
+    {a: m(2022, 2), b: m(2027, 1), label: 'PhD Economics & Econometrics', short: 'PhD', place: 'St. Gallen'},
+  ],
+  jobs: [
+    {a: m(2019, 5), b: m(2019, 10), label: 'Research assistant', short: 'RA', org: 'University of Bologna'},
+    {a: m(2020, 1), b: m(2020, 4),  label: 'Teaching macro', short: 'SAIS', org: 'Johns Hopkins SAIS'},
+    {a: m(2020, 4), b: m(2022, 1),  label: 'Monetary Policy Data Center', short: 'ECB', org: 'European Central Bank'},
+    {a: m(2022, 1), b: m(2022, 3),  label: 'External consultant', short: 'OECD', org: 'OECD'},
+    {a: m(2024, 6), b: m(2024, 10), label: 'PhD internship', short: 'EBRD', org: 'EBRD'},
+    {a: m(2027, 1), b: 2028,        label: 'Data scientist', short: 'SWISS', org: 'SWISS (Lufthansa Group)', future: true},
+  ],
+
+  // Cities where she lived. Amsterdam and London were temporary.
+  moves: [
+    {t: m(2014, 9),  city: 'Bologna'},
+    {t: m(2018, 9),  city: 'Amsterdam', temporary: true},
+    {t: m(2019, 1),  city: 'Bologna'},
+    {t: m(2020, 4),  city: 'Frankfurt'},
+    {t: m(2022, 2),  city: 'Zürich'},
+    {t: m(2024, 6),  city: 'London', temporary: true},
+    {t: m(2024, 10), city: 'Zürich'},
+  ],
+
+  // Research outputs. Only the published and preprint entries are on Google Scholar.
+  // More papers in progress will be added later; leave room in the design for them.
+  papers: [
+    {t: m(2021, 11), status: 'working paper', title: 'Loan guarantees and credit-risk reallocation', titleIsPlaceholder: true, venue: 'ECB working paper', authors: 'F. Mascolo et al.', field: 'econ'},
+    {t: m(2024, 7),  status: 'published', title: 'Enabling decision making with the modified causal forest: Policy trees for treatment assignment', authors: 'H. Bodory, F. Mascolo, M. Lechner', venue: 'Algorithms 17 (7), 318, 2024', field: 'mix'},
+    {t: m(2024, 10), status: 'preprint', title: 'From average effects to targeted assignment: a causal machine learning analysis of Swiss active labor market policies', authors: 'F. Mascolo, N. Bearth, F. Muny, M. Lechner, J. Mareckova', venue: 'arXiv:2410.23322', url: 'https://arxiv.org/abs/2410.23322', field: 'mix'},
+    {t: m(2024, 11), status: 'report', title: 'Transition Report: industrial policies and firms (contribution)', authors: 'EBRD', venue: 'EBRD Transition Report 2024', field: 'econ'},
+  ],
+  // Things she built (data-science side).
+  projects: [
+    {t: m(2019, 8),  title: 'ML pipeline predicting student dropout', org: 'University of Bologna'},
+    {t: m(2020, 9),  title: 'Automated validation pipelines for loan-level data (PySpark, SQL)', org: 'ECB'},
+    {t: m(2021, 7),  title: 'Analysis and charts for ECB Governing Council reports and press conferences', org: 'ECB'},
+    {t: m(2022, 2),  title: 'Text classifier for OECD macro-policy documents', org: 'OECD'},
+  ],
+
+  teaching: [
+    {course: 'Intermediate Macroeconomics (Master)', org: 'Johns Hopkins SAIS', years: [2020], field: 'econ'},
+    {course: 'Predictive Econometrics (MSc): machine-learning methods and model evaluation', org: 'University of St. Gallen', years: [2023, 2024, 2025, 2026], field: 'ds'},
+    {course: 'Data Handling (BSc): APIs, data cleaning, data manipulation', org: 'University of St. Gallen', years: [2024, 2025, 2026], field: 'ds'},
+    {course: 'Microeconomics (BSc)', org: 'University of St. Gallen', years: [2024], field: 'econ'},
+    {course: 'Econometrics (BSc): linear regression, causal inference, empirical methods', org: 'University of St. Gallen', years: [2026], field: 'econ'},
+  ],
+
+  volunteering: [
+    {years: range(2019, 2022), title: 'Poliferie', note: 'Higher-education outreach to students across Italy; designed and analysed pre/post surveys'},
+    {years: [2026, 2027], title: 'Women in Data Science, Zurich', note: 'Vice President; curates speakers for conferences and workshops on data science and AI'},
+  ],
+
+  // Tools and methods by year. field: econ | ds | mix (causal ML is where the two meet).
+  // She confirmed that programming tools started in 2020. The exact end years are my guesses.
+  tools: [
+    {id: 'theory',  label: 'economic theory',  field: 'econ', years: [...range(2014, 2020), 2024]},
+    {id: 'metrics', label: 'econometrics',     field: 'econ', years: range(2015, 2026)},
+    {id: 'policy',  label: 'policy analysis',  field: 'econ', years: range(2021, 2026)},
+    {id: 'stata',   label: 'Stata',            field: 'econ', years: range(2020, 2026)},
+    {id: 'cml',     label: 'causal ML',        field: 'mix',  years: range(2022, 2026)},
+    {id: 'ml',      label: 'machine learning', field: 'ds',   years: [2019, ...range(2022, 2027)]},
+    {id: 'python',  label: 'Python',           field: 'ds',   years: range(2020, 2027)},
+    {id: 'r',       label: 'R',                field: 'ds',   years: range(2020, 2026)},
+    {id: 'sql',     label: 'SQL',              field: 'ds',   years: [2020, 2021, 2027]},
+    {id: 'pyspark', label: 'PySpark',          field: 'ds',   years: [2020, 2021]},
+    {id: 'text',    label: 'text analysis',    field: 'ds',   years: [2022]},
+  ],
+
+  languages: ['Italian (native)', 'English (proficient)', 'German (basic)'],
+};
+</script>
+
+<style>
+  /* Palette validated with dataviz/validate_palette.js on #faf7f0 (light, all pairs): ALL CHECKS PASS */
+  :root {
+    color-scheme: light;
+    --paper: #faf7f0;
+    --ink: #24221d;        /* primary ink, 14.9:1 */
+    --ink-2: #6a655b;      /* secondary ink, 5.4:1 */
+    --rule: #e8e2d4;       /* hairline grid */
+    --rule-2: #d3cab8;     /* axis / midline */
+    --econ: #b4502a;       /* economics */
+    --ds: #2a6bb0;         /* data science */
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--serif); font-size: 19px; line-height: 1.55;
+    font-optical-sizing: auto; text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration-color: var(--rule-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .hand { font-family: var(--hand); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 84px 40px 120px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 48px; align-items: start; }
+  .full { grid-column: 1 / -1; }
+  p { margin: 0 0 14px; max-width: 36em; }
+
+  /* margin notes (handwritten) */
+  .side { font-family: var(--hand); font-size: 21px; line-height: 1.15; color: var(--ink-2); padding-top: 6px; }
+  .side p { margin: 0 0 10px; }
+  .side .arrow { display: inline-block; margin-right: 4px; }
+
+  /* header */
+  .top h1 { font-weight: 400; font-size: 58px; line-height: 1.02; letter-spacing: -0.012em; margin: 0 0 18px; }
+  .intro { font-size: 23px; line-height: 1.45; margin: 0 0 14px; max-width: 30em; }
+  .facts { font-size: 16.5px; color: var(--ink-2); margin: 0; max-width: 40em; }
+  .facts span + span::before { content: '·'; margin: 0 .5em; color: var(--rule-2); }
+
+  /* sections */
+  .sec { margin-top: 92px; }
+  h2 { font-weight: 400; font-style: italic; font-size: 32px; line-height: 1.15; margin: 0 0 14px; }
+  h2 .n { font-family: var(--hand); font-style: normal; font-size: 24px; color: var(--ink-2); margin-right: 10px; }
+  .lede { font-size: 19px; }
+
+  /* key */
+  .key { margin: 34px 0 30px; padding: 16px 0 18px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .key-h { font-family: var(--hand); font-weight: 600; font-size: 27px; margin: 0 0 12px; display: inline-block; position: relative; }
+  .key-h svg { position: absolute; left: -2px; bottom: -6px; }
+  .key-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 30px; }
+  .key-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: start; font-family: var(--hand); font-size: 19.5px; line-height: 1.1; }
+  .key-list li.wide { grid-column: span 2; }
+  .key-list > li > svg { display: block; }
+  .key-hint { font-family: var(--hand); font-size: 19.5px; color: var(--ink-2); margin: 14px 0 0; max-width: none; }
+  .im { display: inline-block; vertical-align: -1px; margin: 0 1px; }
+
+  /* the path figure */
+  .path-row { margin-top: 8px; }
+  .path-plot { min-width: 0; }
+  .path-svg { display: block; overflow: visible; touch-action: manipulation; }
+  .path-svg text { font-family: var(--serif); }
+  .path-svg .t-hand, .path-svg .t-pole, .path-svg .t-city, .path-svg .t-ann { font-family: var(--hand); }
+  .t-pole { fill: var(--ink); font-size: 19px; }
+  .t-hand { fill: var(--ink-2); font-size: 17px; }
+  .t-ann { fill: var(--ink-2); font-size: 18px; }
+  .t-city { fill: var(--ink-2); font-size: 16px; }
+  .t-temp { font-size: 15px; }
+  .t-tick { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .t-year { fill: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .t-lab { fill: var(--ink); font-size: 14px; }
+  .gl-line { stroke: var(--rule); stroke-width: 1; }
+  .midline { stroke: var(--rule-2); stroke-width: 1; }
+  .rail { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+  .rail-econ { stroke: var(--econ); }
+  .rail-ds { stroke: var(--ds); }
+  .future-band { fill: var(--ink); opacity: .035; }
+  .thread { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .thread-future { stroke-dasharray: 5 4.5; }
+  .thread-hi { fill: none; stroke: var(--ink); stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+  .wash { fill: var(--ink); opacity: .055; }
+  .knot { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+  .brace { fill: none; stroke: var(--ink-2); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .chap { outline: none; cursor: pointer; }
+  .chap .hit { fill: transparent; }
+  .chap:focus-visible .hit { stroke: var(--ink); stroke-width: 1.3; }
+  .has-active .thread-base { opacity: .25; }
+  .has-active .out:not(.on), .has-active .t-lab:not(.on), .has-active .knot:not(.on) { opacity: .28; }
+  .t-lab.on { font-weight: 600; }
+
+  .path-notes { position: relative; }
+  .hn { position: absolute; left: 0; right: 0; margin: 0; padding-left: 16px; font-family: var(--hand); font-size: 19.5px; line-height: 1.1; color: var(--ink-2); cursor: pointer; }
+  .hn::before { content: ''; position: absolute; left: 0; top: .6em; width: 9px; height: 1px; background: var(--ink-2); }
+  .hn-yr { color: var(--ink); font-weight: 700; }
+  .hn-head { cursor: default; color: var(--ink-2); }
+  .hn-head::before { display: none; }
+  .has-active .hn:not(.on):not(.hn-head) { opacity: .35; }
+  .hn.on { color: var(--ink); }
+  .hn.under { opacity: .06 !important; pointer-events: none; }
+
+  .card { position: absolute; left: 0; right: 0; z-index: 2; background: var(--paper); border-left: 2px solid var(--ink); padding: 8px 0 10px 16px; font-size: 15.5px; line-height: 1.42; box-shadow: 0 0 0 8px var(--paper); }
+  .card[hidden], .sheet[hidden] { display: none; }
+  .card-when { color: var(--ink-2); font-size: 14px; margin: 0 0 2px; font-variant-numeric: tabular-nums; }
+  .card-title { font-size: 18px; font-weight: 500; line-height: 1.25; margin: 0; }
+  .card-org { font-style: italic; margin: 0 0 8px; color: var(--ink); }
+  .card-note { margin: 0 0 8px; }
+  .card-share { margin: 0 0 8px; }
+  .card-share em { color: var(--ink-2); }
+  .card-outs { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--rule); }
+  .card-outs li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; margin: 0 0 5px; font-size: 14.5px; line-height: 1.35; }
+  .card-k { font-family: var(--hand); font-size: 17px; color: var(--ink-2); margin-right: 3px; }
+
+  .sheet { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 20; max-height: 56vh; overflow: auto; background: var(--paper); border: 1px solid var(--rule-2); border-radius: 3px; box-shadow: 0 8px 28px rgba(36, 34, 29, .16); padding: 12px 16px 14px; font-size: 15.5px; line-height: 1.42; }
+  .sheet-x { float: right; font: 17px var(--hand); color: var(--ink-2); background: none; border: 0; padding: 4px 6px; margin: -4px -6px 0 8px; cursor: pointer; }
+
+  /* chapter list (the path as text) */
+  .chap-list { margin-top: 34px; }
+  .chap-list summary { cursor: pointer; font-family: var(--hand); font-size: 22px; color: var(--ink); }
+  .chapters { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .chapters li { display: grid; grid-template-columns: 158px minmax(0, 1fr) 150px; gap: 20px; padding: 10px 0 11px; border-bottom: 1px solid var(--rule); font-size: 15.5px; line-height: 1.42; }
+  .chapters .head { color: var(--ink-2); font-size: 13.5px; padding: 8px 0; }
+  .cl-when { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .cl-what strong { font-weight: 500; }
+  .cl-note { display: block; color: var(--ink-2); }
+  .cl-hand { display: block; font-family: var(--hand); font-size: 18.5px; line-height: 1.1; color: var(--ink-2); margin-top: 3px; }
+  .cl-share { font-variant-numeric: tabular-nums; }
+  .cl-share em { color: var(--ink-2); display: block; font-size: 13.5px; }
+
+  /* tools: small multiples */
+  .tools-wrap { outline: none; margin-top: 18px; }
+  .tools-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
+  .readout { min-height: 3.1em; font-size: 16px; color: var(--ink); margin: 0 0 16px; max-width: none; border-left: 2px solid var(--rule-2); padding: 2px 0 2px 12px; }
+  .readout .muted { color: var(--ink-2); }
+  .readout b { font-weight: 600; }
+  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+  .tg-h { font-weight: 400; font-style: italic; font-size: 20px; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+  .tg-scale { display: block; margin-bottom: 4px; }
+  .tp { padding: 6px 0 2px; border-top: 1px solid var(--rule); transition: opacity .15s; }
+  .tp h4 { font-weight: 400; font-size: 16px; margin: 0; display: flex; align-items: center; gap: 7px; line-height: 1.3; }
+  .tp svg.tp-svg { display: block; }
+  .tp.off { opacity: .3; }
+  .tg-note { font-family: var(--hand); font-size: 20px; line-height: 1.12; color: var(--ink-2); margin: 14px 0 0; }
+  .tools-foot { font-size: 15px; color: var(--ink-2); margin-top: 14px; max-width: 46em; }
+
+  /* research */
+  .papers, .courses, .also-list { list-style: none; margin: 0; padding: 0; }
+  .paper { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .paper:last-child { border-bottom: 1px solid var(--rule); }
+  .paper > svg { display: block; margin-top: 3px; }
+  .p-title { margin: 0 0 3px; font-size: 18.5px; line-height: 1.35; }
+  .p-title em { color: var(--ink); }
+  .p-meta { margin: 0; font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+  .p-meta strong { color: var(--ink); font-weight: 500; }
+  .tag { font-variant-caps: all-small-caps; letter-spacing: .05em; font-size: 16px; }
+  .paper.slot .p-title { font-family: var(--hand); font-size: 21px; color: var(--ink-2); }
+  .scholar { font-size: 16px; margin-top: 14px; }
+
+  /* teaching */
+  .course { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); align-items: start; }
+  .course:last-child { border-bottom: 1px solid var(--rule); }
+  .c-name { margin: 0; font-size: 17.5px; line-height: 1.35; }
+  .c-meta { margin: 2px 0 0; font-size: 15px; color: var(--ink-2); }
+  .c-strip { display: block; }
+
+  /* also */
+  .also-list li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 16.5px; }
+  .also-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .also-list .when { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 8px; }
+  .life { font-family: var(--hand); font-size: 25px; line-height: 1.2; color: var(--ink); margin-top: 22px; max-width: 30em; }
+
+  /* contact */
+  .contact-line { font-size: 26px; line-height: 1.35; }
+  .contact-line a { text-decoration-color: var(--ink-2); }
+
+  footer.foot { margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-2); }
+  footer.foot p { max-width: 52em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .path-svg .out, .path-svg .t-lab, .path-svg .thread-base, .path-svg .knot, .hn { transition: opacity .2s ease; }
+  }
+
+  @media (max-width: 860px) {
+    body { font-size: 18px; }
+    .wrap { padding: 44px 16px 110px; }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .side { margin-top: 10px; padding: 2px 0 2px 12px; border-left: 1.5px solid var(--rule-2); font-size: 20px; }
+    .top h1 { font-size: 42px; }
+    .intro { font-size: 20px; }
+    .sec { margin-top: 64px; }
+    h2 { font-size: 28px; }
+    .key-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .key-list li.wide { grid-column: auto; }
+    .key-list li { font-size: 19px; }
+    .path-notes { display: none; }
+    .chapters li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .chapters .head { display: none; }
+    .cl-share em { display: inline; margin-left: 4px; }
+    .tools { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .readout { min-height: 4.4em; }
+    .course { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .contact-line { font-size: 21px; }
+  }
+  @media (min-width: 861px) { .sheet { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top row">
+    <div>
+      <h1 id="name">Federica Mascolo</h1>
+      <p class="intro">I work where economics and data science meet: causal inference, causal machine learning and microeconometrics.</p>
+      <p class="facts"><span>PhD in economics, University of St.&nbsp;Gallen (finishing December 2026)</span><span>Data scientist at SWISS (Lufthansa Group) from January 2027</span></p>
+    </div>
+    <aside class="side">
+      <p>My path is not a clean switch from one field to the other. It goes back and forth. The line below shows how. <span class="arrow" aria-hidden="true">&darr;</span></p>
+    </aside>
+  </header>
+
+  <!-- 1 · THE PATH -->
+  <section class="sec" id="path" aria-labelledby="path-h">
+    <div class="row">
+      <div>
+        <h2 id="path-h"><span class="n">1</span>The path</h2>
+        <p class="lede">I went out to data science and came back several times: a machine-learning pipeline as a research assistant in 2019, data pipelines at the European Central Bank in 2020–21, a text-analysis tool at the OECD in 2022, with economics in between. The PhD is where the two met, in causal machine learning. SWISS comes next.</p>
+      </div>
+      <aside class="side"><p>Each stretch of the line is a chapter. Point at one, or tab to it, to read its notes.</p></aside>
+    </div>
+
+    <div class="key" aria-labelledby="key-h">
+      <h3 class="key-h" id="key-h">How to read the path<svg width="190" height="8" aria-hidden="true"><path d="M2,5 C40,2 80,7 120,4 S170,3 188,5" fill="none" stroke="#6a655b" stroke-width="1.2" stroke-linecap="round"/></svg></h3>
+      <ul class="key-list" id="keyList"></ul>
+      <p class="key-hint" id="keyHint">Hover, tap or tab onto a stretch of the line and its note opens in the margin. Arrow keys step through the chapters; Esc closes. Everything is also written out in the list under the chart.</p>
+    </div>
+
+    <div class="row path-row">
+      <div class="path-plot" id="pathPlot"></div>
+      <div class="path-notes" id="pathNotes"></div>
+    </div>
+    <p class="sr-only" id="pathSummary"></p>
+
+    <details class="chap-list" open>
+      <summary>The same path, chapter by chapter</summary>
+      <ol class="chapters" id="chapterList"></ol>
+    </details>
+  </section>
+
+  <!-- 2 · TOOLS -->
+  <section class="sec" id="tools-sec" aria-labelledby="tools-h">
+    <div class="row">
+      <div>
+        <h2 id="tools-h"><span class="n">2</span>Tools and methods, year by year</h2>
+        <p class="lede">No skill ratings here, just when I used what. One small panel per tool or method, all on the same 2014–2027 scale; each mark is a year in which I used it.</p>
+      </div>
+      <aside class="side"><p>Programming starts in 2020; that part is certain. Where each run ends is a rough guess.</p></aside>
+    </div>
+    <div class="tools-wrap" id="toolsWrap" tabindex="0" aria-describedby="toolsReadout" aria-label="Tools by year. Use the left and right arrow keys to read one year across all panels.">
+      <p class="readout" id="toolsReadout" aria-live="polite"></p>
+      <div class="tools" id="tools"></div>
+    </div>
+    <p class="tools-foot">Hollow marks in 2027 are what I expect to use at SWISS. Shapes repeat the colours: a round mark is economics, a square is data science, a dot inside a square is both (causal ML).</p>
+  </section>
+
+  <!-- 3 · RESEARCH -->
+  <section class="sec" id="research" aria-labelledby="research-h">
+    <div class="row">
+      <div>
+        <h2 id="research-h"><span class="n">3</span>Research</h2>
+        <p class="lede">I ask who benefits from a policy, not only whether it works on average, and turn the answer into rules for assigning people to programmes.</p>
+        <ol class="papers" id="papers"></ol>
+        <p class="scholar"><a id="scholarLink" href="#">Papers on Google Scholar</a></p>
+      </div>
+      <aside class="side"><p>The two papers with a dot in a square are where economics and machine learning meet.</p><p>More are in progress.</p></aside>
+    </div>
+  </section>
+
+  <!-- 4 · TEACHING -->
+  <section class="sec" id="teaching" aria-labelledby="teaching-h">
+    <div class="row">
+      <div>
+        <h2 id="teaching-h"><span class="n">4</span>Teaching</h2>
+        <p class="lede">I started by teaching macroeconomics. At St.&nbsp;Gallen I teach mostly the data side: machine learning, model evaluation and data handling, plus some economics and econometrics.</p>
+        <ol class="courses" id="courses"></ol>
+      </div>
+      <aside class="side"><p>The little strips show the years 2020–2026, one mark per year I taught the course.</p></aside>
+    </div>
+  </section>
+
+  <!-- 5 · ALSO -->
+  <section class="sec" id="also" aria-labelledby="also-h">
+    <div class="row">
+      <div>
+        <h2 id="also-h"><span class="n">5</span>Also</h2>
+        <ul class="also-list" id="alsoList"></ul>
+        <p class="life" id="life"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <div class="row">
+      <div>
+        <h2 id="contact-h">Contact</h2>
+        <p class="contact-line">The best way to reach me is email: <a id="mail" href="#"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>About the data.</strong> The shares of time on the path are my own rough estimates, not measurements; the SWISS share is a guess. The end years of the tools are guesses too. The title of the ECB working paper is still to come.</p>
+    <p>Drawn by hand in SVG. Type: Newsreader and Caveat.</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <button type="button" class="sheet-x" id="sheetX" aria-label="Close note">close &times;</button>
+  <div id="sheetBody" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var C = window.CAREER;
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wideMQ = window.matchMedia('(min-width: 861px)');
+  function f1(v) { return (Math.round(v * 10) / 10).toString(); }
+
+  /* ---------- DOM helpers (text always via textContent) ---------- */
+  function S(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function H(tag, attrs, parent, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function T(parent, x, y, text, cls, attrs) {
+    var t = S('text', Object.assign({ x: x, y: y, 'class': cls }, attrs || {}), parent);
+    t.textContent = text;
+    return t;
+  }
+  function miniSvg(parent, w, h, cls) {
+    return S('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true', focusable: 'false', 'class': cls || '' }, parent);
+  }
+  function st(fill, stroke, sw, extra) { return 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw + (extra || ''); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- deterministic "hand" noise ---------- */
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seedOf() {
+    var s = 2166136261;
+    for (var i = 0; i < arguments.length; i++) { s ^= Math.round(arguments[i] * 100); s = Math.imul(s, 16777619); }
+    return s >>> 0;
+  }
+  function wobLine(pts, amp, seed) {
+    var R = rng(seed), out = [];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var xa = pts[i][0], ya = pts[i][1], xb = pts[i + 1][0], yb = pts[i + 1][1];
+      var len = Math.hypot(xb - xa, yb - ya) || 1, n = Math.max(1, Math.round(len / 9));
+      var nx = -(yb - ya) / len, ny = (xb - xa) / len;
+      for (var j = 0; j < n; j++) {
+        var f = j / n, d = (j === 0) ? 0 : (R() - 0.5) * 2 * amp;
+        out.push([xa + (xb - xa) * f + nx * d, ya + (yb - ya) * f + ny * d]);
+      }
+    }
+    out.push(pts[pts.length - 1]);
+    var dd = 'M' + f1(out[0][0]) + ',' + f1(out[0][1]);
+    for (var k = 1; k < out.length - 1; k++) {
+      var mx = (out[k][0] + out[k + 1][0]) / 2, my = (out[k][1] + out[k + 1][1]) / 2;
+      dd += 'Q' + f1(out[k][0]) + ',' + f1(out[k][1]) + ' ' + f1(mx) + ',' + f1(my);
+    }
+    var e = out[out.length - 1];
+    return dd + 'L' + f1(e[0]) + ',' + f1(e[1]);
+  }
+  function wobCircle(cx, cy, r, amp, seed) {
+    var R = rng(seed), n = 9, pts = [], off = R() * Math.PI * 2;
+    for (var i = 0; i < n; i++) {
+      var a = off + i / n * Math.PI * 2, rr = r + (R() - 0.5) * 2 * amp;
+      pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+    }
+    var d = '';
+    for (var k = 0; k < n; k++) {
+      var p = pts[k], q = pts[(k + 1) % n], mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      if (k === 0) { var pr = pts[n - 1]; d += 'M' + f1((pr[0] + p[0]) / 2) + ',' + f1((pr[1] + p[1]) / 2); }
+      d += 'Q' + f1(p[0]) + ',' + f1(p[1]) + ' ' + f1(mid[0]) + ',' + f1(mid[1]);
+    }
+    return d + 'Z';
+  }
+  function wobRect(x, y, w, h, amp, seed) {
+    var R = rng(seed), j = function () { return (R() - 0.5) * 2 * amp; };
+    return 'M' + f1(x + j()) + ',' + f1(y + j()) + 'L' + f1(x + w + j()) + ',' + f1(y + j()) +
+      'L' + f1(x + w + j()) + ',' + f1(y + h + j()) + 'L' + f1(x + j()) + ',' + f1(y + h + j()) + 'Z';
+  }
+
+  /* ---------- glyphs ---------- */
+  // Field marks: economics = round, data science = square, both = round inside square.
+  function fieldMark(p, field, cx, cy, s, hollow) {
+    var g = S('g', { 'class': 'fm' }, p), sd = seedOf(cx, cy, s), sw = hollow ? 1.3 : 0.9, q;
+    if (field === 'econ') {
+      S('path', { d: wobCircle(cx, cy, s / 2, s * 0.035, sd), style: st(hollow ? 'var(--paper)' : 'var(--econ)', 'var(--econ)', sw) }, g);
+    } else if (field === 'ds') {
+      q = s * 0.88;
+      S('path', { d: wobRect(cx - q / 2, cy - q / 2, q, q, s * 0.035, sd), style: st(hollow ? 'var(--paper)' : 'var(--ds)', 'var(--ds)', sw, ';stroke-linejoin:round') }, g);
+    } else {
+      q = s * 0.96;
+      S('path', { d: wobRect(cx - q / 2, cy - q / 2, q, q, s * 0.03, sd), style: st(hollow ? 'var(--paper)' : 'var(--ds)', 'var(--ds)', sw, ';stroke-linejoin:round') }, g);
+      S('path', { d: wobCircle(cx, cy, q * 0.27, s * 0.02, sd + 3), style: st('var(--econ)', 'var(--paper)', 0.9) }, g);
+    }
+    return g;
+  }
+  function inlineMark(parent, field, size) {
+    size = size || 13;
+    var s = miniSvg(parent, size, size, 'im');
+    fieldMark(s, field, size / 2, size / 2, size * 0.72);
+    return s;
+  }
+  function builtGlyph(p, cx, cy, s) {
+    var g = S('g', { 'class': 'gl' }, p), w = s, h = s * 0.8, x = cx - w / 2, y = cy - h / 2;
+    S('path', { d: wobRect(x, y, w, h, 0.3, seedOf(cx, cy, 5)), style: st('var(--paper)', 'var(--ds)', 1.25, ';stroke-linejoin:round') }, g);
+    S('path', { d: 'M' + f1(x + w * .22) + ',' + f1(y + h * .3) + 'L' + f1(x + w * .43) + ',' + f1(y + h * .5) + 'L' + f1(x + w * .22) + ',' + f1(y + h * .7) +
+      'M' + f1(x + w * .52) + ',' + f1(y + h * .72) + 'L' + f1(x + w * .8) + ',' + f1(y + h * .72), style: st('none', 'var(--ds)', 1.25, ';stroke-linecap:round;stroke-linejoin:round') }, g);
+    return g;
+  }
+  function paperGlyph(p, cx, cy, field, s, placeholder) {
+    var g = S('g', { 'class': 'gl' }, p), w = s * 0.78, h = s, x = cx - w / 2, y = cy - h / 2, fo = w * 0.34;
+    var ink = placeholder ? 'var(--ink-2)' : 'var(--ink)';
+    S('path', { d: 'M' + f1(x) + ',' + f1(y) + 'L' + f1(x + w - fo) + ',' + f1(y) + 'L' + f1(x + w) + ',' + f1(y + fo) + 'L' + f1(x + w) + ',' + f1(y + h) + 'L' + f1(x) + ',' + f1(y + h) + 'Z',
+      style: st('var(--paper)', ink, 1.15, ';stroke-linejoin:round' + (placeholder ? ';stroke-dasharray:2.2 2' : '')) }, g);
+    S('path', { d: 'M' + f1(x + w - fo) + ',' + f1(y) + 'L' + f1(x + w - fo) + ',' + f1(y + fo) + 'L' + f1(x + w) + ',' + f1(y + fo), style: st('none', ink, 1, ';stroke-linejoin:round') }, g);
+    if (!placeholder) {
+      S('path', { d: 'M' + f1(x + w * .2) + ',' + f1(y + h * .34) + 'L' + f1(x + w * .6) + ',' + f1(y + h * .34) + 'M' + f1(x + w * .2) + ',' + f1(y + h * .48) + 'L' + f1(x + w * .8) + ',' + f1(y + h * .48), style: st('none', 'var(--ink-2)', 0.8) }, g);
+      if (field) fieldMark(g, field, cx, y + h * 0.74, s * 0.34);
+      else S('path', { d: 'M' + f1(x + w * .2) + ',' + f1(y + h * .62) + 'L' + f1(x + w * .7) + ',' + f1(y + h * .62), style: st('none', 'var(--ink-2)', 0.8) }, g);
+    }
+    return g;
+  }
+  function courseGlyph(p, cx, cy, field, s) { // field null = neutral ink stroke
+    var g = S('g', { 'class': 'gl' }, p);
+    var col = field === 'econ' ? 'var(--econ)' : field === 'ds' ? 'var(--ds)' : 'var(--ink-2)';
+    S('path', { d: 'M' + f1(cx) + ',' + f1(cy - s / 2) + 'L' + f1(cx) + ',' + f1(cy + s / 2), style: st('none', col, 1.6, ';stroke-linecap:round') }, g);
+    if (field) fieldMark(g, field, cx, cy, s * 0.46);
+    else S('path', { d: 'M' + f1(cx - 3) + ',' + f1(cy) + 'L' + f1(cx + 3) + ',' + f1(cy), style: st('none', col, 1.4, ';stroke-linecap:round') }, g);
+    return g;
+  }
+  function pinGlyph(p, cx, cy, r) {
+    S('path', { d: wobCircle(cx, cy, r, 0.25, seedOf(cx, cy, 9)), style: st('var(--paper)', 'var(--ink-2)', 1.2) }, p);
+  }
+
+  /* ---------- data preparation ---------- */
+  var P = C.periods;
+  function orgKey(s) {
+    s = s || '';
+    if (/ECB|European Central Bank/.test(s)) return 'ecb';
+    if (/EBRD|Reconstruction and Development/.test(s)) return 'ebrd';
+    if (/OECD/.test(s)) return 'oecd';
+    if (/SAIS/.test(s)) return 'sais';
+    if (/St\. Gallen/.test(s)) return 'unisg';
+    if (/Bologna/.test(s)) return 'unibo';
+    if (/SWISS/.test(s)) return 'swiss';
+    return null;
+  }
+  // Presentation only: short labels for the chart, and my handwritten margin notes.
+  var LABEL = {
+    'BSc Economics': ['BSc Economics', 'BSc'],
+    'MSc Economics': ['MSc Economics', 'MSc'],
+    'Research assistant': ['Research assistant', 'RA'],
+    'Teaching: Intermediate Macroeconomics (Master)': ['Teaching macro, SAIS', 'SAIS'],
+    'Trainee, Monetary Policy Data Center': ['ECB trainee', 'ECB'],
+    'Research analyst, Monetary Policy Data Center': ['ECB research analyst', 'ECB analyst', 'ECB'],
+    'External consultant, Economics Department': ['OECD consultant', 'OECD'],
+    'PhD in Economics and Econometrics': ['PhD, St. Gallen', 'PhD'],
+    'PhD internship': ['EBRD internship', 'EBRD'],
+    'Data scientist': ['Data scientist, SWISS', 'SWISS']
+  };
+  var HAND = {
+    'BSc Economics': 'economics, and only economics, for three years',
+    'MSc Economics': 'still mostly economics, with a term in Amsterdam',
+    'Research assistant': 'first swing to data science: an ML pipeline to predict student dropout',
+    'Teaching: Intermediate Macroeconomics (Master)': 'back to economics, teaching macro',
+    'Trainee, Monetary Policy Data Center': 'out again: data pipelines at the ECB, in PySpark and SQL',
+    'Research analyst, Monetary Policy Data Center': 'a step back toward economics: research on loan guarantees',
+    'External consultant, Economics Department': 'two months on a text classifier for the OECD',
+    'PhD in Economics and Econometrics': 'where the two meet: causal machine learning, about half and half',
+    'PhD internship': 'a summer in London with data on 1.8 million firms',
+    'Data scientist': 'next: data science at SWISS (that share is a guess)'
+  };
+
+  var chapters = [];
+  P.forEach(function (p) {
+    var title = p.title.replace(/\s*\(final term\)\s*$/, '');
+    var key = title + '|' + p.org;
+    var ch = chapters.filter(function (c) { return c.key === key; })[0];
+    if (!ch) {
+      ch = { key: key, idx: chapters.length, id: 'ch' + chapters.length, title: title, org: p.org, when: p.when, city: p.city || null,
+        note: p.note || null, ds: p.dsShare, guess: !!p.dsShareIsGuess, future: !!p.future, stretches: [], outs: [] };
+      chapters.push(ch);
+    }
+    ch.stretches.push({ a: p.a, b: p.b, ds: p.dsShare });
+  });
+  chapters.forEach(function (ch) {
+    ch.a = ch.stretches[0].a;
+    ch.b = ch.stretches[ch.stretches.length - 1].b;
+    ch.okey = orgKey(ch.org);
+    ch.label = LABEL[ch.title] || [ch.title];
+    ch.hand = HAND[ch.title] || '';
+  });
+  function distTo(ch, t) {
+    return Math.min.apply(null, ch.stretches.map(function (s) { return t < s.a ? s.a - t : t >= s.b ? t - s.b : 0; }));
+  }
+  function chapterFor(okey, t) {
+    var c = chapters.filter(function (ch) { return ch.okey === okey; });
+    if (!c.length) return null;
+    return c.reduce(function (A, B) { return distTo(A, t) <= distTo(B, t) ? A : B; });
+  }
+  function yearsText(ys) {
+    var out = [], s = ys[0], prev = ys[0];
+    for (var i = 1; i <= ys.length; i++) {
+      if (i < ys.length && ys[i] === prev + 1) { prev = ys[i]; continue; }
+      out.push(s === prev ? String(s) : s + '–' + prev);
+      if (i < ys.length) { s = ys[i]; prev = ys[i]; }
+    }
+    return out.join(', ');
+  }
+  function runsOf(ys) {
+    var runs = [], cur = null;
+    ys.slice().sort(function (a, b) { return a - b; }).forEach(function (y) {
+      if (cur && y === cur[1] + 1) cur[1] = y; else { cur = [y, y]; runs.push(cur); }
+    });
+    return runs;
+  }
+
+  var outs = [];
+  C.projects.forEach(function (p) { outs.push({ type: 'built', t: p.t, title: p.title, field: 'ds', okey: orgKey(p.org), org: p.org }); });
+  C.papers.forEach(function (p) {
+    outs.push({ type: 'wrote', t: p.t, title: p.titleIsPlaceholder ? 'Title to come' : p.title, placeholder: !!p.titleIsPlaceholder,
+      field: p.field, status: p.status, venue: p.venue, okey: orgKey(p.venue) || 'unisg' });
+  });
+  C.teaching.forEach(function (c) {
+    var period = P.filter(function (p) { return p.title.indexOf(c.course) >= 0; })[0];
+    var spans = period ? [[period.a, period.b]] : runsOf(c.years).map(function (r) { return [r[0], r[1] + 1]; });
+    var marks = period ? [(period.a + period.b) / 2] : c.years.map(function (y) { return y + 0.5; });
+    outs.push({ type: 'taught', t: spans[0][0], title: c.course, field: c.field, years: c.years, okey: orgKey(c.org), org: c.org, spans: spans, marks: marks });
+  });
+  outs.forEach(function (o) { var ch = chapterFor(o.okey, o.t); if (ch) { o.ch = ch; ch.outs.push(o); } });
+
+  function shareText(ch) {
+    var pct = Math.round(ch.ds * 100);
+    if (pct === 0) return 'all economics, no data science';
+    if (pct === 50) return 'about half economics, half data science';
+    return 'about ' + pct + '% data science, ' + (100 - pct) + '% economics';
+  }
+  function shareFlag(ch) { return ch.guess ? 'a guess' : 'my rough estimate'; }
+  function outText(o) { // short form for the sidenote; full entries live in Research and Teaching
+    if (o.type === 'built') return o.title;
+    if (o.type === 'wrote') return o.placeholder ? 'title to come (' + o.venue + ')' : o.title.split(':')[0] + ' (' + o.status + ')';
+    return o.title.split(':')[0] + ', ' + yearsText(o.years);
+  }
+
+  /* ---------- the thread: share of time on data science over time ---------- */
+  function smooth(s) { return s <= 0 ? 0 : s >= 1 ? 1 : s * s * (3 - 2 * s); }
+  function halfAt(i) { // half-width (years) of the swing between period i-1 and i
+    return Math.min(0.16, 0.42 * Math.min(P[i - 1].b - P[i - 1].a, P[i].b - P[i].a));
+  }
+  function xs(t) {
+    var i = -1;
+    for (var k = 0; k < P.length; k++) if (t >= P[k].a && t < P[k].b) { i = k; break; }
+    if (i < 0) i = t < P[0].a ? 0 : P.length - 1;
+    var p = P[i], h;
+    if (i > 0) { h = halfAt(i); if (t < p.a + h) return P[i - 1].dsShare + (p.dsShare - P[i - 1].dsShare) * smooth((t - (p.a - h)) / (2 * h)); }
+    if (i < P.length - 1) { h = halfAt(i + 1); if (t > p.b - h) return p.dsShare + (P[i + 1].dsShare - p.dsShare) * smooth((t - (p.b - h)) / (2 * h)); }
+    return p.dsShare;
+  }
+  function rangeX(ta, tb) {
+    var lo = Infinity, hi = -Infinity;
+    for (var i = 0; i <= 40; i++) { var v = xs(ta + (tb - ta) * i / 40); if (v < lo) lo = v; if (v > hi) hi = v; }
+    return [lo, hi];
+  }
+
+  /* ---------- layout ---------- */
+  var L = null, svg = null, gWash = null, gHi = null, card = null, activeId = null, drawn = false;
+  var plotEl = document.getElementById('pathPlot');
+  var notesEl = document.getElementById('pathNotes');
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheetBody');
+
+  function layout(W) {
+    var narrow = W < 520;
+    var yearW = narrow ? 28 : 40;
+    var whereX = yearW + (narrow ? 6 : 10);
+    var whereW = narrow ? 60 : 76;
+    var x0 = whereX + whereW + (narrow ? 12 : 16);
+    var laneW = narrow ? 30 : 50;
+    var gap = narrow ? 18 : 30;
+    var x1 = W - 3 * laneW - gap;
+    var pxY = narrow ? 66 : 82;
+    var t0 = 2014.45, t1 = 2028.2;
+    var top = narrow ? 92 : 92;
+    var y = function (t) { return top + (t - t0) * pxY; };
+    return { W: W, narrow: narrow, yearW: yearW, whereX: whereX, whereW: whereW, x0: x0, x1: x1, laneW: laneW, gap: gap,
+      pxY: pxY, t0: t0, t1: t1, top: top, y: y, H: Math.ceil(y(t1) + (narrow ? 20 : 46)),
+      x: function (s) { return x0 + s * (x1 - x0); },
+      lane: function (i) { return x1 + gap + laneW * (i + 0.5); } };
+  }
+  function threadD(ta, tb) {
+    var pts = [], step = 0.004;
+    for (var t = ta; t < tb; t += step) pts.push([L.x(xs(t)), L.y(t)]);
+    pts.push([L.x(xs(tb - 1e-6)), L.y(tb)]);
+    var out = [pts[0]];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var a = out[out.length - 1], p = pts[i], n = pts[i + 1];
+      if (Math.abs(p[0] - a[0]) < 0.05 && Math.abs(n[0] - p[0]) < 0.05) continue;
+      out.push(p);
+    }
+    out.push(pts[pts.length - 1]);
+    return 'M' + out.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join('L');
+  }
+  function fitText(t, maxW, sizes) {
+    for (var i = 0; i < sizes.length; i++) {
+      t.style.fontSize = sizes[i] + 'px';
+      if (t.getComputedTextLength() <= maxW) return true;
+    }
+    return false;
+  }
+
+  /* ---------- draw the path ---------- */
+  function renderPath() {
+    var W = Math.floor(plotEl.getBoundingClientRect().width);
+    if (W < 240) return;
+    L = layout(W);
+    plotEl.textContent = '';
+    svg = S('svg', { width: W, height: L.H, viewBox: '0 0 ' + W + ' ' + L.H, 'class': 'path-svg', role: 'group', 'aria-labelledby': 'pathSummary' }, plotEl);
+    var gBand = S('g', null, svg), gGrid = S('g', null, svg), gRail = S('g', null, svg), gWhere = S('g', null, svg),
+      gLed = S('g', null, svg);
+    gWash = S('g', null, svg);
+    var gThread = S('g', null, svg);
+    gHi = S('g', null, svg);
+    var gKnot = S('g', null, svg), gLab = S('g', null, svg), gAnn = S('g', null, svg), gHead = S('g', null, svg), gHit = S('g', null, svg);
+    var mid = L.x(0.5), railL = L.x0 - 7, railR = L.x1 + 7, yEnd = L.y(L.t1), railTop = L.top - 14;
+
+    // future band + year grid
+    S('rect', { x: L.yearW + 4, y: L.y(2027), width: W - L.yearW - 4, height: yEnd - L.y(2027), 'class': 'future-band' }, gBand);
+    for (var yr = 2015; yr <= 2028; yr++) {
+      S('line', { x1: L.yearW + 4, x2: W, y1: L.y(yr), y2: L.y(yr), 'class': 'gl-line' }, gGrid);
+      T(gGrid, L.yearW, L.y(yr) + 4, String(yr), 't-year', { 'text-anchor': 'end' });
+    }
+    S('line', { x1: mid, x2: mid, y1: railTop, y2: yEnd, 'class': 'midline' }, gGrid);
+
+    // poles
+    S('path', { d: wobLine([[railL, railTop], [railL, yEnd]], 0.45, 11), 'class': 'rail rail-econ' }, gRail);
+    S('path', { d: wobLine([[railR, railTop], [railR, yEnd]], 0.45, 12), 'class': 'rail rail-ds' }, gRail);
+
+    // header: poles, ticks, lane titles
+    var yP1 = 22, yP2 = L.narrow ? 44 : 22;
+    fieldMark(gHead, 'econ', railL + 4, yP1 - 6, 9);
+    T(gHead, railL + 12, yP1, 'economics', 't-pole');
+    var tDs = T(gHead, railR - 12, yP2, 'data science', 't-pole', { 'text-anchor': 'end' });
+    fieldMark(gHead, 'ds', railR - 4, yP2 - 6, 9);
+    if (!L.narrow) {
+      var tBoth = T(gHead, mid + 7, 46, 'half & half', 't-pole', { 'text-anchor': 'middle' });
+      fieldMark(gHead, 'mix', mid + 7 - tBoth.getComputedTextLength() / 2 - 10, 40, 10);
+    }
+    var yTick = L.top - 22;
+    T(gHead, L.x0, yTick, '0%', 't-tick', { 'text-anchor': 'middle' });
+    T(gHead, mid, yTick, '50%', 't-tick', { 'text-anchor': 'middle' });
+    T(gHead, L.x1, yTick, '100%', 't-tick', { 'text-anchor': 'middle' });
+    if (!L.narrow) {
+      var cap1 = T(gHead, L.x(0.75), yTick, 'time on data science', 't-tick', { 'text-anchor': 'middle', style: 'font-style:italic' });
+      if (cap1.getComputedTextLength() > (L.x1 - mid) - 44) cap1.remove();
+    }
+
+    var lanes = [['built', function (g, x, y) { builtGlyph(g, x, y, 15); }],
+                 ['wrote', function (g, x, y) { paperGlyph(g, x, y, 'econ', 16); }],
+                 ['taught', function (g, x, y) { courseGlyph(g, x, y, 'ds', 16); }]];
+    lanes.forEach(function (ln, i) {
+      var cx = L.lane(i);
+      // on narrow screens the middle title drops a line so the three never touch
+      var t = T(gHead, cx, L.narrow ? (i === 1 ? 60 : 44) : 22, ln[0], 't-hand', { 'text-anchor': 'middle' });
+      fitText(t, L.narrow ? 2 * L.laneW - 8 : L.laneW + 2, L.narrow ? [15, 14, 13, 12] : [18, 17, 16]);
+      ln[1](gHead, cx, L.narrow ? 22 : 48);
+    });
+    T(gHead, L.whereX + 1, 22, 'lived', 't-hand');
+
+    // where I lived: base line with bumps for temporary stays
+    var bases = [], temps = [];
+    C.moves.forEach(function (mv, i) {
+      if (mv.temporary) { var nx = C.moves[i + 1]; temps.push({ city: mv.city, a: mv.t, b: nx ? nx.t : 2028 }); return; }
+      var cur = bases[bases.length - 1];
+      if (cur && cur.city === mv.city) return;
+      if (cur) cur.b = mv.t;
+      bases.push({ city: mv.city, a: mv.t, b: null });
+    });
+    bases[bases.length - 1].b = P[P.length - 1].b;
+    var lx = L.whereX + 5;
+    bases.forEach(function (b, bi) {
+      var pts = [[lx, L.y(b.a) + 4]];
+      temps.filter(function (tp) { return tp.a >= b.a && tp.a < b.b; }).forEach(function (tp) {
+        pts.push([lx, L.y(tp.a) - 3], [lx + 7, L.y(tp.a) + 3], [lx + 7, L.y(tp.b) - 3], [lx, L.y(tp.b) + 3]);
+        var tt = T(gWhere, lx + 13, (L.y(tp.a) + L.y(tp.b)) / 2 + 4.5, tp.city, 't-city t-temp');
+        fitText(tt, railL - 6 - (lx + 13), L.narrow ? [14, 13, 12, 11] : [16, 15, 14]);
+      });
+      pts.push([lx, L.y(b.b) - 4]);
+      S('path', { d: wobLine(pts, 0.4, 40 + bi), style: st('none', 'var(--ink-2)', 1, ';stroke-linecap:round;stroke-linejoin:round') }, gWhere);
+      pinGlyph(gWhere, lx, L.y(b.a), 3.2);
+      var ct = T(gWhere, lx + 9, L.y(b.a) + 5, b.city, 't-city');
+      fitText(ct, railL - 6 - (lx + 9), L.narrow ? [15, 14, 13, 12, 11] : [17, 16, 15]);
+    });
+
+    // ledger: built / wrote / taught
+    outs.filter(function (o) { return o.type === 'built'; }).forEach(function (o) {
+      var g = S('g', { 'class': 'out', 'data-ch': o.ch ? o.ch.id : '' }, gLed);
+      builtGlyph(g, L.lane(0), L.y(o.t), L.narrow ? 13 : 15);
+    });
+    var prev = null, dx = L.narrow ? 10 : 16, offs = [0, dx, -dx];
+    outs.filter(function (o) { return o.type === 'wrote'; }).sort(function (a, b) { return a.t - b.t; }).forEach(function (o) {
+      var y = L.y(o.t), col = (prev && y - prev.y < 17) ? (prev.col + 1) % 3 : 0;
+      var g = S('g', { 'class': 'out', 'data-ch': o.ch ? o.ch.id : '' }, gLed);
+      paperGlyph(g, L.lane(1) + offs[col], y, o.field, L.narrow ? 13 : 16, false);
+      prev = { y: y, col: col };
+    });
+    var courses = outs.filter(function (o) { return o.type === 'taught'; }).sort(function (a, b) { return a.t - b.t; });
+    var colEnd = [];
+    courses.forEach(function (c) {
+      var start = c.spans[0][0], end = c.spans[c.spans.length - 1][1], k = -1;
+      for (var i = 0; i < colEnd.length; i++) if (colEnd[i] <= start + 1e-6) { k = i; break; }
+      if (k < 0) { k = colEnd.length; colEnd.push(0); }
+      colEnd[k] = end; c.col = k;
+    });
+    var cdx = L.narrow ? 9 : 13;
+    courses.forEach(function (c) {
+      var x = L.lane(2) + (c.col - 1) * cdx, col = c.field === 'econ' ? 'var(--econ)' : 'var(--ds)';
+      var g = S('g', { 'class': 'out', 'data-ch': c.ch ? c.ch.id : '' }, gLed);
+      c.spans.forEach(function (sp, si) {
+        var ya = L.y(sp[0]) + 3, yb = L.y(sp[1]) - 3;
+        if (yb - ya < 6) { ya -= 2; yb += 2; }
+        S('path', { d: wobLine([[x, ya], [x, yb]], 0.35, seedOf(x, ya, si)), style: st('none', col, 1.6, ';stroke-linecap:round') }, g);
+      });
+      c.marks.forEach(function (tm) { fieldMark(g, c.field, x, L.y(tm), L.narrow ? 6.5 : 7.5); });
+    });
+
+    // the thread
+    var tStart = P[0].a, tNext = 2027, tEnd = P[P.length - 1].b;
+    var past = S('path', { d: threadD(tStart, tNext), 'class': 'thread thread-base' }, gThread);
+    var fut = S('path', { d: threadD(tNext, tEnd), 'class': 'thread thread-base thread-future' }, gThread);
+    var ex = L.x(xs(tEnd - 1e-6)), ey = L.y(tEnd);
+    S('path', { d: 'M' + f1(ex - 4.5) + ',' + f1(ey - 6) + 'L' + f1(ex) + ',' + f1(ey) + 'L' + f1(ex + 4.5) + ',' + f1(ey - 6), 'class': 'thread thread-base', style: 'stroke-width:1.6' }, gThread);
+
+    // knots at the start of each chapter
+    chapters.forEach(function (ch) {
+      S('circle', { cx: f1(L.x(xs(ch.a))), cy: f1(L.y(ch.a)), r: L.narrow ? 2.8 : 3.2, 'class': 'knot', 'data-ch': ch.id }, gKnot);
+    });
+
+    // chapter labels, placed beside the thread where it is not
+    chapters.forEach(function (ch) {
+      var s0 = ch.stretches[0], tm = (s0.a + s0.b) / 2, ym = L.y(tm), dh = 9 / L.pxY;
+      var r = rangeX(tm - dh, tm + dh), lEdge = L.x(r[0]) - 9, rEdge = L.x(r[1]) + 9;
+      var roomL = lEdge - (railL + 4), roomR = (railR - 4) - rEdge;
+      var sides = Math.abs(ch.ds - 0.5) < 0.01 ? ['L'] : (roomR >= roomL ? ['R', 'L'] : ['L', 'R']);
+      var t = T(gLab, 0, ym + 4.5, ch.label[0], 't-lab', { 'data-ch': ch.id });
+      var placed = false;
+      for (var li = 0; li < ch.label.length && !placed; li++) {
+        t.textContent = ch.label[li];
+        var w = t.getComputedTextLength();
+        for (var si = 0; si < sides.length && !placed; si++) {
+          if (sides[si] === 'R' && w <= roomR) { t.setAttribute('x', f1(rEdge)); placed = true; }
+          else if (sides[si] === 'L' && w <= roomL) { t.setAttribute('x', f1(lEdge)); t.setAttribute('text-anchor', 'end'); placed = true; }
+        }
+      }
+      if (!placed) t.remove();
+    });
+
+    // the merge: a handwritten note with a small arrow onto the middle line
+    var phd = chapters.filter(function (c) { return c.okey === 'unisg'; })[0];
+    if (phd) {
+      var tx = mid + (L.narrow ? 20 : 30), room = railR - 6 - tx;
+      var lines = room > 110 ? ['the two meet', 'here: causal', 'machine learning'] : ['both', 'at once'];
+      var lh = L.narrow ? 16 : 19, ty = L.y(2023.55);
+      lines.forEach(function (ln, i) {
+        var t = T(gAnn, tx, ty + i * lh, ln, 't-ann');
+        fitText(t, room, L.narrow ? [16, 15, 14, 13] : [20, 19, 18, 17]);
+      });
+      var ax = tx - 4, ay = ty - 6, hx = mid + 5, hy = ty + 14;
+      S('path', { d: 'M' + f1(ax) + ',' + f1(ay) + 'C' + f1(ax - 10) + ',' + f1(ay - 2) + ' ' + f1(hx + 4) + ',' + f1(ay + 2) + ' ' + f1(hx) + ',' + f1(hy), 'class': 'brace' }, gAnn);
+      S('path', { d: 'M' + f1(hx - 3.5) + ',' + f1(hy - 5) + 'L' + f1(hx) + ',' + f1(hy) + 'L' + f1(hx + 4) + ',' + f1(hy - 4.5), 'class': 'brace' }, gAnn);
+    }
+
+    // bottom pole reminder
+    if (!L.narrow) {
+      T(gHead, railL, yEnd + 30, '← economics', 't-hand');
+      T(gHead, railR, yEnd + 30, 'data science →', 't-hand', { 'text-anchor': 'end' });
+    }
+
+    // hit areas: one focusable group per chapter (covers every stretch of it)
+    chapters.forEach(function (ch) {
+      var g = S('g', { 'class': 'chap', tabindex: '0', role: 'button', 'data-chap': ch.id,
+        'aria-label': ch.when + ': ' + ch.title + ', ' + ch.org + (ch.city ? ', ' + ch.city : '') + '. ' + cap(shareText(ch)) + ' (' + shareFlag(ch) + '). Press Enter for details; arrow keys for the next chapter.' }, gHit);
+      ch.stretches.forEach(function (s) {
+        S('rect', { x: L.whereX - 2, y: f1(L.y(s.a)), width: f1(W - L.whereX + 2), height: f1(L.y(s.b) - L.y(s.a)), 'class': 'hit' }, g);
+      });
+      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setActive(ch.id); });
+      g.addEventListener('click', function () { setActive(ch.id); });
+      g.addEventListener('focus', function () { setActive(ch.id); });
+      g.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = Math.min(chapters.length - 1, ch.idx + 1);
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = Math.max(0, ch.idx - 1);
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = chapters.length - 1;
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(ch.id); return; }
+        if (j !== null) { e.preventDefault(); svg.querySelector('[data-chap="' + chapters[j].id + '"]').focus(); }
+      });
+    });
+
+    // pen-drawn entrance, only once, only if motion is welcome
+    if (!drawn && !reduceMotion.matches) {
+      var len = past.getTotalLength();
+      past.style.strokeDasharray = len; past.style.strokeDashoffset = len;
+      fut.style.opacity = 0; gKnot.style.opacity = 0;
+      past.getBoundingClientRect();
+      past.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.45,.05,.35,1)';
+      fut.style.transition = 'opacity .6s ease 2.3s'; gKnot.style.transition = 'opacity .6s ease 2s';
+      requestAnimationFrame(function () { past.style.strokeDashoffset = 0; fut.style.opacity = 1; gKnot.style.opacity = 1; });
+      setTimeout(function () { past.style.strokeDasharray = ''; past.style.strokeDashoffset = ''; }, 2600);
+    }
+    drawn = true;
+  }
+
+  /* ---------- margin notes and the chapter sidenote ---------- */
+  function renderNotes() {
+    notesEl.textContent = '';
+    card = null;
+    if (!wideMQ.matches || !L) return;
+    notesEl.style.height = L.H + 'px';
+    var head = H('p', { 'class': 'hn hn-head' }, notesEl, 'The shares of time are my own rough estimates, not measurements.');
+    head.style.top = '6px';
+    var bottom = 6 + head.offsetHeight;
+    chapters.forEach(function (ch) {
+      var n = H('p', { 'class': 'hn', 'data-ch': ch.id }, notesEl);
+      H('span', { 'class': 'hn-yr' }, n, String(Math.floor(ch.a + 1e-6)));
+      n.appendChild(document.createTextNode(' ' + ch.hand));
+      var top = Math.max(L.y(ch.a) - 12, bottom + 9);
+      n.style.top = top + 'px';
+      bottom = top + n.offsetHeight;
+      n.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setActive(ch.id); });
+      n.addEventListener('click', function () { setActive(ch.id); });
+    });
+    card = H('div', { 'class': 'card', hidden: '' }, notesEl);
+  }
+  function buildCard(ch, host) {
+    host.textContent = '';
+    H('p', { 'class': 'card-when' }, host, ch.when + (ch.city ? ' · ' + ch.city : ''));
+    H('h3', { 'class': 'card-title' }, host, ch.title);
+    H('p', { 'class': 'card-org' }, host, ch.org);
+    if (ch.note) H('p', { 'class': 'card-note' }, host, ch.note);
+    var sh = H('p', { 'class': 'card-share' }, host, cap(shareText(ch)) + ' ');
+    H('em', null, sh, '(' + shareFlag(ch) + ')');
+    if (ch.outs.length) {
+      var ul = H('ul', { 'class': 'card-outs' }, host);
+      ['built', 'wrote', 'taught'].forEach(function (type) {
+        var items = ch.outs.filter(function (o) { return o.type === type; }).sort(function (a, b) { return a.t - b.t; });
+        if (!items.length) return;
+        var li = H('li', null, ul), ic = miniSvg(li, 18, 20, 'ico');
+        if (type === 'built') builtGlyph(ic, 9, 10, 13);
+        else if (type === 'wrote') paperGlyph(ic, 9, 10, null, 15, false);
+        else courseGlyph(ic, 9, 10, null, 15);
+        var tx = H('span', null, li);
+        H('span', { 'class': 'card-k' }, tx, type);
+        items.forEach(function (o, i) {
+          tx.appendChild(document.createTextNode(i ? '; ' : ' '));
+          if (o.type !== 'built') { inlineMark(tx, o.field, 11); tx.appendChild(document.createTextNode(' ')); }
+          tx.appendChild(document.createTextNode(outText(o)));
+        });
+      });
+    }
+  }
+  function setActive(id) {
+    activeId = id || null;
+    var ch = chapters.filter(function (c) { return c.id === activeId; })[0] || null;
+    if (svg) {
+      svg.classList.toggle('has-active', !!ch);
+      svg.querySelectorAll('[data-ch]').forEach(function (n) { n.classList.toggle('on', !!ch && n.getAttribute('data-ch') === ch.id); });
+      gWash.textContent = ''; gHi.textContent = '';
+      if (ch) ch.stretches.forEach(function (s) {
+        S('rect', { x: L.x0 - 7, y: L.y(s.a), width: L.W - (L.x0 - 7), height: L.y(s.b) - L.y(s.a), 'class': 'wash' }, gWash);
+        S('path', { d: threadD(s.a, s.b), 'class': 'thread-hi' + (ch.future ? ' thread-future' : '') }, gHi);
+      });
+    }
+    var notes = notesEl.querySelectorAll('.hn[data-ch]');
+    notesEl.classList.toggle('has-active', !!ch);
+    notes.forEach(function (n) { n.classList.toggle('on', !!ch && n.getAttribute('data-ch') === ch.id); n.classList.remove('under'); });
+    if (card) {
+      if (!ch) card.hidden = true;
+      else {
+        buildCard(ch, card);
+        card.hidden = false;
+        var note = notesEl.querySelector('.hn[data-ch="' + ch.id + '"]');
+        var nTop = note.offsetTop, cH = card.offsetHeight, top = nTop + note.offsetHeight + 8;
+        if (top + cH > L.H) top = Math.max(0, nTop - cH - 10);
+        card.style.top = top + 'px';
+        notes.forEach(function (n) {
+          if (n === note) return;
+          var t = n.offsetTop, b = t + n.offsetHeight;
+          if (b > top - 4 && t < top + cH + 4) n.classList.add('under');
+        });
+      }
+    }
+    if (!wideMQ.matches && ch) { buildCard(ch, sheetBody); sheet.hidden = false; }
+    else sheet.hidden = true;
+  }
+  document.getElementById('sheetX').addEventListener('click', function () { setActive(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && activeId) { setActive(null); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } });
+  document.addEventListener('click', function (e) {
+    if (!activeId) return;
+    if (e.target.closest && e.target.closest('.chap, .hn, .card, .sheet')) return;
+    setActive(null);
+  });
+
+  /* ---------- key ---------- */
+  function renderKey() {
+    var ul = document.getElementById('keyList');
+    function item(cls, draw, parts) {
+      var li = H('li', cls ? { 'class': cls } : null, ul), s = miniSvg(li, 52, 44);
+      draw(s);
+      var span = H('span', null, li);
+      parts.forEach(function (p) {
+        if (typeof p === 'string') span.appendChild(document.createTextNode(p));
+        else inlineMark(span, p.mark, 14);
+      });
+    }
+    item('wide', function (s) {
+      S('line', { x1: 26, x2: 26, y1: 0, y2: 44, 'class': 'midline' }, s);
+      S('path', { d: wobLine([[5, 0], [5, 44]], 0.4, 1), 'class': 'rail rail-econ' }, s);
+      S('path', { d: wobLine([[47, 0], [47, 44]], 0.4, 2), 'class': 'rail rail-ds' }, s);
+      S('path', { d: 'M11,2 L11,10 C11,18 41,12 41,21 L41,26 C41,33 26,31 26,38 L26,44', 'class': 'thread' }, s);
+    }, ['The line is where my working time went. Close to the left rail: economics. Close to the right rail: data science. On the middle line: half and half. Every share is my own rough estimate.']);
+    item(null, function (s) {
+      S('path', { d: wobLine([[5, 0], [5, 44]], 0.4, 3), 'class': 'rail rail-econ' }, s);
+      S('path', { d: wobLine([[47, 0], [47, 44]], 0.4, 4), 'class': 'rail rail-ds' }, s);
+      S('path', { d: 'M26,2 C26,12 40,10 40,20 L40,40', 'class': 'thread thread-future' }, s);
+    }, ['Dashed: what comes next. The SWISS share is a guess.']);
+    item(null, function (s) {
+      fieldMark(s, 'econ', 10, 22, 11); fieldMark(s, 'ds', 26, 22, 11); fieldMark(s, 'mix', 42, 22, 12);
+    }, ['Field marks: ', { mark: 'econ' }, ' economics, ', { mark: 'ds' }, ' data science, ', { mark: 'mix' }, ' both at once (causal ML).']);
+    item(null, function (s) { builtGlyph(s, 26, 22, 20); }, ['Something I built.']);
+    item(null, function (s) { paperGlyph(s, 26, 22, 'econ', 24, false); }, ['Something I wrote; the small mark inside is its field.']);
+    item(null, function (s) {
+      S('path', { d: wobLine([[26, 4], [26, 40]], 0.35, 5), style: st('none', 'var(--ds)', 1.6, ';stroke-linecap:round') }, s);
+      fieldMark(s, 'ds', 26, 10, 7.5); fieldMark(s, 'ds', 26, 22, 7.5); fieldMark(s, 'ds', 26, 34, 7.5);
+    }, ['A course I taught, one mark per year.']);
+    item(null, function (s) {
+      S('path', { d: wobLine([[14, 8], [14, 16], [21, 22], [21, 30], [14, 35], [14, 44]], 0.3, 6), style: st('none', 'var(--ink-2)', 1, ';stroke-linejoin:round') }, s);
+      pinGlyph(s, 14, 6, 3.2);
+    }, ['Where I lived. A bump is a temporary stay.']);
+  }
+
+  /* ---------- chapter list ---------- */
+  function renderChapterList() {
+    var ol = document.getElementById('chapterList');
+    var head = H('li', { 'class': 'head', 'aria-hidden': 'true' }, ol);
+    H('span', null, head, 'When'); H('span', null, head, 'What'); H('span', null, head, 'Time on data science');
+    chapters.forEach(function (ch) {
+      var li = H('li', null, ol);
+      H('div', { 'class': 'cl-when' }, li, ch.when);
+      var w = H('div', { 'class': 'cl-what' }, li);
+      H('strong', null, w, ch.title);
+      w.appendChild(document.createTextNode(', ' + ch.org + (ch.city ? ' · ' + ch.city : '')));
+      if (ch.note) H('span', { 'class': 'cl-note' }, w, ch.note);
+      if (ch.hand) H('span', { 'class': 'cl-hand' }, w, ch.hand);
+      var s = H('div', { 'class': 'cl-share' }, li, (ch.ds === 0 ? '0%' : 'about ' + Math.round(ch.ds * 100) + '%'));
+      H('em', null, s, ch.guess ? 'a guess' : 'rough estimate');
+    });
+    var sum = 'A line through time from 2014 to 2028 that moves between economics on the left and data science on the right. ' +
+      chapters.map(function (ch) { return ch.when + ': ' + ch.title + ', ' + ch.org + ', ' + shareText(ch) + ' (' + shareFlag(ch) + ').'; }).join(' ');
+    document.getElementById('pathSummary').textContent = sum;
+  }
+
+  /* ---------- small multiples: tools by year ---------- */
+  var toolYear = null, Y0 = 2014, Y1 = 2027;
+  var toolById = {};
+  C.tools.forEach(function (t) { toolById[t.id] = t; });
+  function renderTools() {
+    var host = document.getElementById('tools');
+    host.textContent = '';
+    var groups = [['econ', 'Economics'], ['mix', 'Where they meet'], ['ds', 'Data science']];
+    groups.forEach(function (gp) {
+      var f = gp[0], col = H('div', { 'class': 'tg' }, host);
+      var hd = H('h3', { 'class': 'tg-h' }, col); inlineMark(hd, f, 15); hd.appendChild(document.createTextNode(gp[1]));
+      var w = Math.floor(col.getBoundingClientRect().width), pad = 8, slot = (w - 2 * pad) / (Y1 - Y0 + 1);
+      var cx = function (y) { return pad + (y - Y0 + 0.5) * slot; };
+      var sc = miniSvg(col, w, 22, 'tg-scale');
+      sc._cx = cx;
+      for (var y = Y0; y <= Y1; y++) S('line', { x1: f1(cx(y)), x2: f1(cx(y)), y1: 16, y2: y % 5 === 0 || y === Y0 || y === Y1 ? 21 : 19, style: 'stroke:var(--rule-2);stroke-width:1' }, sc);
+      [[Y0, 'start'], [2020, 'middle'], [Y1, 'end']].forEach(function (a) {
+        T(sc, f1(a[1] === 'start' ? cx(a[0]) - 3 : a[1] === 'end' ? cx(a[0]) + 3 : cx(a[0])), 11, String(a[0]), 't-tick', { 'text-anchor': a[1], style: 'font-family:var(--serif);font-size:11.5px;fill:var(--ink-2)' });
+      });
+      sc._sel = T(sc, 0, 11, '', 't-tick', { 'text-anchor': 'middle', style: 'font-family:var(--serif);font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px' });
+      C.tools.filter(function (t) { return t.field === f; }).forEach(function (tool) {
+        var p = H('div', { 'class': 'tp', 'data-tool': tool.id }, col);
+        var h4 = H('h4', null, p); inlineMark(h4, f, 13); h4.appendChild(document.createTextNode(cap(tool.label)));
+        var s = miniSvg(p, w, 40, 'tp-svg');
+        s._cx = cx;
+        S('line', { x1: pad, x2: w - pad, y1: 13, y2: 13, style: 'stroke:var(--rule);stroke-width:1' }, s);
+        var runs = runsOf(tool.years), runCol = f === 'econ' ? 'var(--econ)' : f === 'ds' ? 'var(--ds)' : 'var(--ink)';
+        runs.forEach(function (r, ri) {
+          if (r[1] > r[0]) S('path', { d: wobLine([[cx(r[0]), 13], [cx(r[1]), 13]], 0.55, seedOf(ri, r[0], w)), style: st('none', runCol, 1.7, ';stroke-linecap:round') }, s);
+          var lab = r[0] === r[1] ? String(r[0]) : r[0] + '–' + String(r[1]).slice(2);
+          var lx = (cx(r[0]) + cx(r[1])) / 2;
+          var t = T(s, f1(lx), 34, lab, 't-tick', { 'text-anchor': 'middle', style: 'font-family:var(--serif);font-size:11.5px;fill:var(--ink-2)' });
+          var tw = t.getComputedTextLength();
+          if (lx - tw / 2 < 1) t.setAttribute('x', f1(1 + tw / 2));
+          if (lx + tw / 2 > w - 1) t.setAttribute('x', f1(w - 1 - tw / 2));
+        });
+        tool.years.forEach(function (y) { fieldMark(s, f, cx(y), 13, 8, y >= 2027); });
+        s._xh = S('line', { x1: 0, x2: 0, y1: 2, y2: 24, style: 'stroke:var(--ink);stroke-width:1;visibility:hidden' }, s);
+      });
+      if (f === 'mix') H('p', { 'class': 'tg-note' }, col, 'Causal ML is where the two meet. It is the core of my PhD: economic questions, machine-learning tools.');
+    });
+    setToolYear(toolYear);
+  }
+  function setToolYear(yr) {
+    toolYear = yr;
+    document.querySelectorAll('.tp').forEach(function (p) {
+      var t = toolById[p.getAttribute('data-tool')], used = yr != null && t.years.indexOf(yr) >= 0;
+      p.classList.toggle('off', yr != null && !used);
+      var s = p.querySelector('.tp-svg');
+      if (s && s._xh) {
+        if (yr == null) s._xh.style.visibility = 'hidden';
+        else { s._xh.setAttribute('x1', f1(s._cx(yr))); s._xh.setAttribute('x2', f1(s._cx(yr))); s._xh.style.visibility = 'visible'; }
+      }
+    });
+    document.querySelectorAll('.tg-scale').forEach(function (sc) {
+      if (!sc._sel) return;
+      sc._sel.textContent = yr == null ? '' : String(yr);
+      if (yr != null) sc._sel.setAttribute('x', f1(Math.max(14, Math.min(sc.width.baseVal.value - 14, sc._cx(yr)))));
+    });
+    var ro = document.getElementById('toolsReadout');
+    ro.textContent = '';
+    if (yr == null) {
+      H('span', { 'class': 'muted' }, ro, 'Point at or tap a year in any panel (or focus them and use the arrow keys) to read that year across all of them.');
+      return;
+    }
+    H('b', null, ro, String(yr) + (yr >= 2027 ? ' (expected, at SWISS)' : ''));
+    ro.appendChild(document.createTextNode(' — '));
+    var any = false;
+    [['econ', 'economics'], ['mix', 'both'], ['ds', 'data science']].forEach(function (g) {
+      var used = C.tools.filter(function (t) { return t.field === g[0] && t.years.indexOf(yr) >= 0; });
+      if (!used.length) return;
+      if (any) ro.appendChild(document.createTextNode('; '));
+      inlineMark(ro, g[0], 12);
+      ro.appendChild(document.createTextNode(' ' + g[1] + ': ' + used.map(function (t) { return t.label; }).join(', ')));
+      any = true;
+    });
+    if (!any) ro.appendChild(document.createTextNode('nothing from this list yet'));
+    ro.appendChild(document.createTextNode('.'));
+  }
+  (function wireTools() {
+    var wrap = document.getElementById('toolsWrap');
+    function yearAt(e) {
+      var s = e.target.closest && e.target.closest('.tp-svg, .tg-scale');
+      if (!s || !s._cx) return null;
+      var r = s.getBoundingClientRect(), x = e.clientX - r.left, slot = s._cx(Y0 + 1) - s._cx(Y0);
+      return Math.max(Y0, Math.min(Y1, Math.round(Y0 + (x - s._cx(Y0)) / slot)));
+    }
+    wrap.addEventListener('pointermove', function (e) { var yr = yearAt(e); if (yr != null && yr !== toolYear) setToolYear(yr); });
+    wrap.addEventListener('pointerdown', function (e) { var yr = yearAt(e); if (yr != null) setToolYear(yr); });
+    wrap.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setToolYear(null); });
+    wrap.addEventListener('focus', function () { if (toolYear == null) setToolYear(2022); });
+    wrap.addEventListener('blur', function () { setToolYear(null); });
+    wrap.addEventListener('keydown', function (e) {
+      var y = toolYear == null ? 2022 : toolYear;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') y = Math.min(Y1, y + 1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') y = Math.max(Y0, y - 1);
+      else if (e.key === 'Home') y = Y0;
+      else if (e.key === 'End') y = Y1;
+      else if (e.key === 'Escape') { setToolYear(null); return; }
+      else return;
+      e.preventDefault(); setToolYear(y);
+    });
+  })();
+
+  /* ---------- research, teaching, also, contact ---------- */
+  function renderLists() {
+    var ol = document.getElementById('papers');
+    C.papers.slice().sort(function (a, b) { return b.t - a.t; }).forEach(function (p) {
+      var li = H('li', { 'class': 'paper' }, ol), g = miniSvg(li, 30, 34);
+      paperGlyph(g, 15, 17, p.field, 30, false);
+      var body = H('div', null, li), tt = H('p', { 'class': 'p-title' }, body);
+      if (p.titleIsPlaceholder) {
+        H('em', null, tt, 'Title to come');
+        tt.appendChild(document.createTextNode(' — ECB working paper on loan guarantees'));
+      } else if (p.url) H('a', { href: p.url }, tt, p.title);
+      else tt.textContent = p.title;
+      var meta = H('p', { 'class': 'p-meta' }, body);
+      p.authors.split(/(F\. Mascolo)/).forEach(function (part) {
+        if (!part) return;
+        if (part === 'F. Mascolo') H('strong', null, meta, part); else meta.appendChild(document.createTextNode(part));
+      });
+      meta.appendChild(document.createTextNode(' · ' + p.venue + ' · '));
+      H('span', { 'class': 'tag' }, meta, p.status);
+      meta.appendChild(document.createTextNode(' · '));
+      inlineMark(meta, p.field, 12);
+      meta.appendChild(document.createTextNode(p.field === 'mix' ? ' economics + machine learning' : ' economics'));
+    });
+    var slot = H('li', { 'class': 'paper slot' }, ol), sg = miniSvg(slot, 30, 34);
+    paperGlyph(sg, 15, 17, 'econ', 30, true);
+    var sb = H('div', null, slot);
+    H('p', { 'class': 'p-title' }, sb, 'More papers are in progress. They will be added here.');
+    var sl = document.getElementById('scholarLink');
+    sl.href = C.person.links.scholar;
+
+    var cl = document.getElementById('courses');
+    C.teaching.slice().sort(function (a, b) { return a.years[0] - b.years[0]; }).forEach(function (c) {
+      var li = H('li', { 'class': 'course' }, cl), body = H('div', null, li);
+      var parts = c.course.split(': ');
+      var nm = H('p', { 'class': 'c-name' }, body);
+      inlineMark(nm, c.field, 13);
+      nm.appendChild(document.createTextNode(' '));
+      H('span', null, nm, parts[0]);
+      if (parts[1]) H('span', { 'class': 'muted', style: 'color:var(--ink-2)' }, nm, ' — ' + parts[1]);
+      H('p', { 'class': 'c-meta' }, body, c.org + ' · ' + yearsText(c.years));
+      var s = miniSvg(li, 128, 30, 'c-strip'), a = 2020, b = 2026, sx = function (y) { return 6 + (y - a) * (116 / (b - a)); };
+      S('line', { x1: 4, x2: 124, y1: 11, y2: 11, style: 'stroke:var(--rule);stroke-width:1' }, s);
+      for (var y = a; y <= b; y++) S('line', { x1: f1(sx(y)), x2: f1(sx(y)), y1: 15, y2: 17, style: 'stroke:var(--rule-2);stroke-width:1' }, s);
+      runsOf(c.years).forEach(function (r, ri) {
+        if (r[1] > r[0]) S('path', { d: wobLine([[sx(r[0]), 11], [sx(r[1]), 11]], 0.45, seedOf(ri, r[0], 3)), style: st('none', c.field === 'econ' ? 'var(--econ)' : 'var(--ds)', 1.6, ';stroke-linecap:round') }, s);
+      });
+      c.years.forEach(function (y) { fieldMark(s, c.field, sx(y), 11, 7.5); });
+      T(s, 4, 28, String(a), 't-tick', { style: 'font-family:var(--serif);font-size:10.5px;fill:var(--ink-2)' });
+      T(s, 124, 28, String(b), 't-tick', { 'text-anchor': 'end', style: 'font-family:var(--serif);font-size:10.5px;fill:var(--ink-2)' });
+    });
+
+    // first-person wording of the volunteering notes in data.js (same facts)
+    var VOICE = {
+      'Women in Data Science, Zurich': 'I am vice president and curate speakers for conferences and workshops on data science and AI.',
+      'Poliferie': 'Higher-education outreach to students across Italy; I designed and analysed the pre/post surveys.'
+    };
+    var al = document.getElementById('alsoList');
+    C.volunteering.slice().sort(function (a, b) { return b.years[0] - a.years[0]; }).forEach(function (v) {
+      var li = H('li', null, al), ys = v.years;
+      var when = ys[ys.length - 1] >= 2027 ? ys[0] + '–' : yearsText(ys);
+      H('span', { 'class': 'when' }, li, when);
+      H('strong', { style: 'font-weight:500' }, li, v.title);
+      li.appendChild(document.createTextNode(' — ' + (VOICE[v.title] || v.note)));
+    });
+    var lang = H('li', null, al);
+    H('span', { 'class': 'when' }, lang, 'Languages');
+    lang.appendChild(document.createTextNode(C.languages.join(', ')));
+    var ints = C.person.interests.map(function (s) { return s === 'traveling' ? 'travelling' : s; });
+    document.getElementById('life').textContent = 'Away from the desk: ' + ints.slice(0, -1).join(', ') + ' and ' + ints[ints.length - 1] + '.';
+
+    var mail = document.getElementById('mail');
+    mail.href = 'mailto:' + C.person.contactEmail;
+    mail.textContent = C.person.contactEmail;
+  }
+
+  /* ---------- boot ---------- */
+  function updateHint() {
+    document.getElementById('keyHint').textContent = wideMQ.matches
+      ? 'Hover, tap or tab onto a stretch of the line and its note opens in the margin. Arrow keys step through the chapters; Esc closes. Everything is also written out in the list under the chart.'
+      : 'Tap a stretch of the line and its note opens at the bottom of the screen. Everything is also written out in the list under the chart.';
+  }
+  updateHint();
+  if (wideMQ.addEventListener) wideMQ.addEventListener('change', updateHint);
+  renderKey();
+  renderChapterList();
+  renderLists();
+  var lastW = 0, started = false;
+  function renderAll() {
+    lastW = window.innerWidth;
+    renderPath();
+    renderNotes();
+    renderTools();
+    if (activeId) setActive(activeId);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    renderAll();
+    var hm = /^#(ch\d+)$/.exec(location.hash); // a link like #ch5 opens that chapter's note
+    if (hm && chapters.some(function (c) { return c.id === hm[1]; })) setActive(hm[1]);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (started) renderAll(); else start(); });
+    setTimeout(start, 1500);
+  } else start();
+  var rt = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    clearTimeout(rt); rt = setTimeout(renderAll, 150);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federica Mascolo · postcards from a path</title>
+<script>
+// ===== data.js, copied verbatim =====
+// Shared data for all prototypes. It comes from the CV, Google Scholar and the owner's own answers.
+// Dates are decimal years: m(2020, 4) means April 2020.
+// Fields marked "estimate" or "guess" are approximate, and the page must say so where they are shown.
+
+const m = (y, mo) => y + (mo - 1) / 12;
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+
+window.CAREER = {
+  person: {
+    name: 'Federica Mascolo',
+    roleNow: 'Data scientist at SWISS (Lufthansa Group), from January 2027',
+    background: 'PhD economist (University of St. Gallen): causal inference, causal machine learning, microeconometrics',
+    contactEmail: 'federica.mascolo@unisg.ch', // the ONLY personal detail allowed on the site
+    links: { scholar: 'https://scholar.google.com/citations?user=HNkJbvAAAAAJ' },
+    interests: ['hiking', 'traveling', 'cooking', 'gardening'],
+  },
+
+  // The main activity at each moment, contiguous in time.
+  // dsShare = share of working time spent on data science / ML, from 0 to 1.
+  // These are the owner's own rough estimates (confirmed by her), except the SWISS value, which is a guess.
+  periods: [
+    {a: m(2014, 9),  b: m(2017, 9),  dsShare: 0.00, kind: 'study', title: 'BSc Economics', org: 'University of Bologna', when: 'Sep 2014 – Jul 2017', city: 'Bologna', note: 'Final grade 109/110'},
+    {a: m(2017, 9),  b: m(2019, 5),  dsShare: 0.15, kind: 'study', title: 'MSc Economics', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna', note: '110/110 cum laude; exchange at VU Amsterdam, Sep–Dec 2018'},
+    {a: m(2019, 5),  b: m(2019, 10), dsShare: 0.70, kind: 'work',  title: 'Research assistant', org: 'University of Bologna', when: 'May – Sep 2019', city: 'Bologna', note: 'Built end-to-end machine-learning pipelines on student administrative data to predict and reduce dropout'},
+    {a: m(2019, 10), b: m(2020, 1),  dsShare: 0.15, kind: 'study', title: 'MSc Economics (final term)', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna', note: '110/110 cum laude'},
+    {a: m(2020, 1),  b: m(2020, 4),  dsShare: 0.10, kind: 'work',  title: 'Teaching: Intermediate Macroeconomics (Master)', org: 'Johns Hopkins SAIS', when: 'Jan – Mar 2020', city: 'Bologna'},
+    {a: m(2020, 4),  b: m(2021, 4),  dsShare: 0.80, kind: 'work',  title: 'Trainee, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr 2020 – Mar 2021', city: 'Frankfurt', note: 'Automated validation and update pipelines for loan-level data (PySpark, SQL); cleaned and maintained firm-level data (Orbis)'},
+    {a: m(2021, 4),  b: m(2022, 1),  dsShare: 0.60, kind: 'work',  title: 'Research analyst, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr – Dec 2021', city: 'Frankfurt', note: 'Quality of ECB microdata on banks, firms and loans; analysis and charts for Governing Council reports and press conferences; research on loan guarantees'},
+    {a: m(2022, 1),  b: m(2022, 3),  dsShare: 0.85, kind: 'work',  title: 'External consultant, Economics Department', org: 'OECD', when: 'Jan – Feb 2022', note: 'Text-analysis tool that classifies OECD macro-policy abstracts into policy categories'},
+    {a: m(2022, 3),  b: m(2024, 6),  dsShare: 0.50, kind: 'both',  title: 'PhD in Economics and Econometrics', org: 'University of St. Gallen (Swiss Institute for Empirical Economic Research)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal machine learning on Swiss unemployment microdata (SECO, BFS): heterogeneous effects of labour-market programmes, turned into targeting rules'},
+    {a: m(2024, 6),  b: m(2024, 10), dsShare: 0.50, kind: 'work',  title: 'PhD internship', org: 'European Bank for Reconstruction and Development', when: 'Jun – Sep 2024', city: 'London', note: 'Firm-level data on 1.8 million firms (Orbis); contributed to the Transition Report on industrial policies and firms'},
+    {a: m(2024, 10), b: m(2027, 1),  dsShare: 0.50, kind: 'both',  title: 'PhD in Economics and Econometrics', org: 'University of St. Gallen (Swiss Institute for Empirical Economic Research)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal machine learning on Swiss unemployment microdata (SECO, BFS): heterogeneous effects of labour-market programmes, turned into targeting rules'},
+    {a: m(2027, 1),  b: 2028,        dsShare: 0.80, kind: 'work',  future: true, dsShareIsGuess: true, title: 'Data scientist', org: 'SWISS (Lufthansa Group)', when: 'from January 2027', city: 'Zürich', note: 'The next chapter'},
+  ],
+
+  // Lanes for an overview: what she studied, and where she worked.
+  studies: [
+    {a: m(2014, 9), b: m(2017, 8), label: 'BSc Economics', short: 'BSc', place: 'Bologna'},
+    {a: m(2017, 9), b: m(2020, 1), label: 'MSc Economics', short: 'MSc', place: 'Bologna'},
+    {a: m(2018, 9), b: m(2019, 1), label: 'Exchange semester', short: 'exchange', place: 'Amsterdam'},
+    {a: m(2022, 2), b: m(2027, 1), label: 'PhD Economics & Econometrics', short: 'PhD', place: 'St. Gallen'},
+  ],
+  jobs: [
+    {a: m(2019, 5), b: m(2019, 10), label: 'Research assistant', short: 'RA', org: 'University of Bologna'},
+    {a: m(2020, 1), b: m(2020, 4),  label: 'Teaching macro', short: 'SAIS', org: 'Johns Hopkins SAIS'},
+    {a: m(2020, 4), b: m(2022, 1),  label: 'Monetary Policy Data Center', short: 'ECB', org: 'European Central Bank'},
+    {a: m(2022, 1), b: m(2022, 3),  label: 'External consultant', short: 'OECD', org: 'OECD'},
+    {a: m(2024, 6), b: m(2024, 10), label: 'PhD internship', short: 'EBRD', org: 'EBRD'},
+    {a: m(2027, 1), b: 2028,        label: 'Data scientist', short: 'SWISS', org: 'SWISS (Lufthansa Group)', future: true},
+  ],
+
+  // Cities where she lived. Amsterdam and London were temporary.
+  moves: [
+    {t: m(2014, 9),  city: 'Bologna'},
+    {t: m(2018, 9),  city: 'Amsterdam', temporary: true},
+    {t: m(2019, 1),  city: 'Bologna'},
+    {t: m(2020, 4),  city: 'Frankfurt'},
+    {t: m(2022, 2),  city: 'Zürich'},
+    {t: m(2024, 6),  city: 'London', temporary: true},
+    {t: m(2024, 10), city: 'Zürich'},
+  ],
+
+  // Research outputs. Only the published and preprint entries are on Google Scholar.
+  // More papers in progress will be added later; leave room in the design for them.
+  papers: [
+    {t: m(2021, 11), status: 'working paper', title: 'Loan guarantees and credit-risk reallocation', titleIsPlaceholder: true, venue: 'ECB working paper', authors: 'F. Mascolo et al.', field: 'econ'},
+    {t: m(2024, 7),  status: 'published', title: 'Enabling decision making with the modified causal forest: Policy trees for treatment assignment', authors: 'H. Bodory, F. Mascolo, M. Lechner', venue: 'Algorithms 17 (7), 318, 2024', field: 'mix'},
+    {t: m(2024, 10), status: 'preprint', title: 'From average effects to targeted assignment: a causal machine learning analysis of Swiss active labor market policies', authors: 'F. Mascolo, N. Bearth, F. Muny, M. Lechner, J. Mareckova', venue: 'arXiv:2410.23322', url: 'https://arxiv.org/abs/2410.23322', field: 'mix'},
+    {t: m(2024, 11), status: 'report', title: 'Transition Report: industrial policies and firms (contribution)', authors: 'EBRD', venue: 'EBRD Transition Report 2024', field: 'econ'},
+  ],
+  // Things she built (data-science side).
+  projects: [
+    {t: m(2019, 8),  title: 'ML pipeline predicting student dropout', org: 'University of Bologna'},
+    {t: m(2020, 9),  title: 'Automated validation pipelines for loan-level data (PySpark, SQL)', org: 'ECB'},
+    {t: m(2021, 7),  title: 'Analysis and charts for ECB Governing Council reports and press conferences', org: 'ECB'},
+    {t: m(2022, 2),  title: 'Text classifier for OECD macro-policy documents', org: 'OECD'},
+  ],
+
+  teaching: [
+    {course: 'Intermediate Macroeconomics (Master)', org: 'Johns Hopkins SAIS', years: [2020], field: 'econ'},
+    {course: 'Predictive Econometrics (MSc): machine-learning methods and model evaluation', org: 'University of St. Gallen', years: [2023, 2024, 2025, 2026], field: 'ds'},
+    {course: 'Data Handling (BSc): APIs, data cleaning, data manipulation', org: 'University of St. Gallen', years: [2024, 2025, 2026], field: 'ds'},
+    {course: 'Microeconomics (BSc)', org: 'University of St. Gallen', years: [2024], field: 'econ'},
+    {course: 'Econometrics (BSc): linear regression, causal inference, empirical methods', org: 'University of St. Gallen', years: [2026], field: 'econ'},
+  ],
+
+  volunteering: [
+    {years: range(2019, 2022), title: 'Poliferie', note: 'Higher-education outreach to students across Italy; designed and analysed pre/post surveys'},
+    {years: [2026, 2027], title: 'Women in Data Science, Zurich', note: 'Vice President; curates speakers for conferences and workshops on data science and AI'},
+  ],
+
+  // Tools and methods by year. field: econ | ds | mix (causal ML is where the two meet).
+  // She confirmed that programming tools started in 2020. The exact end years are my guesses.
+  tools: [
+    {id: 'theory',  label: 'economic theory',  field: 'econ', years: [...range(2014, 2020), 2024]},
+    {id: 'metrics', label: 'econometrics',     field: 'econ', years: range(2015, 2026)},
+    {id: 'policy',  label: 'policy analysis',  field: 'econ', years: range(2021, 2026)},
+    {id: 'stata',   label: 'Stata',            field: 'econ', years: range(2020, 2026)},
+    {id: 'cml',     label: 'causal ML',        field: 'mix',  years: range(2022, 2026)},
+    {id: 'ml',      label: 'machine learning', field: 'ds',   years: [2019, ...range(2022, 2027)]},
+    {id: 'python',  label: 'Python',           field: 'ds',   years: range(2020, 2027)},
+    {id: 'r',       label: 'R',                field: 'ds',   years: range(2020, 2026)},
+    {id: 'sql',     label: 'SQL',              field: 'ds',   years: [2020, 2021, 2027]},
+    {id: 'pyspark', label: 'PySpark',          field: 'ds',   years: [2020, 2021]},
+    {id: 'text',    label: 'text analysis',    field: 'ds',   years: [2022]},
+  ],
+
+  languages: ['Italian (native)', 'English (proficient)', 'German (basic)'],
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Courier+Prime:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* paper and ink. Categorical pair validated with validate_palette.js on #fbf7ee and #f1eadb (light, all pairs): ALL PASS */
+  --page: #f1eadb;
+  --card: #fbf7ee;
+  --stamp: #efe2c8;
+  --ink: #2a2520;
+  --ink-2: #5f564b;
+  --pencil: #8a8174;
+  --econ: #c0542f;   /* economics: terracotta ink, always drawn as a straight stroke */
+  --ds: #2f66a8;     /* data science: blue ink, always drawn as beads */
+  --hair: #ddd2bf;
+  --axis: #b9ad98;
+  --wash: rgba(138, 112, 72, 0.13);
+  --pm: #4b4239;
+  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Courier Prime', 'Courier New', monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { background: var(--page) var(--grain); }
+body { margin: 0; color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: hidden; }
+a { color: var(--ink); text-decoration-color: var(--econ); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.hand { font-family: var(--hand); }
+.mono { font-family: var(--mono); }
+
+/* ---------- intro ---------- */
+.intro { padding-top: 56px; padding-bottom: 8px; }
+.eyebrow { font: 700 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+.eyebrow span { display: inline-block; border: 1.5px solid var(--ink-2); border-radius: 999px; padding: 5px 10px 4px; transform: rotate(-2deg); }
+h1 { font: 700 76px/.95 var(--hand); margin: 0 0 14px; letter-spacing: -.01em; }
+.lede { font-size: 21px; line-height: 1.45; max-width: 760px; margin: 0 0 10px; }
+.lede-2 { font: 400 24px/1.25 var(--hand); color: var(--ink-2); max-width: 720px; margin: 0; }
+
+/* ---------- sections ---------- */
+section.block { padding-top: 64px; }
+.sec-label { font: 700 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+h2 { font: 700 44px/1 var(--hand); margin: 0 0 8px; }
+.sec-intro { margin: 0 0 22px; max-width: 720px; color: var(--ink-2); }
+
+/* ---------- overview ---------- */
+.ov-key { list-style: none; padding: 0; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--ink); }
+.ov-key li { display: flex; align-items: center; gap: 7px; }
+.ov-key svg { flex: none; overflow: visible; }
+.ov-note { font: 400 19px/1.2 var(--hand); color: var(--ink-2); margin: 4px 0 8px; }
+.ov-fig { position: relative; }
+.ov-fig svg { display: block; overflow: visible; }
+.ov-fig svg:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.ov-fig a text { cursor: pointer; }
+.ov-fig a:hover text, .ov-fig a:focus text { text-decoration: underline; }
+details.tableview { margin-top: 18px; font-size: 14px; }
+details.tableview summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+details.tableview summary:hover { color: var(--ink); }
+.tv-scroll { overflow-x: auto; }
+table.tv { border-collapse: collapse; margin: 12px 0 18px; min-width: 560px; width: 100%; }
+table.tv caption { text-align: left; font-size: 13px; color: var(--ink-2); padding-bottom: 6px; }
+table.tv th, table.tv td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+table.tv th { font-weight: 600; font-size: 12.5px; color: var(--ink-2); }
+table.tv td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- postcards ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 36px; align-items: stretch; }
+.card { position: relative; perspective: 2000px; transform: rotate(var(--tilt, 0deg)); transition: transform .45s ease; }
+.card:hover, .card:focus-within { transform: rotate(0deg); }
+.card-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .75, .25, 1); }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; min-width: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--card) var(--grain); border-radius: 3px; padding: 18px 20px 12px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 0 0 1px rgba(90, 70, 40, .10), 0 14px 26px -16px rgba(60, 40, 20, .45), 0 2px 4px -2px rgba(60,40,20,.2); }
+.face.back { transform: rotateY(180deg); }
+.flippable .face { cursor: pointer; }
+.flippable .face .cal, .flippable .face .side, .flippable .face a { cursor: auto; }
+.card-head { padding-right: 136px; min-height: 92px; }
+.city { font: 700 42px/1 var(--hand); margin: 0; }
+.card-sub { font-size: 13px; line-height: 1.4; color: var(--ink-2); margin: 4px 0 0; }
+.card-sub b { color: var(--ink); font-weight: 600; }
+svg.stamp { position: absolute; top: 10px; right: 12px; overflow: visible; }
+.stamp .bite { fill: var(--card); }
+.card-body { display: grid; grid-template-columns: min-content minmax(0, 1fr); grid-template-areas: "cal side" "bag side"; gap: 12px 18px; margin-top: 6px; align-items: start; align-content: start; flex: 1; }
+svg.cal { grid-area: cal; display: block; overflow: visible; touch-action: manipulation; }
+.card-body .side { grid-area: side; }
+.card-body .bag { grid-area: bag; max-width: 340px; }
+.card-body.narrow { grid-template-areas: "cal side" "cal bag"; }
+.card-body.narrow .bag { max-width: none; }
+svg.cal:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+svg.cal .m { transition: opacity .2s; }
+svg.cal.dimming .m:not(.hl) { opacity: .18; }
+.side { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.35; }
+.side-h { font: 700 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 2px 0 6px; }
+.side-h span { letter-spacing: 0; text-transform: none; font-weight: 400; }
+.periods { list-style: none; margin: 0; padding: 0; }
+.periods li { display: grid; grid-template-columns: 32px 1fr; column-gap: 7px; padding: 4px 4px 5px 0; border-radius: 3px; }
+.periods li:hover, .periods li:focus-visible { background: rgba(42,37,32,.05); }
+.periods li svg { grid-row: 1 / span 3; margin-top: 2px; overflow: visible; }
+.pt { font-weight: 600; }
+.pw, .pv { color: var(--ink-2); font-size: 12px; }
+.periods li.away-else .pt { font-weight: 500; }
+.tools { margin: 0; line-height: 1.9; }
+.tool { display: inline-block; white-space: nowrap; margin-right: 9px; line-height: 1.25; padding-bottom: 3px; }
+.tool.econ { background: linear-gradient(var(--econ), var(--econ)) 0 100% / 100% 1.8px no-repeat; }
+.tool.ds { background: radial-gradient(circle, var(--ds) 1.25px, transparent 1.7px) 0 100% / 4.6px 4px repeat-x; }
+.tool.mix { padding-bottom: 7px; background: linear-gradient(var(--econ), var(--econ)) 0 calc(100% - 4.5px) / 100% 1.6px no-repeat, radial-gradient(circle, var(--ds) 1.25px, transparent 1.7px) 0 100% / 4.6px 4px repeat-x; }
+.tool.guess { filter: grayscale(1); opacity: .85; }
+.turn { align-self: flex-end; margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 4px 2px; font: 400 18px/1 var(--hand); color: var(--ink-2); cursor: pointer; }
+.turn:hover { color: var(--ink); }
+.turn svg { transition: transform .4s; }
+.turn:hover svg { transform: rotate(-40deg); }
+
+/* back of the card */
+.back-grid { display: grid; grid-template-columns: 1.08fr 1px 1fr; gap: 0 20px; flex: 1; }
+.back-grid .divider { background: var(--axis); opacity: .7; margin: 6px 0; }
+.back-note { font: 400 21px/1.22 var(--hand); color: var(--ink); }
+.back-note p { margin: 0 0 8px; }
+.back-note .to { font-size: 17px; color: var(--ink-2); margin-bottom: 4px; }
+.back-note .sign { text-align: right; font-size: 23px; }
+.back-key h4 { font: 700 23px/1 var(--hand); margin: 2px 0 6px; padding-right: 64px; }
+.back-key ul { list-style: none; margin: 0; padding: 0; font: 400 17px/1.15 var(--hand); }
+.back-key li { display: grid; grid-template-columns: 30px 1fr; gap: 6px; align-items: start; padding: 4px 0 5px; border-bottom: 1px solid var(--hair); }
+.back-key li svg { overflow: visible; margin-top: 1px; }
+.back-key .est { color: var(--ink-2); }
+.mini-pm { position: absolute; top: 12px; right: 14px; opacity: .85; }
+
+/* legend card */
+.keycard .face { cursor: default; }
+.keycard { display: flex; }
+.keycard .face { flex: 1; }
+.kc-body { display: block; margin-top: 10px; }
+.kc-ex { display: block; max-width: 100%; overflow: visible; margin-bottom: 8px; }
+.kc-list { list-style: none; padding: 0; margin: 0; font-size: 12.8px; line-height: 1.35; columns: 2; column-gap: 22px; }
+.kc-list li { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 4px 0 6px; border-bottom: 1px solid var(--hair); break-inside: avoid; }
+.kc-list svg { overflow: visible; margin-top: 1px; }
+.kc-foot { font: 400 19px/1.2 var(--hand); color: var(--ink-2); margin: 10px 0 0; }
+
+/* ---------- research ---------- */
+.papers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+.paper { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 16px 14px 12px; background: var(--card) var(--grain); border-radius: 3px; box-shadow: 0 0 0 1px rgba(90,70,40,.10), 0 8px 18px -14px rgba(60,40,20,.5); }
+.paper svg { overflow: visible; }
+.paper p { margin: 0; }
+.p-meta { font: 400 12px/1.4 var(--mono); color: var(--ink-2); }
+.p-title { font-weight: 600; line-height: 1.35; margin: 3px 0 4px !important; }
+.p-title.tbc { font: 700 22px/1.1 var(--hand); }
+.p-sub { font-weight: 400; color: var(--ink-2); font-size: 14px; }
+.p-auth { font-size: 13.5px; color: var(--ink-2); }
+.p-auth strong { color: var(--ink); font-weight: 600; }
+.p-venue { font-size: 13.5px; font-style: italic; color: var(--ink-2); }
+.paper.placeholder { background: transparent; box-shadow: none; border: 1.5px dashed var(--axis); }
+.paper.placeholder p { font: 400 20px/1.2 var(--hand); color: var(--ink-2); }
+.scholar { margin: 18px 0 0; font-size: 14.5px; }
+
+/* ---------- teaching ---------- */
+.teach-scroll { overflow-x: auto; }
+table.teach { border-collapse: collapse; width: 100%; min-width: 330px; }
+table.teach th, table.teach td { border-bottom: 1px solid var(--hair); padding: 8px 6px; text-align: center; vertical-align: middle; }
+table.teach thead th { font: 400 12px/1 var(--mono); color: var(--ink-2); }
+table.teach th[scope=row] { text-align: left; font-weight: 400; padding-left: 0; }
+.c-name { font-weight: 600; display: block; }
+.c-sub { color: var(--ink-2); font-size: 13px; display: block; }
+.c-field { font-size: 12.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; }
+table.teach td svg { overflow: visible; display: inline-block; }
+
+/* ---------- life + contact ---------- */
+.life-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.ps { font: 400 23px/1.28 var(--hand); margin: 0; }
+.life-list { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
+.life-list li { padding: 8px 0; border-bottom: 1px solid var(--hair); }
+.life-list b { font-weight: 600; }
+.contact-card { position: relative; max-width: 760px; background: var(--card) var(--grain); border-radius: 3px; padding: 24px 26px; transform: rotate(-.6deg);
+  box-shadow: 0 0 0 1px rgba(90, 70, 40, .10), 0 14px 26px -16px rgba(60, 40, 20, .45); display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 26px; }
+.contact-card .divider { background: var(--axis); opacity: .7; }
+.contact-card .msg { font: 400 23px/1.25 var(--hand); margin: 0; }
+.addr { padding-top: 70px; }
+.addr p { margin: 0; padding: 6px 0 4px; border-bottom: 1px solid var(--axis); font-size: 16px; }
+.addr .email { font-weight: 600; font-size: 17px; word-break: break-all; }
+.stampbox { position: absolute; top: 18px; right: 22px; width: 58px; height: 68px; border: 1.5px dashed var(--axis); display: grid; place-items: center; text-align: center; font: 400 15px/1 var(--hand); color: var(--ink-2); }
+footer { padding: 70px 0 60px; font-size: 13px; color: var(--ink-2); }
+
+/* ---------- tooltip ---------- */
+#tip { position: fixed; left: 0; top: 0; z-index: 50; max-width: 290px; background: #fffdf8; color: var(--ink); border: 1px solid rgba(42,37,32,.16); border-radius: 4px; padding: 8px 10px 9px; font: 12.5px/1.4 var(--sans); box-shadow: 0 8px 20px -10px rgba(40,30,20,.45); pointer-events: none; }
+#tip[hidden] { display: none; }
+#tip .t-h { color: var(--ink-2); margin-bottom: 2px; }
+#tip .t-h strong { color: var(--ink); }
+#tip .t-v { margin: 3px 0 1px; }
+#tip .t-v strong { font-size: 14px; }
+#tip .t-n { color: var(--ink-2); font-style: italic; }
+#tip .t-e { display: flex; gap: 6px; align-items: flex-start; margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--hair); }
+#tip .t-e svg { flex: none; overflow: visible; margin-top: 1px; }
+.kk { display: inline-block; width: 15px; vertical-align: middle; margin: 0 5px 2px 0; }
+.kk.ds { height: 5px; background: radial-gradient(circle, var(--ds) 1.5px, transparent 1.9px) 0 50% / 4.6px 5px repeat-x; }
+.kk.econ { height: 0; border-top: 2px solid var(--econ); }
+.kk.pencil { height: 0; border-top: 1.5px solid var(--pencil); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px) {
+  .card-grid { grid-template-columns: minmax(0, 600px); justify-content: center; }
+  .papers { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 14px; }
+  .intro { padding-top: 34px; }
+  h1 { font-size: 56px; }
+  .lede { font-size: 18px; }
+  .lede-2 { font-size: 21px; }
+  h2 { font-size: 36px; }
+  section.block { padding-top: 48px; }
+  .card { --tilt: 0deg !important; }
+  .face { padding: 14px 12px 10px; }
+  .card-head { padding-right: 112px; min-height: 84px; }
+  .city { font-size: 34px; }
+  svg.stamp { transform: scale(.84); transform-origin: top right; right: 6px; top: 6px; }
+  .card-body, .card-body.narrow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cal" "side" "bag"; gap: 14px; }
+  .back-grid { grid-template-columns: 1fr; gap: 12px; }
+  .back-grid .divider { height: 1px; margin: 0; }
+  .back-key h4 { padding-right: 0; }
+  .mini-pm { display: none; }
+  .kc-list { columns: 1; }
+  .life-grid { grid-template-columns: 1fr; }
+  table.teach th, table.teach td { padding: 7px 1px; }
+  table.teach thead th { font-size: 10px; letter-spacing: -.02em; }
+  table.teach th[scope=row] { width: 128px; padding-right: 6px; }
+  .c-name { font-size: 14px; line-height: 1.3; }
+  .c-sub { font-size: 12px; }
+  .c-field { font-size: 11.5px; }
+  .contact-card { grid-template-columns: 1fr; gap: 14px; padding: 20px 16px; transform: none; }
+  .contact-card .divider { height: 1px; }
+  .addr { padding-top: 0; }
+  .stampbox { top: 14px; right: 14px; width: 48px; height: 56px; font-size: 13px; }
+  .contact-card .msg { padding-right: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-inner, .turn svg, svg.cal .m { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-s" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="intro wrap">
+  <p class="eyebrow"><span>postcards · 2014 → 2027</span></p>
+  <h1>Federica Mascolo</h1>
+  <p class="lede">I'm an economist finishing a PhD at the University of St. Gallen on causal machine learning, and in January 2027 I start as a data scientist at SWISS.</p>
+  <p class="lede-2">My work has gone back and forth between economics and data science more than once. Here it is as postcards: one per city, one stem per month.</p>
+</header>
+
+<main>
+<section class="block wrap" id="route" aria-labelledby="route-h">
+  <p class="sec-label">the route</p>
+  <h2 id="route-h">Back and forth, month by month</h2>
+  <ul class="ov-key" id="ov-key"></ul>
+  <p class="ov-note" id="ov-note">All shares are my own rough estimates. The SWISS one is a guess.</p>
+  <div class="ov-fig" id="ov-fig"></div>
+  <details class="tableview">
+    <summary>Read the route as a table</summary>
+    <div class="tv-scroll" id="tv"></div>
+  </details>
+</section>
+
+<section class="block wrap" id="postcards" aria-labelledby="cards-h">
+  <p class="sec-label">the postcards</p>
+  <h2 id="cards-h">One card per city</h2>
+  <p class="sec-intro">Every card uses the same marks, so you can lay them side by side. Click a card, or its “turn over” button, to read the back: a key and a short note. Hover or tab into a calendar to read single months.</p>
+  <div class="card-grid" id="card-grid"></div>
+</section>
+
+<section class="block wrap" id="research" aria-labelledby="research-h">
+  <p class="sec-label">research</p>
+  <h2 id="research-h">Papers</h2>
+  <p class="sec-intro">Causal inference and causal machine learning applied to labour-market policy, plus earlier work on credit at the ECB. The little page next to each one is the same mark as on the postcards.</p>
+  <ul class="papers" id="papers"></ul>
+  <p class="scholar">Published papers and preprints are also on <a id="scholar-link" href="#">Google Scholar</a>.</p>
+</section>
+
+<section class="block wrap" id="teaching" aria-labelledby="teaching-h">
+  <p class="sec-label">teaching</p>
+  <h2 id="teaching-h">Courses I've taught</h2>
+  <p class="sec-intro">One triangle per year I taught the course. Inside it, a straight stroke marks an economics course and a bead marks a data-science one.</p>
+  <div class="teach-scroll" id="teach"></div>
+</section>
+
+<section class="block wrap" id="life" aria-labelledby="life-h">
+  <p class="sec-label">off the clock</p>
+  <h2 id="life-h">P.S.</h2>
+  <div class="life-grid" id="life-grid"></div>
+</section>
+
+<section class="block wrap" id="contact" aria-labelledby="contact-h">
+  <p class="sec-label">contact</p>
+  <h2 id="contact-h">Write to me</h2>
+  <div class="contact-card" id="contact-card"></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Drawn from my CV, Google Scholar and my own estimates of how my time was split. Shares of time are rough; the SWISS share is a guess; tool years are approximate. Prototype v3, “Postcards”.</p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+const C = window.CAREER;
+const NS = 'http://www.w3.org/2000/svg';
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MI = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+
+/* ---------- helpers ---------- */
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function H(tag, attrs, parent, text) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, str, attrs) { const t = S('text', Object.assign({ x, y }, attrs || {}), parent); t.textContent = str; return t; }
+function rng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const toI = t => Math.round(t * 12);
+const yOf = i => Math.floor(i / 12);
+const mOf = i => i - yOf(i) * 12;
+const fmt = i => MN[mOf(i)] + ' ' + yOf(i);
+const pct = v => Math.round(v * 100) + '%';
+const ORG_SHORT = { 'European Central Bank': 'ECB', 'European Bank for Reconstruction and Development': 'EBRD' };
+const orgShort = o => ORG_SHORT[o] || o.replace(/ \(.*\)$/, '');
+
+/* ---------- month model ---------- */
+const START = toI(C.periods[0].a);
+const END = toI(C.periods[C.periods.length - 1].b) - 1;
+const N = END - START + 1;
+const MOVES = C.moves.map(v => ({ i: toI(v.t), city: v.city, temp: !!v.temporary }));
+const periodKey = p => p.org + '|' + p.title.replace(/ \(final term\)$/, '');
+const MONTHS = [];
+const BY = {};
+for (let i = START; i <= END; i++) {
+  const p = C.periods.find(q => toI(q.a) <= i && i < toI(q.b));
+  let mv = MOVES[0];
+  for (const v of MOVES) if (v.i <= i) mv = v;
+  const md = { i, p, ds: p.dsShare, future: !!p.future, guess: !!p.dsShareIsGuess, city: mv.city, away: mv.temp, events: [], pk: periodKey(p) };
+  md.ch = md.future ? 'swiss' : mv.city === 'Amsterdam' ? 'amsterdam' : mv.city === 'Bologna' ? 'bologna' : mv.city === 'Frankfurt' ? 'frankfurt' : 'zurich';
+  MONTHS.push(md); BY[i] = md;
+}
+const EVENTS = [];
+C.papers.forEach(d => EVENTS.push({ kind: 'paper', i: toI(d.t), field: d.field, d }));
+C.projects.forEach(d => EVENTS.push({ kind: 'built', i: toI(d.t), field: 'ds', d }));
+EVENTS.forEach(e => { if (BY[e.i]) BY[e.i].events.push(e); });
+const COURSE_YEARS = [];
+C.teaching.forEach(c => {
+  const tp = C.periods.find(p => p.org === c.org);
+  c.years.forEach(y => {
+    let ch = null;
+    if (tp) ch = BY[toI(tp.a)].ch; else if (BY[y * 12 + 6]) ch = BY[y * 12 + 6].ch;
+    COURSE_YEARS.push({ year: y, c, ch });
+  });
+});
+const eventLabel = e => {
+  if (e.kind === 'built') return 'Built: ' + e.d.title;
+  const st = e.d.status.charAt(0).toUpperCase() + e.d.status.slice(1);
+  return st + ': ' + (e.d.titleIsPlaceholder ? 'title to come (' + e.d.venue + ')' : e.d.title);
+};
+const shareText = (ds, guess) => guess ? 'my guess: about ' + pct(ds) + ' data science'
+  : ds === 0 ? 'all economics' : 'about ' + pct(ds) + ' data science';
+
+/* ---------- the glyph vocabulary (identical everywhere) ---------- */
+// A month is a stem split at its baseline: economics as a straight terracotta stroke on one side,
+// data science as blue beads on a thread on the other. Lengths are shares of that month.
+function stem(g, o) {
+  const ds = o.ds, eLen = (1 - ds) * o.L, dLen = ds * o.L, gap = o.gap == null ? .7 : o.gap;
+  const j = a => (o.rand() - .5) * a;
+  const econCol = o.future ? 'var(--pencil)' : 'var(--econ)';
+  const dsCol = o.future ? 'var(--pencil)' : 'var(--ds)';
+  if (eLen > .3) {
+    let d;
+    if (o.v) { const y1 = o.y + gap, y2 = o.y + gap + eLen; d = `M${(o.x + j(.4)).toFixed(2)} ${y1.toFixed(2)}Q${(o.x + j(1)).toFixed(2)} ${((y1 + y2) / 2).toFixed(2)} ${(o.x + j(.4)).toFixed(2)} ${y2.toFixed(2)}`; }
+    else { const x1 = o.x - gap, x2 = o.x - gap - eLen; d = `M${x1.toFixed(2)} ${(o.y + j(.4)).toFixed(2)}Q${((x1 + x2) / 2).toFixed(2)} ${(o.y + j(1)).toFixed(2)} ${x2.toFixed(2)} ${(o.y + j(.4)).toFixed(2)}`; }
+    S('path', { d, fill: 'none', stroke: econCol, 'stroke-width': o.future ? o.w * .7 : o.w, 'stroke-linecap': 'butt' }, g);
+  }
+  if (dLen > .3) {
+    // the thread shows the exact length; beads make it data science at a glance
+    const a = gap, b = gap + dLen;
+    S('path', { d: o.v ? `M${o.x} ${o.y - a}V${o.y - b}` : `M${o.x + a} ${o.y}H${o.x + b}`, stroke: dsCol, 'stroke-width': .7, opacity: o.future ? .8 : .55 }, g);
+    const n = Math.max(1, Math.round(dLen / o.sp)), s = dLen / n;
+    for (let k = 0; k < n; k++) {
+      const off = gap + (k + .5) * s, r = o.r * (1 + j(.14));
+      const cx = o.v ? o.x + j(.35) : o.x + off, cy = o.v ? o.y - off : o.y + j(.35);
+      if (o.future) S('circle', { cx: cx.toFixed(2), cy: cy.toFixed(2), r: (r * .92).toFixed(2), fill: 'var(--card)', stroke: dsCol, 'stroke-width': .8 }, g);
+      else S('circle', { cx: cx.toFixed(2), cy: cy.toFixed(2), r: r.toFixed(2), fill: dsCol }, g);
+    }
+  }
+}
+// inside marks: straight stroke = economics, bead = data science, both = causal ML
+function marks(g, cx, cy, field, k) {
+  if (field === 'econ') S('path', { d: `M${cx - 2.6 * k} ${cy}H${cx + 2.6 * k}`, stroke: 'var(--econ)', 'stroke-width': 1.8 * k, 'stroke-linecap': 'round' }, g);
+  else if (field === 'ds') S('circle', { cx, cy, r: 1.75 * k, fill: 'var(--ds)' }, g);
+  else if (field === 'mix') {
+    S('path', { d: `M${cx - 2.5 * k} ${cy - 1.7 * k}H${cx + 2.5 * k}`, stroke: 'var(--econ)', 'stroke-width': 1.5 * k, 'stroke-linecap': 'round' }, g);
+    S('circle', { cx, cy: cy + 2 * k, r: 1.45 * k, fill: 'var(--ds)' }, g);
+  }
+}
+function gPaper(g, cx, cy, field, k = 1, pencil) {
+  const w = 8.8 * k, h = 11.4 * k, x0 = cx - w / 2, y0 = cy - h / 2, f = 2.9 * k;
+  const st = pencil ? 'var(--pencil)' : 'var(--ink)';
+  S('path', { d: `M${x0} ${y0}H${x0 + w - f}L${x0 + w} ${y0 + f}V${y0 + h}H${x0}Z`, fill: 'var(--card)', stroke: st, 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+  S('path', { d: `M${x0 + w - f} ${y0}V${y0 + f}H${x0 + w}`, fill: 'none', stroke: st, 'stroke-width': .8 }, g);
+  if (field) marks(g, cx, cy + 1.3 * k, field, k * .95);
+}
+function gBuilt(g, cx, cy, k = 1) {
+  const r = 5.7 * k;
+  S('path', { d: `M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}Z`, fill: 'var(--card)', stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+  marks(g, cx, cy, 'ds', k * .9);
+}
+function gCourse(g, cx, cy, field, k = 1) {
+  S('path', { d: `M${cx - 5.6 * k} ${cy + 4.4 * k}L${cx} ${cy - 5.4 * k}L${cx + 5.6 * k} ${cy + 4.4 * k}Z`, fill: 'var(--card)', stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+  marks(g, cx, cy + 1.4 * k, field, k * .85);
+}
+function gEvent(g, e, cx, cy, k = 1) { if (e.kind === 'paper') gPaper(g, cx, cy, e.field, k); else gBuilt(g, cx, cy, k); }
+function miniSvg(w, h, draw) { const s = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true', focusable: 'false' }); draw(s); return s; }
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById('tip');
+const live = document.getElementById('sr-live');
+function showTip(frag, rect) {
+  tip.replaceChildren(frag);
+  tip.hidden = false;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = rect.left + rect.width / 2 - tw / 2, y = rect.top - th - 10;
+  if (y < 8) y = rect.bottom + 10;
+  x = Math.max(8, Math.min(window.innerWidth - tw - 8, x));
+  tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+}
+function hideTip() { tip.hidden = true; }
+function announce(frag) { live.textContent = frag.textContent.replace(/\s+/g, ' ').trim(); }
+function monthTip(md) {
+  const f = document.createDocumentFragment();
+  const h = H('div', { class: 't-h' }, f); H('strong', null, h, fmt(md.i)); h.append(' · ' + md.city + (md.away ? ' (a few months away)' : ''));
+  H('div', null, f, md.p.title + ', ' + md.p.org);
+  const v = H('div', { class: 't-v' }, f);
+  H('span', { class: 'kk ' + (md.future ? 'pencil' : 'ds') }, v); H('strong', null, v, pct(md.ds)); v.append(' data science   ');
+  H('span', { class: 'kk ' + (md.future ? 'pencil' : 'econ') }, v); H('strong', null, v, pct(1 - md.ds)); v.append(' economics');
+  H('div', { class: 't-n' }, f, md.guess ? 'a guess: this has not happened yet' : 'my rough estimate');
+  md.events.forEach(e => { const r = H('div', { class: 't-e' }, f); r.appendChild(miniSvg(14, 14, s => gEvent(s, e, 7, 7, .95))); H('span', null, r, eventLabel(e)); });
+  return f;
+}
+
+/* ===================================================================
+   OVERVIEW: all months unrolled into one strip
+   =================================================================== */
+const NOTES = [
+  { a: [2014, 9], b: [2017, 8], side: 'econ', text: '2014–17 · economics only, in the BSc' },
+  { a: [2019, 5], b: [2019, 9], side: 'ds', text: '2019 · my first ML pipeline, as a research assistant', hint: [0, 'end'] },
+  { a: [2019, 10], b: [2020, 3], side: 'econ', text: 'late 2019 · back to economics: last MSc term, then teaching macro at SAIS' },
+  { a: [2020, 4], b: [2021, 12], side: 'ds', text: '2020–21 · data pipelines and charts at the ECB', hint: [1, 'mid'] },
+  { a: [2022, 1], b: [2022, 2], side: 'ds', text: '2022 · a text-analysis tool for the OECD', hint: [0, 'start'] },
+  { a: [2022, 3], b: [2026, 12], side: 'ds', text: '2022–26 · the PhD: both at once, as causal machine learning', hint: [1, 'start'] },
+  { a: [2027, 1], b: [2027, 12], side: 'ds', text: '2027 · SWISS: data science again (the share is a guess)', hint: [0, 'end'] },
+].map(n => Object.assign(n, { ia: n.a[0] * 12 + n.a[1] - 1, ib: n.b[0] * 12 + n.b[1] - 1 }));
+const CH_LABEL = { bologna: 'Bologna', amsterdam: 'Amsterdam', frankfurt: 'Frankfurt', zurich: 'Zürich · St. Gallen', swiss: 'SWISS' };
+const RUNS = [];
+MONTHS.forEach(md => {
+  const key = md.future ? 'swiss' : md.city;
+  const last = RUNS[RUNS.length - 1];
+  if (last && last.key === key) last.b = md.i; else RUNS.push({ key, a: md.i, b: md.i, ch: md.ch, away: md.away, city: md.city });
+});
+RUNS.forEach(r => { r.label = r.key === 'swiss' ? 'SWISS' : r.key === 'Zürich' ? 'Zürich · St. Gallen' : r.key; });
+
+function wrapText(textEl, str, maxW, lineH, x) {
+  const words = str.split(' ');
+  let line = [], tspan = S('tspan', { x, dy: 0 }, textEl), n = 1;
+  for (const w of words) {
+    line.push(w); tspan.textContent = line.join(' ');
+    if (tspan.getComputedTextLength() > maxW && line.length > 1) {
+      line.pop(); tspan.textContent = line.join(' ');
+      line = [w]; tspan = S('tspan', { x, dy: lineH }, textEl); tspan.textContent = w; n++;
+    }
+  }
+  return n;
+}
+
+let ovState = null;
+function renderOverview() {
+  const box = document.getElementById('ov-fig');
+  const W = Math.max(300, Math.round(box.clientWidth));
+  const vertical = W < 700;
+  box.replaceChildren();
+  hideTip();
+  const svg = S('svg', { width: W, tabindex: 0, role: 'group', 'aria-label': 'The whole route, one stem per month from September 2014 to December 2027. Use the arrow keys to read each month. The same data is in the table below.' }, box);
+  ovState = vertical ? drawOvV(svg, W) : drawOvH(svg, W);
+  renderOvKey(vertical);
+  wireOverview(svg);
+}
+
+function renderOvKey(vertical) {
+  const ul = document.getElementById('ov-key');
+  ul.replaceChildren();
+  const r = rng(11);
+  const item = (svg, text) => { const li = H('li', null, ul); li.appendChild(svg); H('span', null, li, text); };
+  item(miniSvg(vertical ? 30 : 12, vertical ? 12 : 30, s => { const v = !vertical; stem(s, { x: v ? 6 : 15, y: v ? 15 : 6, ds: .5, L: 13, v, r: 1.3, sp: 3.4, w: 1.8, rand: r }); }), 'one stem = one month');
+  item(miniSvg(22, 12, s => { for (let k = 0; k < 4; k++) S('circle', { cx: 3 + k * 5, cy: 6, r: 1.6, fill: 'var(--ds)' }, s); }), vertical ? 'beads, right of the line: share of my time on data science' : 'beads, above the line: share of my time on data science');
+  item(miniSvg(22, 12, s => S('path', { d: 'M1 6H21', stroke: 'var(--econ)', 'stroke-width': 2 }, s)), vertical ? 'straight ink, left: economics' : 'straight ink, below: economics');
+  item(miniSvg(22, 12, s => { S('path', { d: 'M1 6H9', stroke: 'var(--pencil)', 'stroke-width': 1.3 }, s); for (let k = 0; k < 2; k++) S('circle', { cx: 13 + k * 5, cy: 6, r: 1.5, fill: 'var(--card)', stroke: 'var(--pencil)', 'stroke-width': .8 }, s); }), 'pencil: still to come');
+  item(miniSvg(22, 14, s => S('rect', { x: 1, y: 1, width: 20, height: 12, fill: 'var(--wash)' }, s)), 'shaded: a few months away');
+  item(miniSvg(14, 14, s => gPaper(s, 7, 7, 'econ')), 'paper or report');
+  item(miniSvg(14, 14, s => gBuilt(s, 7, 7)), 'something I built');
+}
+
+function drawOvH(svg, W) {
+  const padL = 96, padR = 18, step = (W - padL - padR) / N;
+  const X = i => padL + (i - START + .5) * step;
+  const L = 62, y0 = 166, yLane = y0 + L + 14;
+  const yDown = yLane + 30, yCh = yDown + 50, yAx = yCh + 58, Hh = yAx + 6;
+  svg.setAttribute('height', Hh); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  const rand = rng(42);
+  // side labels and a ruler
+  const lab = S('g', { 'aria-hidden': 'true' }, svg);
+  T(lab, padL - 20, y0 - L * .5 + 2, 'data', { 'text-anchor': 'end', 'font-family': 'var(--hand)', 'font-size': 17, fill: 'var(--ink)' });
+  T(lab, padL - 20, y0 - L * .5 + 17, 'science', { 'text-anchor': 'end', 'font-family': 'var(--hand)', 'font-size': 17, fill: 'var(--ink)' });
+  T(lab, padL - 20, y0 + L * .5 + 6, 'economics', { 'text-anchor': 'end', 'font-family': 'var(--hand)', 'font-size': 17, fill: 'var(--ink)' });
+  const rx = padL - 9;
+  S('path', { d: `M${rx} ${y0 - L}V${y0 + L}M${rx - 3} ${y0 - L}H${rx + 3}M${rx - 3} ${y0 + L}H${rx + 3}M${rx - 2} ${y0}H${rx + 2}`, stroke: 'var(--axis)', 'stroke-width': 1, fill: 'none' }, lab);
+  T(lab, rx - 5, y0 - L + 3, '100%', { 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-size': 9, fill: 'var(--ink-2)' });
+  T(lab, rx - 5, y0 + L + 3, '100%', { 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-size': 9, fill: 'var(--ink-2)' });
+  // shaded away months
+  RUNS.filter(r => r.away).forEach(r => S('rect', { x: X(r.a) - step / 2, y: y0 - L - 4, width: (r.b - r.a + 1) * step, height: 2 * L + 8, fill: 'var(--wash)' }, svg));
+  // baseline + stems
+  S('path', { d: `M${X(START) - step / 2} ${y0}H${X(END) + step / 2}`, stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
+  const gs = S('g', { 'aria-hidden': 'true' }, svg);
+  MONTHS.forEach(md => stem(gs, { x: X(md.i), y: y0, ds: md.ds, L, v: true, future: md.future, r: 1.55, sp: 4.1, w: 2, rand }));
+  // events lane
+  const ge = S('g', { 'aria-hidden': 'true' }, svg);
+  let lastX = -99, sub = 0;
+  EVENTS.slice().sort((a, b) => a.i - b.i).forEach(e => {
+    const x = X(e.i); sub = x - lastX < 12 ? sub + 1 : 0; lastX = x;
+    gEvent(ge, e, x, yLane + sub * 13, 1);
+  });
+  // notes with brackets and leaders
+  const gn = S('g', { 'aria-hidden': 'true' }, svg);
+  const gi = S('g', { filter: 'url(#rough)' }, gn);
+  const placed = [];
+  const tierY = { ds: [y0 - L - 52, y0 - L - 98], econ: [yDown] };
+  NOTES.forEach(n => {
+    const xs = X(n.ia) - step / 2 + 1, xe = X(n.ib) + step / 2 - 1, xm = (xs + xe) / 2;
+    const span = MONTHS.filter(md => md.i >= n.ia && md.i <= n.ib);
+    let by;
+    if (n.side === 'ds') { by = y0 - Math.max(...span.map(md => md.ds)) * L - 7; S('path', { d: `M${xs} ${by + 3}V${by}H${xe}V${by + 3}`, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1 }, gi); }
+    else { by = y0 + Math.max(...span.map(md => 1 - md.ds)) * L + 6; S('path', { d: `M${xs} ${by - 3}V${by}H${xe}V${by - 3}`, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1 }, gi); }
+    const t = S('text', { 'font-family': 'var(--hand)', 'font-size': 17, fill: 'var(--ink)', 'text-anchor': 'start', stroke: 'var(--page)', 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, gn);
+    const lines = wrapText(t, n.text, n.side === 'econ' ? 250 : 215, 16, 0);
+    const bb = t.getBBox();
+    const w = bb.width - 5, hgt = lines * 16;
+    const tiers = tierY[n.side];
+    const cands = [];
+    if (n.hint) cands.push(n.hint);
+    for (let ti = 0; ti < tiers.length; ti++) for (const md of ['mid', 'start', 'end']) cands.push([ti, md]);
+    let pick = null;
+    for (const [ti, md] of cands) {
+      if (ti >= tiers.length) continue;
+      let x1 = md === 'mid' ? xm - w / 2 : md === 'end' ? xm + 26 - w : xm - 26;
+      x1 = Math.max(padL - 40, Math.min(W - padR - w, x1));
+      const top = n.side === 'econ' ? tiers[ti] : tiers[ti] - hgt + 14;
+      const clash = placed.some(p => !(x1 + w + 16 < p.x1 || p.x1 + p.w + 16 < x1) && !(top + hgt < p.top || p.top + p.h < top));
+      if (!clash) { pick = { x1, top }; break; }
+    }
+    if (!pick) pick = { x1: Math.max(padL, Math.min(W - padR - w, xm - w / 2)), top: tiers[0] };
+    placed.push({ x1: pick.x1, w, top: pick.top, h: hgt });
+    t.setAttribute('transform', `translate(${pick.x1.toFixed(1)} ${(pick.top + 12).toFixed(1)})`);
+    // leader from text to bracket
+    const lx = Math.max(pick.x1 + 6, Math.min(pick.x1 + w - 6, xm));
+    const ly = n.side === 'econ' ? pick.top - 2 : pick.top + hgt + 2;
+    const tby = n.side === 'econ' ? by + 1 : by - 1;
+    S('path', { d: `M${lx} ${ly}C${lx} ${(ly + tby) / 2} ${xm} ${(ly + tby) / 2} ${xm} ${tby}`, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': .9 }, gi);
+  });
+  // chapters: brackets along the route, each label pins a postcard
+  const gc = S('g', null, svg);
+  const gcl = S('g', { filter: 'url(#rough)', 'aria-hidden': 'true' }, gc);
+  RUNS.forEach(r => {
+    const xs = X(r.a) - step / 2 + 1.5, xe = X(r.b) + step / 2 - 1.5, xm = (xs + xe) / 2;
+    S('path', { d: `M${xs} ${yCh - 5}V${yCh}H${xe}V${yCh - 5}`, fill: 'none', stroke: r.key === 'swiss' ? 'var(--pencil)' : 'var(--ink)', 'stroke-width': 1.1 }, gcl);
+    const a = S('a', { href: '#card-' + r.ch, 'aria-label': 'Go to the ' + r.label + ' postcard' }, gc);
+    const ly = r.away ? yCh + 38 : yCh + 20;
+    if (r.away) S('path', { d: `M${xm} ${yCh + 1}V${yCh + 24}`, stroke: 'var(--ink-2)', 'stroke-width': .8 }, gcl);
+    T(a, xm, ly, r.label, { 'text-anchor': 'middle', 'font-family': 'var(--hand)', 'font-size': r.away ? 17 : 21, 'font-weight': 700, fill: r.key === 'swiss' ? 'var(--ink-2)' : 'var(--ink)' });
+  });
+  // year axis
+  const ga = S('g', { 'aria-hidden': 'true' }, svg);
+  for (let y = 2015; y <= 2027; y++) {
+    const x = X(y * 12) - step / 2;
+    S('path', { d: `M${x} ${yAx - 16}V${yAx - 11}`, stroke: 'var(--axis)', 'stroke-width': 1 }, ga);
+    T(ga, x, yAx, String(y), { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11, fill: 'var(--ink-2)' });
+  }
+  // cursor
+  const cur = S('path', { d: `M0 ${y0 - L - 4}V${yLane + 8}`, stroke: 'var(--ink)', 'stroke-width': 1, opacity: .55, visibility: 'hidden', 'pointer-events': 'none' }, svg);
+  return {
+    vertical: false, cur,
+    idxAt: (px, py) => (py < y0 - L - 14 || py > yLane + 22) ? null : Math.floor((px - padL) / step),
+    place: i => cur.setAttribute('transform', `translate(${X(i)} 0)`),
+    rect: (r, i) => ({ left: r.left + X(i) - 4, top: r.top + y0 - L - 6, width: 8, height: 2 * L, bottom: r.top + y0 + L + 20 }),
+  };
+}
+
+function drawOvV(svg, W) {
+  const top = 46, stepV = 4, Y = i => top + (i - START + .5) * stepV;
+  const yrW = 32, L = 70, bx = yrW + 4 + L, laneX = bx + .85 * L + 9, brX = laneX + 13, nx = brX + 9;
+  const Hh = top + N * stepV + 22;
+  svg.setAttribute('height', Hh); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  const rand = rng(42);
+  const lab = S('g', { 'aria-hidden': 'true' }, svg);
+  T(lab, bx - 5, 15, 'economics', { 'text-anchor': 'end', 'font-family': 'var(--hand)', 'font-size': 16, fill: 'var(--ink)' });
+  T(lab, bx + 5, 15, 'data science', { 'font-family': 'var(--hand)', 'font-size': 16, fill: 'var(--ink)' });
+  S('path', { d: `M${bx - L} ${30}H${bx + L}M${bx - L} 27V33M${bx + L} 27V33M${bx} 28V32`, stroke: 'var(--axis)', 'stroke-width': 1, fill: 'none' }, lab);
+  T(lab, bx - L, 24, '100%', { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 8.5, fill: 'var(--ink-2)' });
+  T(lab, bx + L, 24, '100%', { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 8.5, fill: 'var(--ink-2)' });
+  RUNS.filter(r => r.away).forEach(r => S('rect', { x: bx - L - 3, y: Y(r.a) - stepV / 2, width: L * 1.85 + 6, height: (r.b - r.a + 1) * stepV, fill: 'var(--wash)' }, svg));
+  S('path', { d: `M${bx} ${Y(START) - 2}V${Y(END) + 2}`, stroke: 'var(--axis)', 'stroke-width': 1 }, svg);
+  const gs = S('g', { 'aria-hidden': 'true' }, svg);
+  MONTHS.forEach(md => stem(gs, { x: bx, y: Y(md.i), ds: md.ds, L, v: false, future: md.future, r: 1.2, sp: 3.4, w: 1.6, gap: .6, rand }));
+  for (let y = 2015; y <= 2027; y++) {
+    const yy = Y(y * 12) - stepV / 2;
+    S('path', { d: `M${yrW - 2} ${yy}H${yrW + 3}`, stroke: 'var(--axis)', 'stroke-width': 1 }, lab);
+    T(lab, yrW - 5, yy + 3.5, String(y), { 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-size': 9.5, fill: 'var(--ink-2)' });
+  }
+  const ge = S('g', { 'aria-hidden': 'true' }, svg);
+  let lastY = -99, sub = 0;
+  EVENTS.slice().sort((a, b) => a.i - b.i).forEach(e => {
+    const y = Y(e.i); sub = y - lastY < 11 ? sub + 1 : 0; lastY = y;
+    gEvent(ge, e, laneX + sub * 10, y, .82);
+  });
+  // chapter brackets + headings + notes in one right-hand column
+  const gc = S('g', null, svg);
+  const gi = S('g', { filter: 'url(#rough)', 'aria-hidden': 'true' }, gc);
+  RUNS.forEach(r => S('path', { d: `M${brX - 4} ${Y(r.a) - 1.2}H${brX}V${Y(r.b) + 1.2}H${brX - 4}`, fill: 'none', stroke: r.key === 'swiss' ? 'var(--pencil)' : 'var(--ink)', 'stroke-width': 1 }, gi));
+  const items = [];
+  RUNS.forEach((r, k) => { if (!(r.key === 'Bologna' && k > 0)) items.push({ kind: 'ch', y: Y(r.a) + 2, text: r.label, ch: r.ch, at: Y(r.a) }); });
+  NOTES.forEach(n => items.push({ kind: 'note', y: (Y(n.ia) + Y(n.ib)) / 2 - 6, text: n.text, at: (Y(n.ia) + Y(n.ib)) / 2 }));
+  items.sort((a, b) => a.y - b.y || (a.kind === 'ch' ? -1 : 1));
+  let bottom = -99;
+  const maxW = W - nx - 2;
+  items.forEach(it => {
+    const isCh = it.kind === 'ch';
+    const parent = isCh ? S('a', { href: '#card-' + it.ch, 'aria-label': 'Go to the ' + it.text + ' postcard' }, gc) : gc;
+    const t = S('text', { 'font-family': 'var(--hand)', 'font-size': isCh ? 19 : 15.5, 'font-weight': isCh ? 700 : 400, fill: 'var(--ink)', 'aria-hidden': isCh ? null : 'true' }, parent);
+    const lines = wrapText(t, it.text, maxW, isCh ? 18 : 15, 0);
+    const hgt = (lines - 1) * (isCh ? 18 : 15) + (isCh ? 16 : 13);
+    const ytop = Math.max(it.y - (isCh ? 12 : 9), bottom + 5);
+    t.setAttribute('transform', `translate(${nx} ${ytop + (isCh ? 14 : 11)})`);
+    bottom = ytop + hgt;
+    if (!isCh) S('path', { d: `M${nx - 2} ${ytop + 6}L${brX + 2} ${it.at}`, stroke: 'var(--ink-2)', 'stroke-width': .8, fill: 'none' }, gi);
+  });
+  const H2 = Math.max(Hh, bottom + 12);
+  svg.setAttribute('height', H2); svg.setAttribute('viewBox', `0 0 ${W} ${H2}`);
+  const cur = S('path', { d: `M${bx - L - 4} 0H${laneX + 6}`, stroke: 'var(--ink)', 'stroke-width': 1, opacity: .55, visibility: 'hidden', 'pointer-events': 'none' }, svg);
+  return {
+    vertical: true, cur,
+    idxAt: (px, py) => (px > brX - 2) ? null : Math.floor((py - top) / stepV),
+    place: i => cur.setAttribute('transform', `translate(0 ${Y(i)})`),
+    rect: (r, i) => ({ left: r.left + bx - 30, top: r.top + Y(i) - 6, width: 60, height: 12, bottom: r.top + Y(i) + 6 }),
+  };
+}
+
+function wireOverview(svg) {
+  let curI = null;
+  const set = (i, kb) => {
+    if (i == null || i < 0 || i >= N) { ovState.cur.setAttribute('visibility', 'hidden'); hideTip(); curI = null; return; }
+    curI = i;
+    const md = MONTHS[i];
+    ovState.place(md.i); ovState.cur.setAttribute('visibility', 'visible');
+    const f = monthTip(md);
+    if (kb) announce(f.cloneNode(true));
+    showTip(f, ovState.rect(svg.getBoundingClientRect(), md.i));
+  };
+  svg.addEventListener('pointermove', e => { if (e.target.closest('a')) { set(null); return; } const r = svg.getBoundingClientRect(); set(ovState.idxAt(e.clientX - r.left, e.clientY - r.top)); });
+  svg.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; const r = svg.getBoundingClientRect(); set(ovState.idxAt(e.clientX - r.left, e.clientY - r.top)); });
+  svg.addEventListener('pointerleave', () => { if (document.activeElement !== svg) set(null); });
+  svg.addEventListener('focus', () => set(curI == null ? 0 : curI, true));
+  svg.addEventListener('blur', () => set(null));
+  svg.addEventListener('keydown', e => {
+    const k = e.key; let i = curI == null ? 0 : curI;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i++;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i--;
+    else if (k === 'PageDown') i += 12;
+    else if (k === 'PageUp') i -= 12;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = N - 1;
+    else if (k === 'Escape') { set(null); return; }
+    else return;
+    e.preventDefault(); set(Math.max(0, Math.min(N - 1, i)), true);
+  });
+}
+
+/* ---------- table fallback for the route ---------- */
+function renderTable() {
+  const box = document.getElementById('tv');
+  const t = H('table', { class: 'tv' }, box);
+  H('caption', null, t, 'My main activity, month by month, as drawn above. Shares of time are my rough estimates; the SWISS share is a guess.');
+  const hr = H('tr', null, H('thead', null, t));
+  ['Months', 'Main activity', 'Lived in', 'Data science', 'Economics'].forEach(h => H('th', { scope: 'col' }, hr, h));
+  const tb = H('tbody', null, t);
+  C.periods.forEach(p => {
+    const a = toI(p.a), b = toI(p.b) - 1;
+    const tr = H('tr', null, tb);
+    H('td', { class: 'num' }, tr, p.future ? 'from ' + fmt(a) : (yOf(a) === yOf(b) ? MN[mOf(a)] + ' – ' + fmt(b) : fmt(a) + ' – ' + fmt(b)));
+    H('td', null, tr, p.title + ', ' + p.org);
+    const cities = []; for (let i = a; i <= b; i++) if (BY[i] && cities[cities.length - 1] !== BY[i].city) cities.push(BY[i].city);
+    H('td', null, tr, cities.join(' → '));
+    H('td', { class: 'num' }, tr, pct(p.dsShare) + (p.dsShareIsGuess ? ' (guess)' : ''));
+    H('td', { class: 'num' }, tr, pct(1 - p.dsShare) + (p.dsShareIsGuess ? ' (guess)' : ''));
+  });
+  const t2 = H('table', { class: 'tv' }, box);
+  H('caption', null, t2, 'Every small mark on the postcards: papers and reports (pages), things I built (diamonds) and courses I taught (triangles).');
+  const hr2 = H('tr', null, H('thead', null, t2));
+  ['When', 'Mark', 'What', 'Field', 'Postcard'].forEach(h => H('th', { scope: 'col' }, hr2, h));
+  const tb2 = H('tbody', null, t2);
+  const fieldName = f => f === 'mix' ? 'causal ML (both)' : f === 'ds' ? 'data science' : 'economics';
+  const rows = [];
+  EVENTS.forEach(e => rows.push({ sort: e.i, when: fmt(e.i), kind: e.kind, what: e.kind === 'built' ? e.d.title + ' (' + e.d.org + ')' : (e.d.titleIsPlaceholder ? 'Title to come · ' + e.d.venue : e.d.title + ' · ' + e.d.venue), field: e.field, ch: BY[e.i].ch }));
+  C.teaching.forEach(c => { const q = COURSE_YEARS.find(x => x.c === c); rows.push({ sort: c.years[0] * 12, when: c.years.join(', '), kind: 'course', what: c.course + ' · ' + c.org, field: c.field, ch: q.ch }); });
+  rows.sort((a, b) => a.sort - b.sort).forEach(r => {
+    const tr = H('tr', null, tb2);
+    H('td', { class: 'num' }, tr, r.when);
+    const td = H('td', null, tr);
+    td.appendChild(miniSvg(16, 14, s => r.kind === 'paper' ? gPaper(s, 8, 7, r.field) : r.kind === 'built' ? gBuilt(s, 8, 7) : gCourse(s, 8, 8, r.field)));
+    td.append(' ' + (r.kind === 'paper' ? 'page' : r.kind === 'built' ? 'diamond' : 'triangle'));
+    H('td', null, tr, r.what);
+    H('td', null, tr, fieldName(r.field));
+    H('td', null, tr, cardTitle(r.ch));
+  });
+}
+
+/* ===================================================================
+   POSTCARDS
+   =================================================================== */
+const CARDS = [
+  { id: 'bologna', title: 'Bologna', sub: ['BSc and MSc in Economics', 'University of Bologna'], dates: 'Sep 2014 – Mar 2020', pm: ['SEP 2014', 'MAR 2020'], pmCity: 'BOLOGNA', toolYears: [2014, 2015, 2016, 2017, 2018, 2019], tilt: -.8,
+    note: ['Bologna is where I studied economics: a BSc, then an MSc (110/110 cum laude). It was almost all economics, except for one summer.', 'In 2019, as a research assistant, I built machine-learning pipelines on student administrative data to predict and reduce dropout. Then I went back: a last MSc term, and teaching Intermediate Macroeconomics at Johns Hopkins SAIS in early 2020.'] },
+  { id: 'amsterdam', title: 'Amsterdam', sub: ['Exchange semester, VU Amsterdam', 'during the MSc'], dates: 'Sep – Dec 2018', pm: ['SEP 2018', 'DEC 2018'], pmCity: 'AMSTERDAM', toolYears: [2018], tilt: .7,
+    note: ['An exchange semester at VU Amsterdam, September to December 2018, in the middle of my MSc.', 'On paper it looks like the Bologna months around it: mostly economics, a little data. It is the smallest card in the set.'] },
+  { id: 'frankfurt', title: 'Frankfurt', sub: ['Monetary Policy Data Center', 'European Central Bank'], dates: 'Apr 2020 – Jan 2022', pm: ['APR 2020', 'JAN 2022'], pmCity: 'FRANKFURT', toolYears: [2020, 2021], tilt: .6,
+    note: ['At the ECB I spent most of my time on data. As a trainee I automated validation and update pipelines for loan-level data (PySpark, SQL) and cleaned firm-level data.', 'As a research analyst I worked on the quality of ECB microdata on banks, firms and loans, made charts for Governing Council reports and press conferences, and did research on loan guarantees.'] },
+  { id: 'zurich', title: 'Zürich · St. Gallen', sub: ['PhD in Economics and Econometrics', 'University of St. Gallen'], dates: 'Feb 2022 – Dec 2026', pm: ['FEB 2022', 'DEC 2026'], pmCity: 'ZÜRICH', toolYears: [2022, 2023, 2024, 2025, 2026], tilt: -.6,
+    note: ['In my PhD, economics and data science stopped taking turns. I use causal machine learning on Swiss unemployment microdata to estimate who benefits from which labour-market programme, and turn that into targeting rules.', 'Two short stints are on this card too: a text-analysis tool for the OECD at the very start, and a summer at the EBRD in London, with data on 1.8 million firms.'] },
+  { id: 'swiss', title: 'SWISS', sub: ['Data scientist', 'SWISS (Lufthansa Group), Zürich'], dates: 'from January 2027', pm: ['FROM', 'JAN 2027'], pmCity: 'ZÜRICH', toolYears: [2027], tilt: .8, future: true,
+    note: ['From January 2027 I will be a data scientist at SWISS (Lufthansa Group), in Zürich.', 'This card is still blank, so everything on it is drawn in pencil. The 80% data-science share is a guess; I will ink it in once I know.'] },
+];
+CARDS.forEach(c => {
+  c.months = MONTHS.filter(md => md.ch === c.id);
+  c.first = c.months[0].i; c.last = c.months[c.months.length - 1].i;
+  c.years = []; c.months.forEach(md => { if (!c.years.includes(yOf(md.i))) c.years.push(yOf(md.i)); });
+  c.elsewhere = MONTHS.filter(md => md.i > c.first && md.i < c.last && md.ch !== c.id);
+  c.count = c.months.filter(md => !md.future).length;
+  c.stint = c.months.filter(md => md.away);
+  if (c.stint.length === c.months.length) c.stint = [];
+  c.courses = COURSE_YEARS.filter(q => q.ch === c.id);
+  c.events = c.months.flatMap(md => md.events);
+  c.tools = C.tools.filter(t => t.years.some(y => c.toolYears.includes(y)));
+  c.tools.sort((a, b) => ({ econ: 0, mix: 1, ds: 2 })[a.field] - ({ econ: 0, mix: 1, ds: 2 })[b.field]);
+});
+const cardTitle = id => CARDS.find(c => c.id === id).title;
+
+/* stamp + postmark */
+function stampSvg(card) {
+  const svg = S('svg', { class: 'stamp', width: 132, height: 100, viewBox: '0 0 132 100', 'aria-hidden': 'true', focusable: 'false' });
+  const sx = 68, sy = 6, sw = 56, sh = 70;
+  const g = S('g', { filter: 'url(#rough-s)' }, svg);
+  S('rect', { x: sx, y: sy, width: sw, height: sh, fill: 'var(--stamp)' }, g);
+  for (let k = 0; k <= 9; k++) { const x = sx + k * sw / 9; S('circle', { cx: x, cy: sy, r: 2.1, class: 'bite' }, g); S('circle', { cx: x, cy: sy + sh, r: 2.1, class: 'bite' }, g); }
+  for (let k = 0; k <= 11; k++) { const y = sy + k * sh / 11; S('circle', { cx: sx, cy: y, r: 2.1, class: 'bite' }, g); S('circle', { cx: sx + sw, cy: y, r: 2.1, class: 'bite' }, g); }
+  S('rect', { x: sx + 5, y: sy + 5, width: sw - 10, height: sh - 10, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': .7 }, g);
+  // the stamp's face value: months on this card
+  T(svg, sx + sw / 2, sy + 29, String(card.count), { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': 23, fill: card.future ? 'var(--pencil)' : 'var(--ink)' });
+  T(svg, sx + sw / 2, sy + 40, card.future ? 'months yet' : 'months', { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 7.5, fill: 'var(--ink-2)' });
+  // postmark
+  const cx = 46, cy = 60, r = 25;
+  const pm = S('g', { transform: `rotate(-13 ${cx} ${cy})`, filter: 'url(#rough)', opacity: .82 }, svg);
+  S('circle', { cx, cy, r, fill: 'none', stroke: 'var(--pm)', 'stroke-width': 1.3 }, pm);
+  S('circle', { cx, cy, r: r - 3.2, fill: 'none', stroke: 'var(--pm)', 'stroke-width': .7 }, pm);
+  const id = 'pmarc-' + card.id;
+  S('path', { id, d: `M${cx - 17} ${cy}A17 17 0 0 1 ${cx + 17} ${cy}`, fill: 'none' }, pm);
+  const tp = S('text', { 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': card.pmCity.length > 8 ? 6.6 : 7.6, 'letter-spacing': .8, fill: 'var(--pm)' }, pm);
+  const tpp = S('textPath', { href: '#' + id, startOffset: '50%', 'text-anchor': 'middle' }, tp); tpp.textContent = card.pmCity;
+  T(pm, cx, cy + 4, card.pm[0], { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 6.8, fill: 'var(--pm)' });
+  T(pm, cx, cy + 12, card.pm[1], { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 6.8, fill: 'var(--pm)' });
+  for (let k = 0; k < 3; k++) {
+    let d = `M${cx + r + 3} ${cy + 8 + k * 6}`;
+    for (let x = 0; x < 50; x += 6) d += ` q3 ${k % 2 ? 2.4 : -2.4} 6 0`;
+    S('path', { d, fill: 'none', stroke: 'var(--pm)', 'stroke-width': 1 }, pm);
+  }
+  return svg;
+}
+
+/* the calendar on each card front: one column per year, January on top */
+const CAL = { mlw: 15, colW: 44, L: 15, headH: 16, rowH: 17, footH: 22 };
+function renderCal(card) {
+  const yrs = card.years, W = CAL.mlw + yrs.length * CAL.colW, Hh = CAL.headH + 12 * CAL.rowH + CAL.footH;
+  const svg = S('svg', { class: 'cal', width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, tabindex: 0, role: 'group', 'aria-label': `${card.title} calendar: one stem per month. Use the arrow keys to read each month.` });
+  const rand = rng(card.id.length * 977 + card.first);
+  const gGrid = S('g', { 'aria-hidden': 'true' }, svg);
+  for (let r = 0; r < 12; r++) T(gGrid, 5, CAL.headH + r * CAL.rowH + CAL.rowH / 2 + 3, MI[r], { 'text-anchor': 'middle', 'font-family': 'var(--sans)', 'font-size': 8.5, fill: 'var(--ink-2)' });
+  const gM = S('g', { 'aria-hidden': 'true' }, svg);
+  const cells = []; // navigable
+  const cellAt = {};
+  yrs.forEach((Y, c) => {
+    const x0 = CAL.mlw + c * CAL.colW, bx = x0 + 16.5;
+    T(gGrid, x0 + CAL.colW / 2 - 1, 11, String(Y), { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 10, 'font-weight': 700, fill: 'var(--ink-2)' });
+    S('path', { d: `M${bx} ${CAL.headH + 2}V${CAL.headH + 12 * CAL.rowH - 2}`, stroke: 'var(--hair)', 'stroke-width': 1 }, gGrid);
+    for (let r = 0; r < 12; r++) {
+      const i = Y * 12 + r, md = BY[i], cy = CAL.headH + r * CAL.rowH + CAL.rowH / 2;
+      const g = S('g', { class: 'm', 'data-i': i }, gM);
+      if (md && md.ch === card.id) {
+        g.dataset.pk = md.pk;
+        if (card.stint.includes(md)) S('rect', { x: x0 + 1, y: cy - CAL.rowH / 2 + .5, width: CAL.colW - 3, height: CAL.rowH - 1, fill: 'var(--wash)' }, g);
+        stem(g, { x: bx, y: cy, ds: md.ds, L: CAL.L, v: false, future: md.future, r: 1.3, sp: 3.4, w: 1.8, rand });
+        md.events.forEach((e, k) => gEvent(g, e, x0 + 37 + k * 3, cy + k * 3, .95));
+        const cell = { type: 'm', i, c, r, md }; cells.push(cell); cellAt[c + ':' + r] = cell;
+      } else if (md && card.elsewhere.includes(md)) {
+        g.dataset.pk = 'elsewhere';
+        S('rect', { x: x0 + 1, y: cy - CAL.rowH / 2 + .5, width: CAL.colW - 3, height: CAL.rowH - 1, fill: 'var(--wash)' }, g);
+        S('circle', { cx: bx, cy, r: 2.3, fill: 'var(--card)', stroke: 'var(--pencil)', 'stroke-width': .8 }, g);
+        const cell = { type: 'x', i, c, r, md }; cells.push(cell); cellAt[c + ':' + r] = cell;
+      } else {
+        S('circle', { cx: bx, cy, r: .9, fill: 'var(--axis)' }, g);
+      }
+    }
+    const cs = card.courses.filter(q => q.year === Y);
+    if (cs.length) {
+      const g = S('g', { class: 'm', 'data-pk': 'courses' }, gM);
+      cs.forEach((q, k) => gCourse(g, x0 + CAL.colW / 2 - 1 + (k - (cs.length - 1) / 2) * 13, CAL.headH + 12 * CAL.rowH + 11, q.c.field, 1));
+      const cell = { type: 'f', year: Y, c, r: 12, cs }; cells.push(cell); cellAt[c + ':12'] = cell;
+    }
+  });
+  const cur = S('rect', { width: CAL.colW - 1, height: CAL.rowH + 1, rx: 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1, visibility: 'hidden', 'pointer-events': 'none' }, svg);
+  // interaction
+  let curCell = null;
+  const cellRect = cell => { const r = svg.getBoundingClientRect(); const x = r.left + CAL.mlw + cell.c * CAL.colW, y = r.top + CAL.headH + cell.r * CAL.rowH; return { left: x, top: y, width: CAL.colW, height: CAL.rowH, bottom: y + CAL.rowH }; };
+  const set = (cell, kb) => {
+    curCell = cell;
+    if (!cell) { cur.setAttribute('visibility', 'hidden'); hideTip(); return; }
+    cur.setAttribute('x', CAL.mlw + cell.c * CAL.colW - .5); cur.setAttribute('y', CAL.headH + cell.r * CAL.rowH - .5 + (cell.type === 'f' ? 3 : 0));
+    cur.setAttribute('visibility', 'visible');
+    let f;
+    if (cell.type === 'm') f = monthTip(cell.md);
+    else if (cell.type === 'x') { f = document.createDocumentFragment(); const h = H('div', { class: 't-h' }, f); H('strong', null, h, fmt(cell.i)); h.append(' · ' + cell.md.city); H('div', null, f, 'Away from ' + card.title + ': these months are on the ' + cardTitle(cell.md.ch) + ' card.'); }
+    else { f = document.createDocumentFragment(); const h = H('div', { class: 't-h' }, f); H('strong', null, h, String(cell.year)); h.append(' · courses I taught'); cell.cs.forEach(q => { const r = H('div', { class: 't-e' }, f); r.appendChild(miniSvg(14, 14, s => gCourse(s, 7, 8, q.c.field, .9))); H('span', null, r, q.c.course + ', ' + q.c.org); }); }
+    if (kb) announce(f.cloneNode(true));
+    showTip(f, cellRect(cell));
+  };
+  const fromPoint = e => { const r = svg.getBoundingClientRect(); const px = e.clientX - r.left, py = e.clientY - r.top; const c = Math.floor((px - CAL.mlw) / CAL.colW); const row = Math.floor((py - CAL.headH) / CAL.rowH); return cellAt[c + ':' + Math.min(row, 12)] || null; };
+  svg.addEventListener('pointermove', e => set(fromPoint(e)));
+  svg.addEventListener('pointerdown', e => set(fromPoint(e)));
+  svg.addEventListener('pointerleave', () => { if (document.activeElement !== svg) set(null); });
+  svg.addEventListener('focus', () => set(curCell || cells[0], true));
+  svg.addEventListener('blur', () => set(null));
+  svg.addEventListener('keydown', e => {
+    if (!cells.length) return;
+    let k = cells.indexOf(curCell); if (k < 0) k = 0;
+    let next = null;
+    if (e.key === 'ArrowDown') next = cells[Math.min(cells.length - 1, k + 1)];
+    else if (e.key === 'ArrowUp') next = cells[Math.max(0, k - 1)];
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const dc = e.key === 'ArrowRight' ? 1 : -1, c0 = cells[k];
+      const cand = cells.filter(q => q.c === c0.c + dc);
+      if (cand.length) next = cand.reduce((a, b) => Math.abs(b.r - c0.r) < Math.abs(a.r - c0.r) ? b : a);
+      else next = c0;
+    }
+    else if (e.key === 'Home') next = cells[0];
+    else if (e.key === 'End') next = cells[cells.length - 1];
+    else if (e.key === 'Escape') { set(null); return; }
+    else return;
+    e.preventDefault(); set(next, true);
+  });
+  return svg;
+}
+
+function highlight(svg, pk) {
+  svg.classList.toggle('dimming', !!pk);
+  svg.querySelectorAll('.m').forEach(g => g.classList.toggle('hl', !!pk && g.dataset.pk === pk));
+}
+
+function renderSide(card, cal) {
+  const side = H('div', { class: 'side' });
+  H('h4', { class: 'side-h' }, side, card.future ? 'What comes next' : 'What I did here');
+  const ul = H('ul', { class: 'periods' }, side);
+  const groups = [];
+  card.months.forEach(md => { let g = groups.find(q => q.pk === md.pk); if (!g) { g = { pk: md.pk, p: md.p, ms: [], away: md.away, city: md.city }; groups.push(g); } g.ms.push(md); });
+  const addItem = (pk, ds, future, title, when, val, cls) => {
+    const li = H('li', { tabindex: 0, class: cls || '' }, ul);
+    li.appendChild(miniSvg(32, 12, s => {
+      if (pk === 'elsewhere') { S('rect', { x: 0, y: 0, width: 32, height: 12, fill: 'var(--wash)' }, s); S('circle', { cx: 16.5, cy: 6, r: 2.3, fill: 'var(--card)', stroke: 'var(--pencil)', 'stroke-width': .8 }, s); }
+      else { S('path', { d: 'M16.5 0V12', stroke: 'var(--hair)', 'stroke-width': 1 }, s); stem(s, { x: 16.5, y: 6, ds, L: CAL.L, v: false, future, r: 1.3, sp: 3.4, w: 1.8, rand: rng(5) }); }
+    }));
+    H('span', { class: 'pt' }, li, title);
+    H('span', { class: 'pw' }, li, when);
+    if (val) H('span', { class: 'pv' }, li, val);
+    const on = () => highlight(cal, pk), off = () => highlight(cal, null);
+    li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off);
+    li.addEventListener('focus', on); li.addEventListener('blur', off);
+  };
+  const subText = card.sub.join(' ');
+  groups.forEach(g => {
+    const p = g.p;
+    let title = p.title.replace(/ \(final term\)$/, '').replace(/, (Monetary Policy Data Center|Economics Department)$/, '');
+    if (/^Teaching:/.test(title)) { const job = C.jobs.find(j => j.org === p.org); if (job) title = job.label; }
+    if (!subText.includes(p.org) && !subText.includes(orgShort(p.org))) title += ', ' + orgShort(p.org);
+    if (g.away) title += ' · ' + g.city;
+    let when = p.when;
+    // a period that runs onto the next postcard says so (months away inside this card's span do not count)
+    const others = MONTHS.filter(md => md.p === p && md.ch !== card.id && (md.i < card.first || md.i > card.last));
+    if (others.length) when += others[0].i > g.ms[0].i ? ' · continues on the ' + cardTitle(others[0].ch).split(' · ')[0] + ' card' : ' · began in ' + MONTHS.find(md => md.i === others[0].i).city;
+    if (g.ms.every(md => md.away) && g.ms.length < toI(p.b) - toI(p.a)) {
+      // a stint inside a longer period, e.g. the exchange semester inside the MSc
+      const st = C.studies.find(s => s.place === g.city);
+      title = (st ? st.label : 'Stint') + ', during the ' + p.title;
+      when = MN[mOf(g.ms[0].i)] + ' – ' + fmt(g.ms[g.ms.length - 1].i);
+    }
+    const val = p.dsShareIsGuess ? 'guess: ~' + pct(p.dsShare) + ' data science' : p.dsShare === 0 ? 'all economics' : '~' + pct(p.dsShare) + ' data science';
+    addItem(g.pk, p.dsShare, !!p.future, title, when, val);
+  });
+  if (card.elsewhere.length) {
+    const e0 = card.elsewhere[0], e1 = card.elsewhere[card.elsewhere.length - 1];
+    addItem('elsewhere', 0, false, 'Exchange in ' + e0.city, MN[mOf(e0.i)] + ' – ' + fmt(e1.i) + ' · shaded, on its own card', null, 'away-else');
+  }
+  const bag = H('div', { class: 'bag' });
+  H('h4', { class: 'side-h' }, bag).append(card.future ? 'Probably in my bag ' : 'In my bag ', Object.assign(document.createElement('span'), { textContent: '(tools; years approximate)' }));
+  const tp = H('p', { class: 'tools' }, bag);
+  card.tools.forEach(t => H('span', { class: 'tool ' + t.field + (card.future ? ' guess' : '') }, tp, t.label));
+  return { side, bag };
+}
+
+function keyItem(ul, svg, text, est) {
+  const li = H('li', null, ul); li.appendChild(svg);
+  const sp = H('span', null, li, text);
+  if (est) H('span', { class: 'est' }, sp, ' ' + est);
+}
+function renderBack(card) {
+  const back = H('section', { class: 'face back', 'aria-label': card.title + ' postcard, back' });
+  const grid = H('div', { class: 'back-grid' }, back);
+  const note = H('div', { class: 'back-note' }, grid);
+  H('p', { class: 'to' }, note, 'Dear reader,');
+  card.note.forEach(t => H('p', null, note, t));
+  H('p', { class: 'sign' }, note, '— Federica');
+  H('div', { class: 'divider', 'aria-hidden': 'true' }, grid);
+  const key = H('div', { class: 'back-key' }, grid);
+  H('h4', null, key, 'How to read this card');
+  const ul = H('ul', null, key);
+  const r = rng(9);
+  keyItem(ul, miniSvg(30, 14, s => { S('path', { d: 'M15 0V14', stroke: 'var(--hair)' }, s); stem(s, { x: 15, y: 7, ds: card.future ? .8 : .5, L: CAL.L, v: false, future: card.future, r: 1.3, sp: 3.4, w: 1.8, rand: r }); }),
+    card.future ? 'One stem per month. Columns are years, January on top.' : 'One stem per month I lived here. Columns are years, January on top.');
+  keyItem(ul, miniSvg(30, 14, s => { S('path', { d: 'M1 7H12', stroke: 'var(--econ)', 'stroke-width': 2 }, s); for (let k = 0; k < 3; k++) S('circle', { cx: 18 + k * 4.5, cy: 7, r: 1.5, fill: 'var(--ds)' }, s); }),
+    'Beads to the right: my share of time on data science. Straight ink to the left: economics.', card.future ? 'Here it is a guess.' : 'Shares are my rough estimates.');
+  if (card.future) keyItem(ul, miniSvg(30, 14, s => { S('path', { d: 'M1 7H12', stroke: 'var(--pencil)', 'stroke-width': 1.3 }, s); for (let k = 0; k < 3; k++) S('circle', { cx: 18 + k * 4.5, cy: 7, r: 1.5, fill: 'var(--card)', stroke: 'var(--pencil)', 'stroke-width': .8 }, s); }), 'Pencil: it has not happened yet.');
+  if (card.events.some(e => e.kind === 'paper')) keyItem(ul, miniSvg(30, 14, s => gPaper(s, 15, 7, card.events.some(e => e.field === 'mix') ? 'mix' : 'econ')), 'A paper or report, in the month it came out.');
+  if (card.events.some(e => e.kind === 'built')) keyItem(ul, miniSvg(30, 14, s => gBuilt(s, 15, 7)), 'Something I built.');
+  if (card.courses.length) keyItem(ul, miniSvg(30, 14, s => gCourse(s, 15, 8, 'ds')), 'Under a column: a course I taught that year.');
+  if (card.events.length || card.courses.length) keyItem(ul, miniSvg(30, 14, s => { marks(s, 6, 7, 'econ', 1); marks(s, 15, 7, 'ds', 1); marks(s, 24, 6, 'mix', 1); }), 'Inside a mark: stroke = economics, bead = data science, both = causal ML.');
+  if (card.stint.length) { const sp = card.stint[0].p; keyItem(ul, miniSvg(30, 14, s => S('rect', { x: 2, y: 1, width: 26, height: 12, fill: 'var(--wash)' }, s)), 'Shaded: my months in ' + card.stint[0].city + ' (' + orgShort(sp.org) + ', ' + sp.when + ').'); }
+  if (card.elsewhere.length) keyItem(ul, miniSvg(30, 14, s => { S('rect', { x: 2, y: 1, width: 26, height: 12, fill: 'var(--wash)' }, s); S('circle', { cx: 15, cy: 7, r: 2.3, fill: 'var(--card)', stroke: 'var(--pencil)', 'stroke-width': .8 }, s); }), 'Shaded, empty: my months in Amsterdam, on their own card.');
+  keyItem(ul, miniSvg(30, 14, s => { S('rect', { x: 8, y: 0, width: 14, height: 14, fill: 'var(--stamp)' }, s); S('rect', { x: 10.5, y: 2.5, width: 9, height: 9, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': .6 }, s); }),
+    'Stamp: months on this card. Postmark: the dates. The bag: tools I used in those years.');
+  const pm = miniSvg(46, 46, s => {
+    const g = S('g', { filter: 'url(#rough)', transform: 'rotate(-10 23 23)' }, s);
+    S('circle', { cx: 23, cy: 23, r: 20, fill: 'none', stroke: 'var(--pm)', 'stroke-width': 1.1, opacity: .7 }, g);
+    T(g, 23, 21, card.pm[0], { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 6, fill: 'var(--pm)', opacity: .8 });
+    T(g, 23, 29, card.pm[1], { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 6, fill: 'var(--pm)', opacity: .8 });
+  });
+  pm.classList.add('mini-pm');
+  back.appendChild(pm);
+  return back;
+}
+
+function turnButton(label, text) {
+  const b = H('button', { class: 'turn', type: 'button', 'aria-label': label });
+  b.appendChild(miniSvg(18, 18, s => S('path', { d: 'M14.5 9a5.5 5.5 0 1 1-1.8-4.1M13 1.8v3.4H9.6', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s)));
+  b.append(text);
+  return b;
+}
+
+function setFlip(cardEl, on, focus) {
+  cardEl.classList.toggle('flipped', on);
+  const front = cardEl.querySelector('.front'), back = cardEl.querySelector('.back');
+  front.inert = on; back.inert = !on;
+  front.setAttribute('aria-hidden', String(on)); back.setAttribute('aria-hidden', String(!on));
+  hideTip();
+  if (focus) (on ? back : front).querySelector('.turn').focus({ preventScroll: true });
+}
+
+function renderCards() {
+  const grid = document.getElementById('card-grid');
+  grid.appendChild(renderKeyCard());
+  CARDS.forEach(card => {
+    const art = H('article', { class: 'card flippable', id: 'card-' + card.id, style: `--tilt:${card.tilt}deg`, 'aria-label': card.title + ' postcard' }, grid);
+    const inner = H('div', { class: 'card-inner' }, art);
+    const front = H('section', { class: 'face front', 'aria-label': card.title + ' postcard, front' }, inner);
+    const head = H('header', { class: 'card-head' }, front);
+    H('h3', { class: 'city' }, head, card.title);
+    const sub = H('p', { class: 'card-sub' }, head);
+    H('b', null, sub, card.sub[0]); sub.append(document.createElement('br'), card.sub[1], document.createElement('br'), card.dates);
+    front.appendChild(stampSvg(card));
+    const body = H('div', { class: 'card-body' + (card.years.length <= 3 ? ' narrow' : '') }, front);
+    const cal = renderCal(card);
+    body.appendChild(cal);
+    const sb = renderSide(card, cal);
+    body.appendChild(sb.side);
+    body.appendChild(sb.bag);
+    front.appendChild(turnButton('Turn the ' + card.title + ' card over: key and note', 'turn over'));
+    const back = renderBack(card);
+    back.appendChild(turnButton('Turn the ' + card.title + ' card back to the front', 'back to the front'));
+    inner.appendChild(back);
+    setFlip(art, false);
+    art.addEventListener('click', e => {
+      if (e.target.closest('.cal, .side, a')) return;
+      const sel = window.getSelection && window.getSelection().toString();
+      if (sel && !e.target.closest('.turn')) return;
+      setFlip(art, !art.classList.contains('flipped'), !!e.target.closest('.turn'));
+    });
+  });
+  if (/[?&]flipped=1\b/.test(location.search)) document.querySelectorAll('.card.flippable').forEach(c => setFlip(c, true));
+}
+
+function renderKeyCard() {
+  const art = H('article', { class: 'card keycard', style: '--tilt:.4deg', 'aria-label': 'How to read the postcards' });
+  const face = H('div', { class: 'face' }, art);
+  const head = H('header', { class: 'card-head', style: 'padding-right:0;min-height:0' }, face);
+  H('h3', { class: 'city' }, head, 'How to read these');
+  H('p', { class: 'card-sub' }, head, 'Every postcard uses the same marks, so you can compare them. Each month I lived somewhere is a stem, split between economics and data science.');
+  const body = H('div', { class: 'kc-body' }, face);
+  // examples, drawn twice as large
+  const ex = [{ ds: 0, t: 'a BSc month: all economics' }, { ds: .8, t: 'an ECB month: ~80% data science' }, { ds: .5, t: 'a PhD month: half and half' }];
+  const s = S('svg', { class: 'kc-ex', width: 340, height: 132, viewBox: '0 0 340 132', 'aria-hidden': 'true' }, body);
+  const bx = 84, L = 30, r = rng(21);
+  T(s, bx - 4, 14, '← economics', { 'text-anchor': 'end', 'font-family': 'var(--hand)', 'font-size': 15, fill: 'var(--ink)' });
+  T(s, bx + 4, 14, 'data science →', { 'font-family': 'var(--hand)', 'font-size': 15, fill: 'var(--ink)' });
+  S('path', { d: `M${bx} 22V100`, stroke: 'var(--axis)' }, s);
+  ex.forEach((e, k) => {
+    const y = 34 + k * 26;
+    stem(s, { x: bx, y, ds: e.ds, L, v: false, r: 2.5, sp: 6.8, w: 3.2, gap: 1.2, rand: r });
+    T(s, bx + L + 8, y + 5, e.t, { 'font-family': 'var(--hand)', 'font-size': 16, fill: 'var(--ink)' });
+  });
+  S('path', { d: `M${bx - L} 108V112H${bx + L}V108`, fill: 'none', stroke: 'var(--ink-2)', filter: 'url(#rough)' }, s);
+  T(s, bx, 126, 'a whole month', { 'text-anchor': 'middle', 'font-family': 'var(--hand)', 'font-size': 15, fill: 'var(--ink-2)' });
+  const ul = H('ul', { class: 'kc-list' }, body);
+  const li = (svg, text) => { const l = H('li', null, ul); l.appendChild(svg); H('span', null, l, text); };
+  li(miniSvg(30, 14, q => gPaper(q, 15, 7, 'mix')), 'a paper or report, in the month it came out');
+  li(miniSvg(30, 14, q => gBuilt(q, 15, 7)), 'something I built (all on the data side)');
+  li(miniSvg(30, 14, q => gCourse(q, 15, 8, 'econ')), 'a course I taught that year, under its column');
+  li(miniSvg(30, 14, q => { marks(q, 6, 7, 'econ', 1); marks(q, 15, 7, 'ds', 1); marks(q, 24, 6, 'mix', 1); }), 'inside a mark: a stroke for economics, a bead for data science, both for causal ML');
+  li(miniSvg(30, 14, q => S('rect', { x: 2, y: 1, width: 26, height: 12, fill: 'var(--wash)' }, q)), 'shaded: a few months away');
+  li(miniSvg(30, 14, q => { S('path', { d: 'M1 7H12', stroke: 'var(--pencil)', 'stroke-width': 1.3 }, q); for (let k = 0; k < 3; k++) S('circle', { cx: 18 + k * 4.5, cy: 7, r: 1.5, fill: 'var(--card)', stroke: 'var(--pencil)', 'stroke-width': .8 }, q); }), 'pencil: still to come');
+  li(miniSvg(30, 14, q => { S('rect', { x: 8, y: 0, width: 14, height: 14, fill: 'var(--stamp)' }, q); S('rect', { x: 10.5, y: 2.5, width: 9, height: 9, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': .6 }, q); }), 'stamp: months on the card; postmark: the dates');
+  H('p', { class: 'kc-foot' }, face, 'The shares of time are my own rough estimates; the SWISS one is a guess.');
+  return art;
+}
+
+/* ===================================================================
+   RESEARCH, TEACHING, LIFE, CONTACT
+   =================================================================== */
+function renderResearch() {
+  const ul = document.getElementById('papers');
+  const ph = H('li', { class: 'paper placeholder' }, ul);
+  ph.appendChild(miniSvg(34, 34, s => gPaper(s, 17, 17, null, 2.2, true)));
+  H('p', null, ph, 'More papers are in progress. They will be pinned here when they are out.');
+  C.papers.slice().sort((a, b) => b.t - a.t).forEach(p => {
+    const li = H('li', { class: 'paper' }, ul);
+    li.appendChild(miniSvg(34, 34, s => gPaper(s, 17, 17, p.field, 2.2)));
+    const d = H('div', null, li);
+    H('p', { class: 'p-meta' }, d, fmt(toI(p.t)) + ' · ' + p.status + ' · ' + (p.field === 'mix' ? 'causal ML: economics + data science' : 'economics'));
+    const t = H('p', { class: 'p-title' }, d);
+    if (p.titleIsPlaceholder) { t.classList.add('tbc'); t.textContent = 'Title to come '; H('span', { class: 'p-sub' }, t, '(from my research on loan guarantees at the ECB)'); }
+    else if (p.url) H('a', { href: p.url }, t, p.title);
+    else t.textContent = p.title;
+    const au = H('p', { class: 'p-auth' }, d);
+    p.authors.split(/(F\. Mascolo)/).forEach(part => { if (part === 'F. Mascolo') H('strong', null, au, part); else if (part) au.append(part); });
+    H('p', { class: 'p-venue' }, d, p.venue);
+  });
+  document.getElementById('scholar-link').href = C.person.links.scholar;
+}
+
+function renderTeaching() {
+  const box = document.getElementById('teach');
+  const yrs = []; C.teaching.forEach(c => c.years.forEach(y => { if (!yrs.includes(y)) yrs.push(y); }));
+  const y0 = Math.min(...yrs), y1 = Math.max(...yrs), cols = []; for (let y = y0; y <= y1; y++) cols.push(y);
+  const t = H('table', { class: 'teach' }, box);
+  const hr = H('tr', null, H('thead', null, t));
+  H('th', { scope: 'col', style: 'text-align:left;padding-left:0' }, hr, 'Course');
+  cols.forEach(y => H('th', { scope: 'col' }, hr, String(y)));
+  const tb = H('tbody', null, t);
+  C.teaching.forEach(c => {
+    const tr = H('tr', null, tb);
+    const th = H('th', { scope: 'row' }, tr);
+    const [name, rest] = c.course.split(/:\s*/);
+    H('span', { class: 'c-name' }, th, name);
+    if (rest) H('span', { class: 'c-sub' }, th, rest);
+    const f = H('span', { class: 'c-field' }, th);
+    f.appendChild(miniSvg(12, 10, s => marks(s, 6, 5, c.field, 1)));
+    f.append(c.org + ' · ' + (c.field === 'ds' ? 'data science' : 'economics'));
+    cols.forEach(y => {
+      const td = H('td', null, tr);
+      if (c.years.includes(y)) { const sv = miniSvg(20, 18, s => gCourse(s, 10, 10, c.field, 1.35)); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', 'taught in ' + y); sv.removeAttribute('aria-hidden'); td.appendChild(sv); }
+      else { td.appendChild(miniSvg(20, 18, s => S('circle', { cx: 10, cy: 10, r: 1, fill: 'var(--axis)' }, s))); }
+    });
+  });
+}
+
+function renderLife() {
+  const g = document.getElementById('life-grid');
+  const i = C.person.interests;
+  H('p', { class: 'ps' }, g, `Off the clock I like ${i.slice(0, -1).join(', ')} and ${i[i.length - 1]}. Away from my desk I also volunteer.`);
+  const ul = H('ul', { class: 'life-list' }, g);
+  // first-person wording of the notes in data.js (no new facts)
+  const FIRST_PERSON = {
+    'Poliferie': 'Higher-education outreach to students across Italy. I designed and analysed the pre/post surveys.',
+    'Women in Data Science, Zurich': 'I am Vice President and curate speakers for conferences and workshops on data science and AI.',
+  };
+  C.volunteering.forEach(v => {
+    const li = H('li', null, ul);
+    H('b', null, li, v.title);
+    const y = v.years, yr = y[y.length - 1] >= 2027 ? 'since ' + y[0] : y[0] + '–' + y[y.length - 1];
+    li.append(' · ' + yr + '. ' + (FIRST_PERSON[v.title] || v.note + '.'));
+  });
+  const li = H('li', null, ul); H('b', null, li, 'Languages'); li.append(' · ' + C.languages.join(', ') + '.');
+}
+
+function renderContact() {
+  const c = document.getElementById('contact-card');
+  H('p', { class: 'msg' }, c, 'If you would like to talk about causal machine learning, labour-market policy, teaching, or anything on these postcards, write to me.');
+  H('div', { class: 'divider', 'aria-hidden': 'true' }, c);
+  const addr = H('div', { class: 'addr' }, c);
+  H('p', null, addr, C.person.name);
+  const pe = H('p', { class: 'email' }, addr); H('a', { href: 'mailto:' + C.person.contactEmail }, pe, C.person.contactEmail);
+  const ps = H('p', null, addr); H('a', { href: C.person.links.scholar }, ps, 'Google Scholar profile');
+  H('div', { class: 'stampbox', 'aria-hidden': 'true' }, c, 'your stamp here');
+}
+
+/* ---------- boot ---------- */
+renderTable();
+renderCards();
+renderResearch();
+renderTeaching();
+renderLife();
+renderContact();
+const fontsReady = Promise.race([
+  Promise.all([document.fonts.load('400 16px Caveat'), document.fonts.load('700 16px Caveat'), document.fonts.load('400 10px "Courier Prime"')]).then(() => document.fonts.ready),
+  new Promise(r => setTimeout(r, 2500)),
+]);
+fontsReady.then(renderOverview, renderOverview);
+let lastW = 0, rt = null;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = document.getElementById('ov-fig').clientWidth; if (Math.abs(w - lastW) > 4) { lastW = w; renderOverview(); } }, 150); });
+window.addEventListener('scroll', hideTip, { passive: true });
+document.addEventListener('click', e => { if (!e.target.closest('svg.cal, .ov-fig svg')) hideTip(); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#card-"]'); if (!a) return;
+  const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  const btn = el.querySelector('.front .turn'); if (btn) setTimeout(() => btn.focus({ preventScroll: true }), RM ? 0 : 500);
+});
+})();
+</script>
+</body>
+</html>

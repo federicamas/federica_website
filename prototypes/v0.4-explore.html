@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v0.4 · asterisks and three ways into the garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #e9e1d2; color: #2a2622; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sk {
+    --paper: #f5efe3; --ink: #2a2622; --ink-2: #6b6259;
+    --ask: #c2573a; --build: #2b5fb0; --explain: #13968a;
+    --ask-t: #a4432a; --build-t: #234e93; --explain-t: #0d6f66;
+    --hand: "Caveat", "Segoe Print", "Ink Free", cursive;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 22px 14px 40px; }
+  .intro { font: 19px/1.3 var(--hand); color: var(--ink-2); margin: 0 0 12px; }
+  .card { position: relative; background: var(--paper); color: var(--ink); border-radius: 10px; padding: 16px; margin: 0 0 18px; overflow: hidden; }
+  .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .card h3 { font: 650 21px/1.2 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .card .sub { font: 400 19px/1.25 var(--hand); color: var(--ink-2); margin: 2px 0 6px; }
+  .card .foot { font: 16px/1.3 var(--hand); color: var(--ink-2); margin-top: 2px; }
+  svg.fig { display: block; width: 100%; height: auto; overflow: visible; }
+  .hand { font-family: var(--hand); } .sans { font-family: var(--sans); }
+  .halo { paint-order: stroke; stroke: #f5efe3; stroke-width: 5px; stroke-linejoin: round; }
+  .col { cursor: crosshair; outline: none; }
+  .flower { outline: none; transition: opacity .2s; }
+  .flower .bloom { transition: transform .18s ease; transform-origin: 0 0; }
+  .flower:hover .bloom, .flower:focus .bloom, .flower.sel .bloom { transform: scale(1.35); }
+  .mode-b .flower { cursor: pointer; }
+  .flower.dim { opacity: .2; }
+  .item { cursor: pointer; transition: opacity .2s; }
+  .petal { transition: opacity .15s; }
+  .focusing .petal { opacity: .1; }
+  .focusing .petal.on { opacity: 1; }
+  /* mode C: spotlight one layer */
+  #garden[data-layer] .petal { opacity: .16; }
+  #garden[data-layer="paper"] .item[data-kind="project"], #garden[data-layer="project"] .item[data-kind="paper"],
+  #garden[data-layer="paper"] .bee-g, #garden[data-layer="project"] .bee-g, #garden[data-layer="course"] .item { opacity: .12; }
+  .bee-g { cursor: pointer; outline: none; transition: opacity .2s; }
+  .bee-g .flight { transition: stroke-width .15s; }
+  .bee-g:hover .flight, .bee-g:focus .flight, .bee-g.hot .flight { stroke-width: 2.2; stroke-dasharray: none; }
+  .tip {
+    position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .12s;
+    background: #fffaf0; color: var(--ink); border: 1px solid rgba(42,38,34,.28); border-radius: 6px;
+    padding: 7px 10px 8px; width: 236px; box-shadow: 2px 3px 0 rgba(42,38,34,.13);
+    font: 12.5px/1.45 var(--sans);
+  }
+  .tip .t { font: 600 21px/1.05 var(--hand); }
+  .tip .m { color: var(--ink-2); }
+  .tip .share { margin: 2px 0 3px; }
+  .tip .ask { color: var(--ask-t); } .tip .build { color: var(--build-t); } .tip .explain { color: var(--explain-t); }
+  button.link { font: 600 17px var(--hand); color: var(--ink); background: none; border: 1px solid rgba(42,38,34,.35); border-radius: 999px; padding: 2px 12px; cursor: pointer; position: relative; z-index: 1; }
+  button.link:hover, button.link:focus-visible { background: rgba(42,38,34,.07); outline: none; }
+  .controls { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; margin: 2px 0 4px; }
+  .controls input[type=range] { flex: 1; min-width: 0; accent-color: #2a2622; }
+  .controls .yr { font: 600 20px var(--hand); min-width: 70px; text-align: right; }
+
+  /* mode tabs (only on this exploration page) */
+  .tabs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 2px; }
+  .tabs .lbl { font: 17px var(--hand); color: var(--ink-2); margin-right: 2px; }
+  .tab { font: 13px/1 var(--sans); padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(42,38,34,.4); background: transparent; color: var(--ink); cursor: pointer; }
+  .tab:hover { background: rgba(42,38,34,.07); }
+  .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
+  .modehint { position: relative; z-index: 1; font: 18px/1.3 var(--hand); margin: 6px 0 0; }
+
+  /* legend */
+  .chips { position: relative; z-index: 1; display: grid; gap: 6px; margin-top: 2px; }
+  .chips .hint { font: 17px var(--hand); color: var(--ink-2); }
+  .chiprow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .chips .fam { font: 600 17px var(--hand); min-width: 182px; }
+  .famb { display: inline-grid; justify-items: start; background: none; border: 0; padding: 0 4px 0 0; cursor: pointer; text-align: left; color: inherit; }
+  .famb .open { font: 12px/1.3 var(--sans); color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; margin-left: 26px; }
+  .famb:hover .open, .famb[aria-expanded="true"] .open { color: inherit; font-weight: 600; }
+  .chip { font: 12px/1 var(--sans); padding: 5px 10px; border-radius: 999px; background: transparent; border: 1px solid currentColor; cursor: pointer; }
+  .ask-c { color: var(--ask-t); } .build-c { color: var(--build-t); } .explain-c { color: var(--explain-t); }
+  .chip:hover, .chip:focus-visible, .chip[aria-pressed="true"] { color: #fffaf0; outline: none; }
+  .chip.ask-c:hover, .chip.ask-c:focus-visible, .chip.ask-c[aria-pressed="true"] { background: var(--ask); border-color: var(--ask); }
+  .chip.build-c:hover, .chip.build-c:focus-visible, .chip.build-c[aria-pressed="true"] { background: var(--build); border-color: var(--build); }
+  .chip.explain-c:hover, .chip.explain-c:focus-visible, .chip.explain-c[aria-pressed="true"] { background: var(--explain); border-color: var(--explain); }
+
+  /* drawers, year panel, layer list */
+  .drawer { position: relative; z-index: 1; margin: 2px 0 6px; padding: 8px 12px 10px; border-left: 3px solid var(--ink-2); background: rgba(255,250,240,.6); border-radius: 0 8px 8px 0; font: 13.5px/1.45 var(--sans); color: var(--ink); }
+  .drawer.k-ask { border-left-color: var(--ask); } .drawer.k-build { border-left-color: var(--build); } .drawer.k-explain { border-left-color: var(--explain); }
+  .dh { font: 600 21px/1.15 var(--hand); }
+  .dm { color: var(--ink-2); font: 13px/1.4 var(--sans); }
+  .gl { font: 600 10.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); margin: 10px 0 2px; }
+  .drawer ul { list-style: none; margin: 0; padding: 0; }
+  .drawer li { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: baseline; padding: 5px 6px; margin: 0 -6px; border-radius: 5px; }
+  .drawer li:hover, .drawer li.flash { background: rgba(42,38,34,.06); }
+  .drawer li .g { transform: translateY(1px); }
+  .drawer li .it a { color: inherit; text-decoration-color: rgba(42,38,34,.4); text-underline-offset: 2px; }
+  .drawer li .it i { color: var(--ink-2); }
+  .drawer li .s { color: var(--ink-2); font-size: 12.5px; }
+  .drawer li .st { font: 600 10px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; margin-right: 4px; }
+  .drawer li .w { font: 600 16px/1 var(--hand); color: var(--ink-2); white-space: nowrap; }
+  .drawer .more { font: 16px var(--hand); color: var(--ink-2); margin-top: 6px; }
+  .drawer .more a { color: inherit; }
+  .yearpanel { display: grid; grid-template-columns: 120px 1fr; gap: 14px; border-left: 0; border: 1px solid rgba(42,38,34,.2); border-radius: 8px; padding: 10px 14px 12px; }
+  .ynav { display: flex; align-items: center; gap: 8px; }
+  .ynav .yt { font: 600 28px/1 var(--hand); margin-right: auto; }
+  .ynav button { font: 15px/1 var(--sans); width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(42,38,34,.35); background: transparent; color: var(--ink); cursor: pointer; }
+  .ynav button:hover { background: rgba(42,38,34,.07); }
+  .layers { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 4px; }
+  .layers .lbl { font: 17px var(--hand); color: var(--ink-2); margin-right: 2px; }
+  .lay { font: 12.5px/1 var(--sans); display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 8px; border-radius: 999px; border: 1px solid rgba(42,38,34,.4); background: transparent; color: var(--ink); cursor: pointer; }
+  .lay:hover { background: rgba(42,38,34,.07); }
+  .lay[aria-pressed="true"] { background: #fffaf0; border-color: var(--ink); box-shadow: 1px 2px 0 rgba(42,38,34,.15); font-weight: 600; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .flower .bloom, .petal, .flower, .item, .bee-g { transition: none; } }
+</style>
+</head>
+<body>
+<div class="sk wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="rough" filterUnits="userSpaceOnUse" x="-200" y="-260" width="1100" height="800">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-s" filterUnits="userSpaceOnUse" x="-200" y="-260" width="1100" height="800">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <pattern id="hatch-econ" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#c2573a" stroke-width="1.1" opacity=".5"/>
+      </pattern>
+      <pattern id="hatch-ds" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#2b5fb0" stroke-width="1.1" opacity=".5"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M1,1 L9,5 L1,9" fill="none" stroke="#2a2622" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <p class="intro">v0.4: cities as asterisks in the first chart, and three ways to bring research and teaching into the garden. Switch between A, B and C, then click around.</p>
+
+  <!-- ===================== 1 · the big picture ===================== -->
+  <div class="card" id="card-cross">
+    <h3>Back and forth, then both</h3>
+    <div class="sub">where I lived, what I did, and how much of my time went to data science. Hover anywhere.</div>
+    <svg class="fig" id="cross" viewBox="0 0 680 306" role="img" aria-label="Share of working time on data science from 2014 to 2027, with an asterisk for each move to a new city on top and studies and jobs below: zero in the bachelor, spikes during a research assistantship, the ECB and the OECD, then 50% throughout the PhD"></svg>
+    <div class="foot">✳ a new city · shares of time are my own rough estimates</div>
+    <div class="tip" id="tip-cross"></div>
+  </div>
+
+  <!-- ===================== 2 · the garden ===================== -->
+  <div class="card" id="card-garden">
+    <h3>A garden of years</h3>
+    <div class="sub">one flower per year; each petal is a skill I used that year, and it grows longer the more years I've practised it.</div>
+    <div class="tabs" role="group" aria-label="Ways to open the garden">
+      <span class="lbl">try:</span>
+      <button class="tab" data-mode="a">A · open a skill</button>
+      <button class="tab" data-mode="b">B · open a year</button>
+      <button class="tab" data-mode="c">C · bees and seeds</button>
+    </div>
+    <p class="modehint" id="modehint"></p>
+    <svg class="fig" id="garden" viewBox="0 22 680 174" role="img" aria-label="One flower per year from 2014 to 2027; petals are skills, coloured by family"></svg>
+    <div class="controls">
+      <button class="link" id="play">▶ watch it grow</button>
+      <input type="range" id="year" min="2014" max="2028.4" step="0.01" value="2028.4" aria-label="Grow the garden up to year">
+      <span class="yr" id="yr">today</span>
+    </div>
+    <div class="drawer yearpanel" id="yearpanel" hidden>
+      <svg id="bigflower" viewBox="-34 -34 68 92" width="120" height="162" aria-hidden="true"></svg>
+      <div id="ybody"></div>
+    </div>
+    <div class="layers" id="layers" hidden>
+      <span class="lbl">in the garden:</span>
+      <button class="lay" data-k="paper"></button>
+      <button class="lay" data-k="course"></button>
+      <button class="lay" data-k="project"></button>
+    </div>
+    <div class="drawer" id="layerlist" hidden></div>
+    <svg class="fig" id="key" viewBox="0 0 680 140" aria-hidden="true"></svg>
+    <div class="chips" id="chips"></div>
+    <div class="tip" id="tip-garden"></div>
+  </div>
+</div>
+
+<script>
+// ================= data =================
+const INK = '#2a2622', INK2 = '#6b6259', PAPER = '#f5efe3';
+const ECON = '#c2573a', DS = '#2b5fb0';
+const FAM = {
+  ask:     {label: 'asking good questions', color: '#c2573a', opens: 'my research'},
+  build:   {label: 'building with data',    color: '#2b5fb0', opens: 'projects'},
+  explain: {label: 'explaining & teaching', color: '#13968a', opens: 'my teaching'},
+};
+const BEE = '#f2b632', TRAIL = '#d4961a';   // bee body; its trail is a deeper honey so it stays visible on paper
+const m = (y, mo) => y + (mo - 1) / 12;
+const R = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0 = 2014, T1 = 2028, X0 = 40, PW = 620;
+const x = t => X0 + (t - T0) / (T1 - T0) * PW;
+const $ = id => document.getElementById(id);
+
+const MSC = {title: 'MSc Economics', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna (exchange at VU Amsterdam, autumn 2018)', note: '110/110 cum laude'};
+const PHD = {title: 'PhD in Economics & Econometrics', org: 'University of St. Gallen', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal ML on Swiss unemployment data: from heterogeneous effects to targeting rules'};
+const periods = [
+  {a: m(2014, 9), b: m(2017, 9), v: 0, title: 'BSc Economics', org: 'University of Bologna', when: 'Sep 2014 – Jul 2017', city: 'Bologna', note: '109/110'},
+  {a: m(2017, 9), b: m(2019, 5), v: .15, ...MSC},
+  {a: m(2019, 5), b: m(2019, 10), v: .70, title: 'Research assistant', org: 'University of Bologna', when: 'May – Sep 2019', city: 'Bologna', note: 'End-to-end ML pipelines on student records to predict and reduce dropout'},
+  {a: m(2019, 10), b: m(2020, 1), v: .15, ...MSC},
+  {a: m(2020, 1), b: m(2020, 4), v: .10, title: 'Teaching Intermediate Macroeconomics', org: 'Johns Hopkins SAIS', when: 'Jan – Mar 2020', city: 'Bologna'},
+  {a: m(2020, 4), b: m(2021, 4), v: .80, title: 'Trainee, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr 2020 – Mar 2021', city: 'Frankfurt', note: 'Automated validation and update pipelines for loan-level data'},
+  {a: m(2021, 4), b: m(2022, 1), v: .60, title: 'Research analyst, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr – Dec 2021', city: 'Frankfurt', note: 'Microdata quality, charts for Governing Council reports, research on loan guarantees'},
+  {a: m(2022, 1), b: m(2022, 3), v: .85, title: 'External consultant, Economics Dept.', org: 'OECD', when: 'Jan – Feb 2022', note: 'Text-analysis tool that classifies macro-policy abstracts'},
+  {a: m(2022, 3), b: m(2024, 6), v: .50, ...PHD},
+  {a: m(2024, 6), b: m(2024, 10), v: .50, title: 'PhD internship', org: 'EBRD', when: 'Jun – Sep 2024', city: 'London', note: 'Firm-level data on 1.8M firms; Transition Report on industrial policies'},
+  {a: m(2024, 10), b: m(2027, 1), v: .50, ...PHD},
+  {a: m(2027, 1), b: T1, v: .80, future: true, title: 'Data scientist', org: 'SWISS (Lufthansa Group)', when: 'from January 2027', city: 'Zürich', note: 'the next chapter'},
+];
+const studies = [
+  {a: m(2014, 9), b: m(2017, 8), label: 'BSc · Bologna'},
+  {a: m(2017, 9), b: m(2020, 1), label: 'MSc · Bologna'},
+  {a: m(2022, 2), b: m(2027, 1), label: 'PhD · St. Gallen'},
+];
+const jobs = [
+  {a: m(2019, 5), b: m(2019, 10), label: 'RA', dx: -4},
+  {a: m(2020, 1), b: m(2020, 4), label: 'SAIS', dx: 2},
+  {a: m(2020, 4), b: m(2022, 1), label: 'ECB'},
+  {a: m(2022, 1), b: m(2022, 3), label: 'OECD'},
+  {a: m(2024, 6), b: m(2024, 10), label: 'EBRD'},
+  {a: m(2027, 1), b: T1 - .05, label: 'SWISS', future: true},
+];
+// one small grey asterisk per move to a new city (away = a short stay)
+const MOVES = [
+  {t: m(2014, 9), name: 'Bologna'},
+  {t: m(2018, 9), name: 'Amsterdam', away: true},
+  {t: m(2020, 4), name: 'Frankfurt'},
+  {t: m(2022, 2), name: 'Zürich'},
+  {t: m(2024, 6), name: 'London', away: true},
+];
+
+// skills: fixed petal positions, so one skill can be followed across the years (my reading of the CV)
+const SKILLS = [
+  {id: 'comm',   label: 'communicating with data', fam: 'explain', years: R(2021, 2026)},
+  {id: 'policy', label: 'policy evaluation',       fam: 'ask',     years: R(2021, 2026)},
+  {id: 'econ',   label: 'economic reasoning',      fam: 'ask',     years: R(2014, 2026)},
+  {id: 'causal', label: 'causal inference',        fam: 'ask',     years: R(2015, 2026)},
+  {id: 'ml',     label: 'machine learning',        fam: 'build',   years: [2019, ...R(2022, 2026)], next: true},
+  {id: 'code',   label: 'programming',             fam: 'build',   years: R(2020, 2026), next: true},
+  {id: 'data',   label: 'data engineering',        fam: 'build',   years: R(2020, 2026), next: true},
+  {id: 'teach',  label: 'teaching',                fam: 'explain', years: [2020, ...R(2023, 2026)]},
+];
+const ANG = SKILLS.map((s, i) => -150 + 300 * i / (SKILLS.length - 1));
+
+// research, teaching and projects, each tagged with the skills it used (my reading of the CV)
+const SCHOLAR = 'https://scholar.google.com/citations?user=HNkJbvAAAAAJ';
+const PAPERS = [
+  {id: 'ecb', y: 2021, status: 'working paper', title: 'Working paper on loan guarantees', note: 'title to come', short: 'ECB working paper on loan guarantees', where: 'European Central Bank', skills: ['econ', 'policy', 'data']},
+  {id: 'trees', y: 2024, status: 'published', title: 'Enabling decision making with the modified causal forest: policy trees for treatment assignment', short: 'Policy trees for treatment assignment', where: 'Algorithms 17 (7), 318 · with H. Bodory and M. Lechner', url: 'https://doi.org/10.3390/a17070318', skills: ['causal', 'ml', 'policy', 'code']},
+  {id: 'almp', y: 2024, status: 'preprint', title: 'From average effects to targeted assignment: a causal machine learning analysis of Swiss active labor market policies', short: 'Targeted assignment in Swiss labour-market policy', where: 'arXiv:2410.23322 · with N. Bearth, F. Muny, M. Lechner and J. Mareckova', url: 'https://arxiv.org/abs/2410.23322', skills: ['causal', 'ml', 'policy', 'econ']},
+  {id: 'ebrd', y: 2024, status: 'report', title: 'Contribution to the EBRD Transition Report, on industrial policies', short: 'EBRD Transition Report (contribution)', where: 'EBRD · firm-level data on 1.8M firms', skills: ['econ', 'data', 'comm']},
+];
+const COURSES = [
+  {id: 'macro', title: 'Intermediate Macroeconomics', level: 'Master', org: 'Johns Hopkins SAIS', years: [2020], skills: ['teach', 'econ']},
+  {id: 'pred', title: 'Predictive Econometrics', level: 'MSc', org: 'University of St. Gallen', years: R(2023, 2026), about: 'machine-learning methods and model evaluation', skills: ['teach', 'ml', 'code']},
+  {id: 'dh', title: 'Data Handling', level: 'BSc', org: 'University of St. Gallen', years: R(2024, 2026), about: 'APIs, data cleaning, data manipulation', skills: ['teach', 'data', 'code']},
+  {id: 'micro', title: 'Microeconomics', level: 'BSc', org: 'University of St. Gallen', years: [2024], skills: ['teach', 'econ']},
+  {id: 'metrics', title: 'Econometrics', level: 'BSc', org: 'University of St. Gallen', years: [2026], about: 'linear regression, causal inference, empirical methods', skills: ['teach', 'causal', 'econ']},
+];
+const PROJECTS = [
+  {id: 'dropout', y: 2019, title: 'ML pipeline that predicts student dropout', where: 'University of Bologna', skills: ['ml']},
+  {id: 'valid', y: 2020, title: 'Automated validation and update pipelines for loan-level data', where: 'European Central Bank', skills: ['data', 'code']},
+  {id: 'charts', y: 2021, title: 'Charts for ECB Governing Council reports and press conferences', where: 'European Central Bank', skills: ['comm', 'data']},
+  {id: 'oecd', y: 2022, title: 'Text classifier for macro-policy abstracts', where: 'OECD', skills: ['ml', 'code', 'policy']},
+];
+const YEARS = R(2014, 2027);
+const centre = y => y <= 2018 ? 'study' : (y === 2019 || (y >= 2022 && y <= 2026)) ? 'both' : 'work';
+
+// ================= helpers =================
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, attrs) { const t = el('text', Object.assign({x, y}, attrs), parent); t.textContent = s; return t; }
+const clear = g => { while (g.firstChild) g.removeChild(g.firstChild); };
+const f = n => n.toFixed(1);
+function smooth(p) {
+  let d = `M${f(p[0][0])},${f(p[0][1])}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`;
+  }
+  return d;
+}
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
+function wobble(svg, d, amp, step) {
+  const p = el('path', {d}, svg), L = p.getTotalLength(), a1 = rnd() * 6, a2 = rnd() * 6, pts = [];
+  for (let l = 0; ; l += step) {
+    const ll = Math.min(l, L), a = p.getPointAtLength(ll), b = p.getPointAtLength(Math.min(L, ll + .5)), c = p.getPointAtLength(Math.max(0, ll - .5));
+    let nx = -(b.y - c.y), ny = b.x - c.x; const n = Math.hypot(nx, ny) || 1;
+    const o = amp * (Math.sin(ll / 23 + a1) * .6 + Math.sin(ll / 7.3 + a2) * .4);
+    pts.push([a.x + nx / n * o, a.y + ny / n * o]);
+    if (ll === L) break;
+  }
+  p.remove(); return smooth(pts);
+}
+function mark(parent, type, cx, cy, s) {
+  if (type === 'paper') return el('circle', {cx, cy, r: 3.4 * s, fill: FAM.ask.color, stroke: INK, 'stroke-width': .6}, parent);
+  const r = 4.2 * s;
+  return el('path', {d: `M${cx},${cy - r} L${cx + r},${cy} L${cx},${cy + r} L${cx - r},${cy} Z`, fill: FAM.build.color, stroke: INK, 'stroke-width': .6}, parent);
+}
+function asterisk(parent, cx, cy, r, color) {
+  const g = el('g', {transform: `translate(${f(cx)},${f(cy)}) rotate(${f(rnd() * 30 - 15)})`}, parent);
+  for (const a of [0, 60, 120]) {
+    const rad = a * Math.PI / 180, dx = Math.sin(rad) * r * (.9 + rnd() * .2), dy = Math.cos(rad) * r;
+    el('line', {x1: f(-dx), y1: f(-dy), x2: f(dx), y2: f(dy), stroke: color, 'stroke-width': 1.5, 'stroke-linecap': 'round'}, g);
+  }
+  return g;
+}
+const beeMarkup = (bx, by, s, r) => `<g class="bee" transform="translate(${f(bx)},${f(by)}) rotate(${r}) scale(${s})">`
+  + `<ellipse cx="-1.3" cy="-3.2" rx="2.8" ry="1.7" transform="rotate(-28 -1.3 -3.2)" fill="#fffaf0" stroke="${INK}" stroke-width=".6"/>`
+  + `<ellipse cx="1.1" cy="-3.1" rx="2.4" ry="1.5" transform="rotate(22 1.1 -3.1)" fill="#fffaf0" stroke="${INK}" stroke-width=".6"/>`
+  + `<ellipse rx="4" ry="2.6" fill="${BEE}" stroke="${INK}" stroke-width=".7"/>`
+  + `<path d="M-1.4,-2.4 L-1.4,2.4 M1,-2.5 L1,2.5" stroke="${INK}" stroke-width=".8"/>`
+  + `<circle cx="4.7" cy="-.3" r="1.5" fill="${INK}"/></g>`;
+// a cursive flight: along a lane, with a loop down towards each flower it visits
+function flightPoints(xs, lane, b, from, to) {
+  const a = 1.5, pts = [from];
+  xs.forEach((cx, i) => {
+    if (i > 0) { const s = xs[i - 1] + a * Math.PI, e = cx - a * Math.PI; for (let k = 1; k < 10; k++) { const u = k / 10; pts.push([s + (e - s) * u, lane - 4 * Math.sin(Math.PI * u)]); } }
+    for (let k = 0; k <= 24; k++) { const th = Math.PI + 2 * Math.PI * k / 24; pts.push([cx + a * (th - 2 * Math.PI) - b * Math.sin(th), lane + b * (1 + Math.cos(th))]); }
+  });
+  pts.push(to); return pts;
+}
+function showTip(tip, card, svg, vx, vy, html) {
+  tip.innerHTML = html;
+  const vb = svg.viewBox.baseVal, sr = svg.getBoundingClientRect(), cr = card.getBoundingClientRect(), k = sr.width / vb.width;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = sr.left - cr.left + (vx - vb.x) * k + 16;
+  if (left + tw > cr.width - 8) left = sr.left - cr.left + (vx - vb.x) * k - 16 - tw;
+  const top = Math.max(8, Math.min(sr.top - cr.top + (vy - vb.y) * k, cr.height - th - 8));
+  tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; tip.style.opacity = 1;
+}
+const hideTip = tip => { tip.style.opacity = 0; };
+const pct = v => Math.round(v * 100) + '%';
+function fmtYears(ys) {
+  const out = []; let a = ys[0], b = ys[0];
+  for (const y of ys.slice(1).concat([null])) { if (y === b + 1) { b = y; continue; } out.push(a === b ? `${a}` : `${a} – ${String(b).slice(2)}`); a = b = y; }
+  return out.join(', ');
+}
+
+// ================= 1 · back and forth, then both =================
+(function () {
+  const svg = $('cross'), card = $('card-cross'), tip = $('tip-cross');
+  const top = 40, bot = 218, ys = v => bot - v * (bot - top);
+  const seg = periods.filter(p => !p.future), tA = seg[0].a, tB = seg[seg.length - 1].b;
+  const vAt = t => (seg.find(p => t >= p.a && t < p.b) || seg[seg.length - 1]).v;
+  const dt = .01, raw = [];
+  for (let i = 0; tA + i * dt <= tB + 1e-9; i++) raw.push([tA + i * dt, vAt(tA + i * dt)]);
+  const sig = .03, K = Math.ceil(3 * sig / dt), w = [];
+  for (let k = -K; k <= K; k++) w.push(Math.exp(-.5 * (k * dt / sig) ** 2));
+  const sm = raw.map((r, i) => { let s = 0, ws = 0; for (let k = -K; k <= K; k++) { const j = i + k; if (j < 0 || j >= raw.length) continue; s += raw[j][1] * w[k + K]; ws += w[k + K]; } return [r[0], s / ws]; });
+  const line = 'M' + sm.map(([t, v]) => `${f(x(t))},${f(ys(v))}`).join(' L');
+
+  el('path', {d: `${line} L${x(tB)},${top} L${x(tA)},${top} Z`, fill: 'url(#hatch-econ)', filter: 'url(#rough)'}, svg);
+  el('path', {d: `${line} L${x(tB)},${bot} L${x(tA)},${bot} Z`, fill: 'url(#hatch-ds)', filter: 'url(#rough)'}, svg);
+  el('path', {d: `M${x(tA)},${bot} L${x(T1)},${bot}`, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .7, filter: 'url(#rough)'}, svg);
+  el('path', {d: `M${x(tA)},${ys(.5)} L${x(T1)},${ys(.5)}`, fill: 'none', stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '5 5', opacity: .45}, svg);
+  for (const [v, s] of [[0, '0%'], [.5, '50%'], [1, '100%']]) txt(svg, X0 - 7, ys(v) + 3.5, s, {class: 'sans', 'font-size': 10, 'text-anchor': 'end', fill: INK2});
+  for (let y = 2015; y <= 2027; y += 2) {
+    el('line', {x1: x(y), x2: x(y), y1: bot, y2: bot + 3, stroke: INK2, 'stroke-width': 1}, svg);
+    txt(svg, x(y), bot + 14, y, {class: 'sans', 'font-size': 10, 'text-anchor': 'middle', fill: INK2});
+  }
+  el('path', {d: wobble(svg, line, 1, 5), fill: 'none', stroke: INK, 'stroke-width': 2.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+  el('path', {d: wobble(svg, line, 1.3, 5), fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .35, transform: 'translate(1.3,-1.5)'}, svg);
+  el('path', {d: `M${x(tB)},${ys(.5)} C${x(tB + .4)},${ys(.5)} ${x(tB + .35)},${ys(.8)} ${x(T1 - .1)},${ys(.8)}`, fill: 'none', stroke: INK, 'stroke-width': 1.8, 'stroke-dasharray': '4 4', 'stroke-linecap': 'round', 'marker-end': 'url(#arrow)'}, svg);
+
+  txt(svg, 50, ys(.80), 'economics', {class: 'hand halo', 'font-size': 26, 'font-weight': 600, fill: ECON});
+  txt(svg, x(2023.9), ys(.10), 'data science', {class: 'hand halo', 'font-size': 26, 'font-weight': 600, fill: DS});
+  const note = (tx, ty, lines, anchor, from, to) => {
+    if (from) el('path', {d: `M${from[0]},${from[1]} Q${(from[0] + to[0]) / 2},${Math.min(from[1], to[1]) - 6} ${to[0]},${to[1]}`, fill: 'none', stroke: INK, 'stroke-width': 1.1, 'marker-end': 'url(#arrow)', filter: 'url(#rough)'}, svg);
+    lines.forEach((l, i) => txt(svg, tx, ty + i * 17, l, {class: 'hand halo', 'font-size': i ? 16 : 17, 'font-weight': i ? 400 : 600, 'text-anchor': anchor, fill: INK}));
+  };
+  note(x(2018.9), ys(.78), ['first ML pipeline', '(student dropout)'], 'end', [x(2018.95), ys(.76)], [x(2019.45), ys(.71)]);
+  note(x(2020.85), ys(.93), ['ECB: building data pipelines'], 'middle');
+  note(x(2022.35), ys(.40), ['PhD in causal machine learning:', 'economics and ML at once'], 'start');
+  note(x(T1) - 2, ys(.93), ['next: data scientist at SWISS'], 'end');
+
+  // where I lived: an asterisk for each new city (top); what I studied and where I worked (bottom)
+  const yc = 20;
+  txt(svg, X0 - 7, yc + 4, 'lived', {class: 'hand', 'font-size': 15, 'text-anchor': 'end', fill: INK2});
+  for (const c of MOVES) {
+    const cx = x(c.t);
+    asterisk(svg, cx, yc, 3.8, INK2);
+    txt(svg, cx + 6, yc + 4.5, c.name, {class: 'hand', 'font-size': 14, fill: INK2});
+  }
+  [['study', studies, bot + 34], ['work', jobs, bot + 68]].forEach(([name, items, yb]) => {
+    txt(svg, X0 - 7, yb + 4, name, {class: 'hand', 'font-size': 15, 'text-anchor': 'end', fill: INK2});
+    for (const it of items) {
+      const a = x(it.a) + 1.5, b = Math.max(x(it.b) - 1.5, a + 3);
+      el('path', {d: `M${a},${yb - 5} L${a},${yb} L${b},${yb} L${b},${yb - 5}`, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .75, 'stroke-dasharray': it.future ? '3 3' : null, filter: it.future ? null : 'url(#rough)'}, svg);
+      txt(svg, (a + b) / 2 + (it.dx || 0), yb + 16, it.label, {class: 'hand', 'font-size': 15, 'text-anchor': 'middle', fill: INK});
+    }
+  });
+
+  // hover / focus: one band per period
+  const band = el('rect', {y: top - 4, height: bot - top + 4, fill: INK, opacity: 0, rx: 2}, svg);
+  for (const p of periods) {
+    let a = x(p.a), wdt = x(p.b) - x(p.a);
+    if (wdt < 9) { a -= (9 - wdt) / 2; wdt = 9; }
+    const r = el('rect', {class: 'col', x: a, y: 4, width: wdt, height: bot - 4, fill: 'transparent', tabindex: 0, 'aria-label': `${p.title}, ${p.org}, ${p.when}: ${pct(p.v)} data science`}, svg);
+    const on = () => {
+      band.setAttribute('x', x(p.a)); band.setAttribute('width', Math.max(2, x(p.b) - x(p.a))); band.setAttribute('opacity', .07);
+      showTip(tip, card, svg, x(p.b), top, `<div class="t">${p.title}</div><div class="m">${p.org} · ${p.when}${p.city ? ' · ' + p.city : ''}</div>`
+        + `<div class="share"><b>${pct(p.v)}</b> data science${p.future ? ' <i>(my guess)</i>' : ''}</div>` + (p.note ? `<div class="m">${p.note}</div>` : ''));
+    };
+    const off = () => { band.setAttribute('opacity', 0); hideTip(tip); };
+    r.addEventListener('mouseenter', on); r.addEventListener('focus', on);
+    r.addEventListener('mouseleave', off); r.addEventListener('blur', off);
+  }
+})();
+
+// ================= 2 · a garden of years =================
+function petalPath(fam, L, w) {
+  if (fam === 'ask')   return `M0,-2.5 C${w * 1.15},${-L * .22} ${w * .95},${-L * .96} 0,${-L} C${-w * .95},${-L * .96} ${-w * 1.15},${-L * .22} 0,-2.5 Z`;
+  if (fam === 'build') return `M0,-2.5 Q${w * 1.25},${-L * .5} 0,${-L} Q${-w * 1.25},${-L * .5} 0,-2.5 Z`;
+  return `M0,-2.5 C${w * .25},${-L * .45} ${w * 1.4},${-L * .72} 0,${-L} C${-w * 1.4},${-L * .72} ${-w * .25},${-L * .45} 0,-2.5 Z`;
+}
+const practised = (s, y) => s.years.filter(v => v <= y).length;
+const petalLen = n => 8 + 5 * Math.sqrt(Math.max(1, n));
+const tag = (e, kind, id) => { e.setAttribute('class', 'item'); e.setAttribute('data-kind', kind); e.setAttribute('data-id', id); return e; };
+// spec: {skills:[{s, n}], centre, papers, projects, future, stemLen, dx, bend, grow, markScale}
+function drawFlower(parent, rootX, rootY, spec) {
+  const g = el('g', {transform: `translate(${f(rootX)},${f(rootY)})`}, parent);
+  const gr = spec.grow == null ? 1 : spec.grow, stemG = Math.min(1, gr * 1.6), bloomG = Math.max(0, Math.min(1, (gr - .3) / .7));
+  const L = spec.stemLen * stemG, dx = (spec.dx || 0) * stemG, bend = (spec.bend || 0) * stemG;
+  if (L < 1) return g;
+  el('path', {d: `M0,0 Q${f(bend)},${f(-L / 2)} ${f(dx)},${f(-L)}`, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-dasharray': spec.future ? '3 3' : null, filter: spec.future ? null : 'url(#rough)'}, g);
+  const on = t => [2 * (1 - t) * t * bend + t * t * dx, -t * L];
+  if (bloomG > 0) {
+    const ms = (spec.markScale || .8) * bloomG, gap = .11 * (spec.markScale || .8) / .8;
+    spec.papers.forEach((o, i) => { const [sx, sy] = on(.14 + i * gap); tag(mark(g, 'paper', sx - 4.5, sy, ms), 'paper', o.id); });
+    spec.projects.forEach((o, i) => { const [sx, sy] = on(.14 + i * gap); tag(mark(g, 'project', sx + 4.5, sy, ms), 'project', o.id); });
+  }
+  const head = el('g', {transform: `translate(${f(dx)},${f(-L)})`}, g);
+  const bloom = el('g', {class: 'bloom'}, head);
+  if (bloomG <= 0) return g;
+  const petals = el('g', {transform: `scale(${f(bloomG)})`, filter: spec.future ? null : 'url(#rough-s)'}, bloom);
+  for (const {s, n} of spec.skills) {
+    const i = SKILLS.indexOf(s), Lp = petalLen(n), w = 2.2 + Lp * .26;
+    const pg = el('g', {class: 'petal', 'data-id': s.id, transform: `rotate(${f(ANG[i])})`}, petals);
+    el('path', {d: petalPath(s.fam, Lp, w), fill: spec.future ? 'none' : FAM[s.fam].color, 'fill-opacity': .9, stroke: INK, 'stroke-width': spec.future ? 1 : .7, 'stroke-dasharray': spec.future ? '2 2' : null}, pg);
+  }
+  const r = 3.8 * Math.max(.5, bloomG);
+  el('circle', {r, fill: spec.centre === 'work' ? INK : PAPER, stroke: INK, 'stroke-width': 1.2}, bloom);
+  if (spec.centre === 'both') el('path', {d: `M0,${-r} A${r},${r} 0 0 0 0,${r} Z`, fill: INK}, bloom);
+  return g;
+}
+const petalIcon = (k, w = 22) => `<svg class="g" width="${w}" height="12" viewBox="-2 -7 22 14" style="vertical-align:-1px;margin-right:4px" aria-hidden="true"><path d="${petalPath(k, 18, 6)}" transform="rotate(90)" fill="${FAM[k].color}" stroke="${INK}" stroke-width=".8"/></svg>`;
+
+(function () {
+  const svg = $('garden'), card = $('card-garden'), tip = $('tip-garden'), chips = $('chips'), key = $('key');
+  const slider = $('year'), yrLab = $('yr'), play = $('play');
+  const YMAX = 2028.4;
+  const S = {mode: 'a', Y: YMAX, skill: null, hoverSkill: null, fam: null, year: null, layer: null};
+  const by = xx => 150 + 3.5 * Math.sin(xx / 37) + 1.8 * Math.sin(xx / 13);
+  const base = []; for (let xx = 30; xx <= 670; xx += 8) base.push([xx, by(xx)]);
+  const clipRect = el('rect', {x: 0, y: -60, width: 680, height: 280}, el('clipPath', {id: 'ground-clip'}, el('defs', {}, svg)));
+  el('path', {d: wobble(svg, smooth(base), .8, 6), fill: 'none', stroke: INK, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'clip-path': 'url(#ground-clip)'}, svg);
+  const pen = el('circle', {r: 2.3, fill: INK, opacity: 0}, svg);
+  const layer = el('g', {}, svg), air = el('g', {}, svg), over = el('g', {'pointer-events': 'none'}, svg);
+  const specs = YEARS.map(y => {
+    const rx = x(y + .5), stemLen = 84 + (rnd() - .5) * 10, dx = (rnd() - .5) * 6, bend = (rnd() - .5) * 10;
+    return {y, rx, stemLen, dx, bend, hx: rx + dx, hy: by(rx) - stemLen,
+      skills: SKILLS.filter(s => s.years.includes(y) || (y === 2027 && s.next)).map(s => ({s, n: practised(s, y) + (y === 2027 ? 1 : 0)})),
+      centre: centre(y), future: y === 2027,
+      papers: PAPERS.filter(p => p.y === y), projects: PROJECTS.filter(p => p.y === y), courses: COURSES.filter(c => c.years.includes(y))};
+  });
+  const specOf = y => specs.find(s => s.y === y);
+  const growOf = sp => Math.max(0, Math.min(1, (S.Y - sp.y - .5) / .75));
+  const grown = sp => growOf(sp) >= 1;
+  for (const sp of specs) sp.label = txt(svg, sp.rx, 172, sp.y === 2027 ? '2027 →' : sp.y, {class: 'sans', 'font-size': 9.5, 'text-anchor': 'middle', fill: INK2});
+
+  // ---------- tooltips ----------
+  const actsOf = y => { const seen = new Set(), acts = []; periods.filter(p => p.a < y + 1 && p.b > y).forEach(p => { const k = p.title + p.org; if (!seen.has(k)) { seen.add(k); acts.push(`${p.title}, ${p.org}`); } }); return acts; };
+  function yearTip(sp) {
+    const fams = Object.keys(FAM).map(k => { const l = sp.skills.filter(({s}) => s.fam === k).map(({s, n}) => `${s.label} <span class="m">(${n} yr${n > 1 ? 's' : ''})</span>`); return l.length ? `<div class="${k}">${l.join(', ')}</div>` : ''; }).join('');
+    const outs = sp.papers.map(p => '● ' + p.short).concat(sp.projects.map(p => '◆ ' + p.title));
+    return `<div class="t">${sp.y}${sp.future ? ' · next' : ''}</div><div class="m">${actsOf(sp.y).join('<br>')}</div>${fams}`
+      + (outs.length ? `<div class="m" style="margin-top:3px">${outs.join('<br>')}</div>` : '')
+      + (sp.courses.length ? `<div class="m" style="margin-top:3px">taught: ${sp.courses.map(c => c.title).join(', ')}</div>` : '')
+      + (S.mode === 'b' ? `<div class="m" style="margin-top:3px"><i>click to open this year</i></div>` : '');
+  }
+  const itemTip = (kind, o) => `<div class="t">${kind === 'paper' ? o.status : 'project'} · ${o.y}</div><div>${kind === 'paper' ? o.short : o.title}</div><div class="m">${o.where}</div>`;
+  const courseTip = c => `<div class="t">${c.title}</div><div class="m">${c.level} · ${c.org}</div><div>taught ${fmtYears(c.years)}</div>${c.about ? `<div class="m">${c.about}</div>` : ''}`;
+  const find = (kind, id) => (kind === 'paper' ? PAPERS : kind === 'project' ? PROJECTS : COURSES).find(o => o.id === id);
+
+  // ---------- drawing ----------
+  function draw() {
+    clear(layer); clear(air);
+    svg.classList.toggle('mode-b', S.mode === 'b');
+    const gx = x(S.Y), drawing = S.Y < YMAX - .01 && gx < 670;
+    clipRect.setAttribute('width', f(Math.max(0, gx)));
+    pen.setAttribute('cx', f(gx)); pen.setAttribute('cy', f(by(gx))); pen.setAttribute('opacity', drawing ? 1 : 0);
+    for (const sp of specs) sp.label.setAttribute('opacity', S.Y >= sp.y + .5 ? 1 : 0);
+    for (const sp of specs) {
+      const grow = growOf(sp);
+      if (grow <= 0) continue;
+      const g = drawFlower(layer, sp.rx, by(sp.rx), {...sp, grow, markScale: S.mode === 'c' ? 1.05 : .8});
+      g.insertBefore(el('rect', {x: -21, y: -sp.stemLen - 34, width: 42, height: sp.stemLen + 40, fill: 'transparent'}), g.firstChild);
+      g.setAttribute('class', 'flower' + (S.mode === 'b' && S.year != null && S.year !== sp.y ? ' dim' : '') + (S.mode === 'b' && S.year === sp.y ? ' sel' : ''));
+      g.setAttribute('tabindex', 0);
+      g.setAttribute('aria-label', `${sp.y}: ${sp.skills.map(({s}) => s.label).join(', ')}`);
+      if (S.mode === 'b') g.setAttribute('role', 'button');
+      const on = () => showTip(tip, card, svg, sp.rx, sp.hy - 30, yearTip(sp));
+      g.addEventListener('mouseenter', on); g.addEventListener('focus', on);
+      g.addEventListener('mouseleave', () => hideTip(tip)); g.addEventListener('blur', () => hideTip(tip));
+      g.addEventListener('click', () => { if (S.mode === 'b') openYear(S.year === sp.y ? null : sp.y); });
+      g.addEventListener('keydown', e => { if (S.mode === 'b' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openYear(sp.y); } });
+      g.querySelectorAll('.item').forEach(it => {
+        const kind = it.getAttribute('data-kind'), o = find(kind, it.getAttribute('data-id'));
+        it.addEventListener('mouseenter', () => showTip(tip, card, svg, sp.rx, sp.hy - 30, itemTip(kind, o)));
+        it.addEventListener('mouseleave', on);
+        it.addEventListener('click', e => { e.stopPropagation(); openItem(kind, o.id, o.y); });
+      });
+    }
+    if (S.mode === 'c') drawBees();
+    yrLab.textContent = S.Y >= YMAX - .05 ? 'today →' : S.Y >= 2027 ? 'next →' : Math.floor(S.Y);
+    highlight();
+  }
+  const LANES = {macro: [30, 5], pred: [30, 5], dh: [15, 5], micro: [0, 5], metrics: [0, 5]};
+  function drawBees() {
+    for (const c of COURSES) {
+      const yrs = c.years.filter(y => growOf(specOf(y)) >= .7);
+      if (!yrs.length) continue;
+      const [lane, b] = LANES[c.id], xs = yrs.map(y => specOf(y).hx), lx = xs[xs.length - 1];
+      const d = smooth(flightPoints(xs, lane, b, [xs[0] - 22, lane - 4], [lx + 12, lane - 3]));
+      const g = el('g', {class: 'bee-g', tabindex: 0, 'data-id': c.id, 'aria-label': `${c.title} (${c.level}), taught ${fmtYears(c.years)}`}, air);
+      el('path', {class: 'flight', d, fill: 'none', stroke: TRAIL, 'stroke-width': 1.5, 'stroke-dasharray': '2 3', 'stroke-linecap': 'round'}, g);
+      el('path', {d, fill: 'none', stroke: 'transparent', 'stroke-width': 9, 'pointer-events': 'stroke'}, g);
+      g.insertAdjacentHTML('beforeend', beeMarkup(lx + 18, lane - 5, 1.5, -14));
+      const on = () => showTip(tip, card, svg, lx + 10, lane, courseTip(c));
+      g.addEventListener('mouseenter', on); g.addEventListener('focus', on);
+      g.addEventListener('mouseleave', () => hideTip(tip)); g.addEventListener('blur', () => hideTip(tip));
+      g.addEventListener('click', () => openItem('course', c.id));
+    }
+  }
+  function setRing(years, courseId) {
+    clear(over);
+    air.querySelectorAll('.bee-g').forEach(b => b.classList.toggle('hot', b.getAttribute('data-id') === courseId));
+    for (const y of years || []) {
+      const sp = specOf(y); if (!sp || !grown(sp)) continue;
+      el('circle', {cx: f(sp.hx), cy: f(sp.hy), r: 31, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-dasharray': '3 3'}, over);
+    }
+  }
+  function highlight() {
+    const ids = S.fam ? SKILLS.filter(s => s.fam === S.fam).map(s => s.id) : [S.hoverSkill || S.skill].filter(Boolean);
+    svg.classList.toggle('focusing', ids.length > 0);
+    svg.querySelectorAll('.petal').forEach(p => p.classList.toggle('on', ids.includes(p.getAttribute('data-id'))));
+    chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.id === S.skill)));
+    chips.querySelectorAll('.famb').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.fam === S.fam)));
+    document.querySelectorAll('.lay').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === S.layer)));
+  }
+
+  // ---------- lists shared by the three modes ----------
+  const glyph = kind => kind === 'paper' ? `<svg class="g" width="11" height="11" viewBox="-6 -6 12 12" aria-hidden="true"><circle r="3.8" fill="${FAM.ask.color}" stroke="${INK}" stroke-width=".7"/></svg>`
+    : kind === 'project' ? `<svg class="g" width="11" height="11" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-4.6 L4.6,0 L0,4.6 L-4.6,0 Z" fill="${FAM.build.color}" stroke="${INK}" stroke-width=".7"/></svg>`
+    : S.mode === 'c' ? `<svg class="g" width="16" height="12" viewBox="-7 -7 14 11" aria-hidden="true">${beeMarkup(0, 0, 1.2, 0)}</svg>` : petalIcon('explain', 16);
+  function itemLi(kind, o) {
+    const years = kind === 'course' ? o.years : [o.y];
+    let title, sub;
+    if (kind === 'paper') { title = (o.url ? `<a href="${o.url}" target="_blank" rel="noopener">${o.title}</a>` : o.title) + (o.note ? ` <i>(${o.note})</i>` : ''); sub = `<span class="st">${o.status}</span>${o.where}`; }
+    else if (kind === 'project') { title = o.title; sub = o.where; }
+    else { title = `${o.title} (${o.level})`; sub = o.org + (o.about ? ' · ' + o.about : ''); }
+    return `<li data-kind="${kind}" data-id="${o.id}" data-years="${years.join(' ')}">${glyph(kind)}<div><div class="it">${title}</div><div class="s">${sub}</div></div><span class="w">${fmtYears(years)}</span></li>`;
+  }
+  const list = (kind, items) => `<ul>${items.map(o => itemLi(kind, o)).join('')}</ul>`;
+  const GROUPS = [['research', 'paper', PAPERS], ['teaching', 'course', COURSES], ['projects', 'project', PROJECTS]];
+  function wireItems(box) {
+    box.querySelectorAll('li[data-years]').forEach(li => {
+      const ys = li.dataset.years.split(' ').map(Number), cid = li.dataset.kind === 'course' ? li.dataset.id : null;
+      li.addEventListener('mouseenter', () => setRing(ys, cid));
+      li.addEventListener('mouseleave', () => setRing(null));
+    });
+  }
+  const flash = (box, kind, id) => { const li = box.querySelector(`li[data-kind="${kind}"][data-id="${id}"]`); if (li) { li.classList.add('flash'); li.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); } };
+  const famList = k => k === 'ask'
+    ? `<div class="dh">Research</div><div class="dm">What works in labour-market policy, and for whom: causal machine learning that turns average effects into rules for who should get which programme.</div>${list('paper', PAPERS)}<div class="more">more papers are in progress · all of them on <a href="${SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a></div>`
+    : k === 'explain' ? `<div class="dh">Teaching</div><div class="dm">Five courses so far, from macroeconomics to machine learning.</div>${list('course', COURSES)}`
+    : `<div class="dh">Projects</div><div class="dm">Things I built with data, mostly at work.</div>${list('project', PROJECTS)}`;
+
+  // ---------- A · open a skill (the legend expands) ----------
+  function renderDrawer() {
+    chips.querySelectorAll('.drawer').forEach(d => { d.hidden = true; d.innerHTML = ''; });
+    setRing(null);
+    if (S.mode !== 'a') return;
+    let k, html;
+    if (S.skill) {
+      const s = SKILLS.find(s => s.id === S.skill); k = s.fam;
+      html = `<div class="dh">${s.label}</div><div class="dm">${s.years.length} years so far (${fmtYears(s.years)})${s.next ? ', and next at SWISS' : ''}. Hover an item to find it in the garden.</div>`
+        + GROUPS.map(([name, kind, all]) => { const l = all.filter(o => o.skills.includes(s.id)); return l.length ? `<div class="gl">${name}</div>${list(kind, l)}` : ''; }).join('');
+    } else if (S.fam) { k = S.fam; html = famList(k); }
+    else return;
+    const d = $('drawer-' + k); d.innerHTML = html; d.hidden = false; wireItems(d);
+  }
+
+  // ---------- B · open a year (click a flower) ----------
+  const panel = $('yearpanel'), big = $('bigflower'), ybody = $('ybody');
+  function openYear(y) {
+    S.year = y; renderYear(); draw();
+  }
+  function renderYear() {
+    if (S.mode !== 'b' || S.year == null) { panel.hidden = true; return; }
+    const sp = specOf(S.year); panel.hidden = false;
+    clear(big); drawFlower(big, 0, 54, {...sp, stemLen: 54, dx: 0, bend: -3, grow: 1, markScale: 1});
+    const news = sp.skills.filter(({s}) => s.years[0] === sp.y).map(({s}) => s.label);
+    const groups = GROUPS.map(([name, kind, all]) => { const l = all.filter(o => kind === 'course' ? o.years.includes(sp.y) : o.y === sp.y); return l.length ? `<div class="gl">${name}</div>${list(kind, l)}` : ''; }).join('');
+    ybody.innerHTML = `<div class="ynav"><span class="yt">${sp.y}${sp.future ? ' · next' : ''}</span><button data-step="-1" aria-label="previous year">←</button><button data-step="1" aria-label="next year">→</button><button data-step="0" aria-label="close">×</button></div>`
+      + `<div class="dm">${actsOf(sp.y).join(' · ')}</div>` + groups
+      + (news.length ? `<div class="gl">new skills</div><div>${news.join(', ')}</div>` : '')
+      + (!groups && !news.length ? `<div class="dm" style="margin-top:8px"><i>a year of studying: the petals grew, nothing to list yet.</i></div>` : '');
+    ybody.querySelectorAll('button[data-step]').forEach(b => b.addEventListener('click', () => {
+      const st = +b.dataset.step; openYear(st ? Math.max(2014, Math.min(2027, S.year + st)) : null);
+    }));
+    wireItems(ybody);
+  }
+  panel.addEventListener('keydown', e => { if (S.year == null) return; if (e.key === 'ArrowLeft') openYear(Math.max(2014, S.year - 1)); if (e.key === 'ArrowRight') openYear(Math.min(2027, S.year + 1)); if (e.key === 'Escape') openYear(null); });
+
+  // ---------- C · bees and seeds (spotlight a layer) ----------
+  const layerlist = $('layerlist');
+  const LAY = {paper: ['research', PAPERS.length + ' papers'], course: ['teaching', COURSES.length + ' courses'], project: ['projects', PROJECTS.length]};
+  document.querySelectorAll('.lay').forEach(b => {
+    const k = b.dataset.k; b.innerHTML = `${glyph(k)}${LAY[k][0]} · ${LAY[k][1]}`;
+    b.addEventListener('click', () => { S.layer = S.layer === k ? null : k; renderLayer(); });
+  });
+  function renderLayer() {
+    if (S.layer) svg.setAttribute('data-layer', S.layer); else svg.removeAttribute('data-layer');
+    layerlist.hidden = S.mode !== 'c' || !S.layer; layerlist.innerHTML = '';
+    layerlist.className = 'drawer' + (S.layer ? ' k-' + {paper: 'ask', course: 'explain', project: 'build'}[S.layer] : '');
+    if (!layerlist.hidden) { layerlist.innerHTML = famList({paper: 'ask', course: 'explain', project: 'build'}[S.layer]); wireItems(layerlist); }
+    highlight(); setRing(null);
+  }
+
+  function openItem(kind, id, y) {
+    if (S.mode === 'a') { S.fam = {paper: 'ask', project: 'build', course: 'explain'}[kind]; S.skill = null; renderDrawer(); highlight(); flash($('drawer-' + S.fam), kind, id); }
+    else if (S.mode === 'b') { openYear(y != null ? y : find(kind, id).years.slice(-1)[0]); flash(ybody, kind, id); }
+    else { S.layer = kind; renderLayer(); flash(layerlist, kind, id); }
+  }
+
+  // ---------- legend ----------
+  function buildChips() {
+    chips.innerHTML = '';
+    const A = S.mode === 'a';
+    chips.insertAdjacentHTML('beforeend', `<div class="hint">${A ? 'click a skill to open it, or a family to open all of its work:' : 'hover a skill to follow it through the years (click to keep it):'}</div>`);
+    Object.keys(FAM).forEach(k => {
+      const row = document.createElement('div'); row.className = 'chiprow'; chips.appendChild(row);
+      if (A) {
+        const b = document.createElement('button'); b.className = `fam famb ${k}-c`; b.dataset.fam = k; b.setAttribute('aria-expanded', 'false');
+        b.innerHTML = `<span>${petalIcon(k)}${FAM[k].label}</span><span class="open">${FAM[k].opens} ▸</span>`;
+        b.addEventListener('click', () => { S.fam = S.fam === k ? null : k; S.skill = null; renderDrawer(); highlight(); });
+        row.appendChild(b);
+      } else row.insertAdjacentHTML('beforeend', `<span class="fam ${k}-c">${petalIcon(k)}${FAM[k].label}</span>`);
+      SKILLS.filter(s => s.fam === k).forEach(s => {
+        const b = document.createElement('button');
+        b.className = `chip ${k}-c`; b.textContent = s.label; b.dataset.id = s.id;
+        const enter = () => { S.hoverSkill = s.id; highlight(); }, leave = () => { S.hoverSkill = null; highlight(); };
+        b.addEventListener('mouseenter', enter); b.addEventListener('focus', enter);
+        b.addEventListener('mouseleave', leave); b.addEventListener('blur', leave);
+        b.addEventListener('click', () => { S.skill = S.skill === s.id ? null : s.id; S.fam = null; renderDrawer(); highlight(); });
+        row.appendChild(b);
+      });
+      if (A) { const d = document.createElement('div'); d.className = `drawer k-${k}`; d.id = 'drawer-' + k; d.hidden = true; chips.appendChild(d); }
+    });
+  }
+
+  // ---------- how to read a flower ----------
+  const pick = ids => ids.map(([id, n]) => ({s: SKILLS.find(s => s.id === id), n}));
+  function drawKey() {
+    clear(key);
+    const kg = el('g', {transform: 'translate(226,132) scale(1.9)'}, key);
+    drawFlower(kg, 0, 0, {skills: pick([['policy', 2], ['econ', 12], ['causal', 9], ['ml', 4], ['code', 3], ['teach', 2]]), centre: 'both', papers: [{id: 'k1'}], projects: [{id: 'k2'}], stemLen: 40, dx: 0, bend: -3});
+    const ann = (x1, y1, x2, y2, tx, ty, lines, anchor) => {
+      if (x1 != null) el('path', {d: `M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - 8} ${x2},${y2}`, fill: 'none', stroke: INK, 'stroke-width': 1, 'marker-end': 'url(#arrow)', filter: 'url(#rough)'}, key);
+      lines.forEach((l, i) => txt(key, tx, ty + i * 17, l, {class: 'hand', 'font-size': 17, 'text-anchor': anchor, fill: INK}));
+    };
+    ann(158, 30, 186, 42, 154, 26, ['each petal is a skill,', 'always in the same spot'], 'end');
+    ann(290, 14, 244, 22, 294, 18, ['longer petal = more years of practice'], 'start');
+    ann(290, 62, 238, 56, 294, 66, ['colour and shape = the kind of skill (below)'], 'start');
+    ann(290, 104, 240, 116, 294, 104, ['centre: ○ studying ◐ both ● working', 'on the stem: ● papers ◆ projects'], 'start');
+    if (S.mode === 'c') {
+      const xs = [92, 136];
+      el('path', {d: smooth(flightPoints(xs, 120, 4.5, [52, 116], [150, 118])), fill: 'none', stroke: TRAIL, 'stroke-width': 1.5, 'stroke-dasharray': '2 3', 'stroke-linecap': 'round'}, key);
+      key.insertAdjacentHTML('beforeend', beeMarkup(157, 114, 1.6, -14));
+      ann(null, 0, 0, 0, 176, 70, ['a bee = a course I taught;', 'it loops over every year', 'I taught that course'], 'end');
+    }
+  }
+
+  // ---------- modes ----------
+  const HINTS = {
+    a: 'A · the legend opens up: click a skill to see the papers, courses and projects where I used it, or a family to open all my research, projects or teaching.',
+    b: 'B · each flower opens up: click one to read that year, with what I wrote, taught and built.',
+    c: 'C · teaching and research live in the garden: courses are bees that loop over the years I taught them, papers hang on the stems. Click research, teaching or projects to bring one forward.',
+  };
+  function setMode(k) {
+    S.mode = k; S.skill = S.fam = S.year = S.layer = S.hoverSkill = null;
+    svg.setAttribute('viewBox', k === 'c' ? '0 -14 680 210' : '0 22 680 174');
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.mode === k)));
+    $('modehint').textContent = HINTS[k];
+    $('layers').hidden = k !== 'c';
+    document.querySelectorAll('.lay').forEach(b => { const kk = b.dataset.k; b.innerHTML = `${glyph(kk)}${LAY[kk][0]} · ${LAY[kk][1]}`; });
+    buildChips(); drawKey(); renderLayer(); renderYear(); draw(); setRing(null); hideTip(tip);
+    try { const u = new URL(location.href); u.searchParams.set('mode', k); history.replaceState(null, '', u); } catch (e) {}
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+
+  // ---------- growth ----------
+  // smooth even with reduced motion: the visitor starts it and can pause it (hover effects stay off)
+  let raf = null;
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = null; play.textContent = '▶ watch it grow'; };
+  slider.addEventListener('input', () => { stop(); S.Y = +slider.value; draw(); });
+  play.addEventListener('click', () => {
+    if (raf) return stop();
+    const start = S.Y >= YMAX - .05 ? 2014 : S.Y, t0 = performance.now(), dur = 7200 * (YMAX - start) / (YMAX - 2014);
+    play.textContent = '❚❚ pause';
+    const step = now => { S.Y = Math.min(YMAX, start + Math.max(0, now - t0) / dur * (YMAX - start)); slider.value = S.Y; draw(); if (S.Y < YMAX) raf = requestAnimationFrame(step); else stop(); };
+    raf = requestAnimationFrame(step);
+  });
+
+  // ---------- start (URL params make screenshots easy: ?mode=a&fam=ask, ?mode=b&open=2024, ?mode=c&layer=course) ----------
+  const q = new URLSearchParams(location.search);
+  if (q.get('year')) { S.Y = +q.get('year'); slider.value = S.Y; }
+  setMode(['a', 'b', 'c'].includes(q.get('mode')) ? q.get('mode') : 'a');
+  if (q.get('skill')) { S.skill = q.get('skill'); renderDrawer(); highlight(); }
+  if (q.get('fam')) { S.fam = q.get('fam'); renderDrawer(); highlight(); }
+  if (q.get('open')) openYear(+q.get('open'));
+  if (q.get('layer')) { S.layer = q.get('layer'); renderLayer(); }
+})();
+</script>
+</body>
+</html>

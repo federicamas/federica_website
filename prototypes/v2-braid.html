@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federica Mascolo · two threads</title>
+<meta name="description" content="Federica Mascolo: economist and data scientist. My path between economics and data science, sewn as two threads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<script>
+// ---- data.js, copied verbatim ----
+// Shared data for all prototypes. It comes from the CV, Google Scholar and the owner's own answers.
+// Dates are decimal years: m(2020, 4) means April 2020.
+// Fields marked "estimate" or "guess" are approximate, and the page must say so where they are shown.
+
+const m = (y, mo) => y + (mo - 1) / 12;
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+
+window.CAREER = {
+  person: {
+    name: 'Federica Mascolo',
+    roleNow: 'Data scientist at SWISS (Lufthansa Group), from January 2027',
+    background: 'PhD economist (University of St. Gallen): causal inference, causal machine learning, microeconometrics',
+    // PLACEHOLDER: a privacy guard blocked writing the address into this file.
+    contactEmail: 'federica.mascolo@unisg.ch', // the ONLY personal detail allowed on the site
+    links: { scholar: 'https://scholar.google.com/citations?user=HNkJbvAAAAAJ' },
+    interests: ['hiking', 'traveling', 'cooking', 'gardening'],
+  },
+
+  // The main activity at each moment, contiguous in time.
+  // dsShare = share of working time spent on data science / ML, from 0 to 1.
+  // These are the owner's own rough estimates (confirmed by her), except the SWISS value, which is a guess.
+  periods: [
+    {a: m(2014, 9),  b: m(2017, 9),  dsShare: 0.00, kind: 'study', title: 'BSc Economics', org: 'University of Bologna', when: 'Sep 2014 – Jul 2017', city: 'Bologna', note: 'Final grade 109/110'},
+    {a: m(2017, 9),  b: m(2019, 5),  dsShare: 0.15, kind: 'study', title: 'MSc Economics', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna', note: '110/110 cum laude; exchange at VU Amsterdam, Sep–Dec 2018'},
+    {a: m(2019, 5),  b: m(2019, 10), dsShare: 0.70, kind: 'work',  title: 'Research assistant', org: 'University of Bologna', when: 'May – Sep 2019', city: 'Bologna', note: 'Built end-to-end machine-learning pipelines on student administrative data to predict and reduce dropout'},
+    {a: m(2019, 10), b: m(2020, 1),  dsShare: 0.15, kind: 'study', title: 'MSc Economics (final term)', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna', note: '110/110 cum laude'},
+    {a: m(2020, 1),  b: m(2020, 4),  dsShare: 0.10, kind: 'work',  title: 'Teaching: Intermediate Macroeconomics (Master)', org: 'Johns Hopkins SAIS', when: 'Jan – Mar 2020', city: 'Bologna'},
+    {a: m(2020, 4),  b: m(2021, 4),  dsShare: 0.80, kind: 'work',  title: 'Trainee, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr 2020 – Mar 2021', city: 'Frankfurt', note: 'Automated validation and update pipelines for loan-level data (PySpark, SQL); cleaned and maintained firm-level data (Orbis)'},
+    {a: m(2021, 4),  b: m(2022, 1),  dsShare: 0.60, kind: 'work',  title: 'Research analyst, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr – Dec 2021', city: 'Frankfurt', note: 'Quality of ECB microdata on banks, firms and loans; analysis and charts for Governing Council reports and press conferences; research on loan guarantees'},
+    {a: m(2022, 1),  b: m(2022, 3),  dsShare: 0.85, kind: 'work',  title: 'External consultant, Economics Department', org: 'OECD', when: 'Jan – Feb 2022', note: 'Text-analysis tool that classifies OECD macro-policy abstracts into policy categories'},
+    {a: m(2022, 3),  b: m(2024, 6),  dsShare: 0.50, kind: 'both',  title: 'PhD in Economics and Econometrics', org: 'University of St. Gallen (Swiss Institute for Empirical Economic Research)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal machine learning on Swiss unemployment microdata (SECO, BFS): heterogeneous effects of labour-market programmes, turned into targeting rules'},
+    {a: m(2024, 6),  b: m(2024, 10), dsShare: 0.50, kind: 'work',  title: 'PhD internship', org: 'European Bank for Reconstruction and Development', when: 'Jun – Sep 2024', city: 'London', note: 'Firm-level data on 1.8 million firms (Orbis); contributed to the Transition Report on industrial policies and firms'},
+    {a: m(2024, 10), b: m(2027, 1),  dsShare: 0.50, kind: 'both',  title: 'PhD in Economics and Econometrics', org: 'University of St. Gallen (Swiss Institute for Empirical Economic Research)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal machine learning on Swiss unemployment microdata (SECO, BFS): heterogeneous effects of labour-market programmes, turned into targeting rules'},
+    {a: m(2027, 1),  b: 2028,        dsShare: 0.80, kind: 'work',  future: true, dsShareIsGuess: true, title: 'Data scientist', org: 'SWISS (Lufthansa Group)', when: 'from January 2027', city: 'Zürich', note: 'The next chapter'},
+  ],
+
+  // Lanes for an overview: what she studied, and where she worked.
+  studies: [
+    {a: m(2014, 9), b: m(2017, 8), label: 'BSc Economics', short: 'BSc', place: 'Bologna'},
+    {a: m(2017, 9), b: m(2020, 1), label: 'MSc Economics', short: 'MSc', place: 'Bologna'},
+    {a: m(2018, 9), b: m(2019, 1), label: 'Exchange semester', short: 'exchange', place: 'Amsterdam'},
+    {a: m(2022, 2), b: m(2027, 1), label: 'PhD Economics & Econometrics', short: 'PhD', place: 'St. Gallen'},
+  ],
+  jobs: [
+    {a: m(2019, 5), b: m(2019, 10), label: 'Research assistant', short: 'RA', org: 'University of Bologna'},
+    {a: m(2020, 1), b: m(2020, 4),  label: 'Teaching macro', short: 'SAIS', org: 'Johns Hopkins SAIS'},
+    {a: m(2020, 4), b: m(2022, 1),  label: 'Monetary Policy Data Center', short: 'ECB', org: 'European Central Bank'},
+    {a: m(2022, 1), b: m(2022, 3),  label: 'External consultant', short: 'OECD', org: 'OECD'},
+    {a: m(2024, 6), b: m(2024, 10), label: 'PhD internship', short: 'EBRD', org: 'EBRD'},
+    {a: m(2027, 1), b: 2028,        label: 'Data scientist', short: 'SWISS', org: 'SWISS (Lufthansa Group)', future: true},
+  ],
+
+  // Cities where she lived. Amsterdam and London were temporary.
+  moves: [
+    {t: m(2014, 9),  city: 'Bologna'},
+    {t: m(2018, 9),  city: 'Amsterdam', temporary: true},
+    {t: m(2019, 1),  city: 'Bologna'},
+    {t: m(2020, 4),  city: 'Frankfurt'},
+    {t: m(2022, 2),  city: 'Zürich'},
+    {t: m(2024, 6),  city: 'London', temporary: true},
+    {t: m(2024, 10), city: 'Zürich'},
+  ],
+
+  // Research outputs. Only the published and preprint entries are on Google Scholar.
+  // More papers in progress will be added later; leave room in the design for them.
+  papers: [
+    {t: m(2021, 11), status: 'working paper', title: 'Loan guarantees and credit-risk reallocation', titleIsPlaceholder: true, venue: 'ECB working paper', authors: 'F. Mascolo et al.', field: 'econ'},
+    {t: m(2024, 7),  status: 'published', title: 'Enabling decision making with the modified causal forest: Policy trees for treatment assignment', authors: 'H. Bodory, F. Mascolo, M. Lechner', venue: 'Algorithms 17 (7), 318, 2024', field: 'mix'},
+    {t: m(2024, 10), status: 'preprint', title: 'From average effects to targeted assignment: a causal machine learning analysis of Swiss active labor market policies', authors: 'F. Mascolo, N. Bearth, F. Muny, M. Lechner, J. Mareckova', venue: 'arXiv:2410.23322', url: 'https://arxiv.org/abs/2410.23322', field: 'mix'},
+    {t: m(2024, 11), status: 'report', title: 'Transition Report: industrial policies and firms (contribution)', authors: 'EBRD', venue: 'EBRD Transition Report 2024', field: 'econ'},
+  ],
+  // Things she built (data-science side).
+  projects: [
+    {t: m(2019, 8),  title: 'ML pipeline predicting student dropout', org: 'University of Bologna'},
+    {t: m(2020, 9),  title: 'Automated validation pipelines for loan-level data (PySpark, SQL)', org: 'ECB'},
+    {t: m(2021, 7),  title: 'Analysis and charts for ECB Governing Council reports and press conferences', org: 'ECB'},
+    {t: m(2022, 2),  title: 'Text classifier for OECD macro-policy documents', org: 'OECD'},
+  ],
+
+  teaching: [
+    {course: 'Intermediate Macroeconomics (Master)', org: 'Johns Hopkins SAIS', years: [2020], field: 'econ'},
+    {course: 'Predictive Econometrics (MSc): machine-learning methods and model evaluation', org: 'University of St. Gallen', years: [2023, 2024, 2025, 2026], field: 'ds'},
+    {course: 'Data Handling (BSc): APIs, data cleaning, data manipulation', org: 'University of St. Gallen', years: [2024, 2025, 2026], field: 'ds'},
+    {course: 'Microeconomics (BSc)', org: 'University of St. Gallen', years: [2024], field: 'econ'},
+    {course: 'Econometrics (BSc): linear regression, causal inference, empirical methods', org: 'University of St. Gallen', years: [2026], field: 'econ'},
+  ],
+
+  volunteering: [
+    {years: range(2019, 2022), title: 'Poliferie', note: 'Higher-education outreach to students across Italy; designed and analysed pre/post surveys'},
+    {years: [2026, 2027], title: 'Women in Data Science, Zurich', note: 'Vice President; curates speakers for conferences and workshops on data science and AI'},
+  ],
+
+  // Tools and methods by year. field: econ | ds | mix (causal ML is where the two meet).
+  // She confirmed that programming tools started in 2020. The exact end years are my guesses.
+  tools: [
+    {id: 'theory',  label: 'economic theory',  field: 'econ', years: [...range(2014, 2020), 2024]},
+    {id: 'metrics', label: 'econometrics',     field: 'econ', years: range(2015, 2026)},
+    {id: 'policy',  label: 'policy analysis',  field: 'econ', years: range(2021, 2026)},
+    {id: 'stata',   label: 'Stata',            field: 'econ', years: range(2020, 2026)},
+    {id: 'cml',     label: 'causal ML',        field: 'mix',  years: range(2022, 2026)},
+    {id: 'ml',      label: 'machine learning', field: 'ds',   years: [2019, ...range(2022, 2027)]},
+    {id: 'python',  label: 'Python',           field: 'ds',   years: range(2020, 2027)},
+    {id: 'r',       label: 'R',                field: 'ds',   years: range(2020, 2026)},
+    {id: 'sql',     label: 'SQL',              field: 'ds',   years: [2020, 2021, 2027]},
+    {id: 'pyspark', label: 'PySpark',          field: 'ds',   years: [2020, 2021]},
+    {id: 'text',    label: 'text analysis',    field: 'ds',   years: [2022]},
+  ],
+
+  languages: ['Italian (native)', 'English (proficient)', 'German (basic)'],
+};
+</script>
+
+<style>
+/* Palette validated with validate_palette.js on surface #f4efe4 (light, --pairs all): all checks pass.
+   econ #b4472f (madder) · ds #2d5b9a (indigo). Worst CVD dE 17.2, normal-vision dE 25.3, both >= 3:1. */
+:root{
+  --surface:#f4efe4; --surface-2:#ebe3d3; --paper:#fffcf6;
+  --ink:#2a2420; --ink-2:#5e544b; --ink-3:#7a6f64; --hair:#d6ccbb;
+  --econ:#b4472f; --ds:#2d5b9a;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;background-color:var(--surface)}
+.linen{background-image:
+  repeating-linear-gradient(0deg,rgba(110,85,50,.045) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(110,85,50,.035) 0 1px,transparent 1px 4px)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+a{color:var(--ink);text-decoration-color:var(--ds);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{text-decoration-style:dashed}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:6px 10px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hand{font-family:var(--hand);color:var(--ink-2);font-size:1.5rem;line-height:1.15;font-weight:400}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+h1,h2,h3{font-weight:500;line-height:1.15;margin:0}
+h2{font-size:2rem}
+.lk{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;flex:none}
+.lk.econ{border-color:var(--econ)}
+.lk.ds{border-color:var(--ds);border-top-style:dashed}
+.rule{border:0;border-top:1.5px dashed var(--hair);margin:64px auto}
+
+/* ---------- hero ---------- */
+.hero{padding-top:64px;padding-bottom:8px}
+.hero h1{font-size:clamp(2.7rem,6vw,4.4rem);font-weight:500;letter-spacing:-.01em;margin:.15em 0 .3em}
+.intro{font-size:1.3rem;line-height:1.45;max-width:36em;margin:0 0 .5em}
+.lead-note{margin:0;max-width:30em}
+
+/* ---------- overview strip ---------- */
+.overview{margin-top:44px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:10px}
+.sec-head h2{font-size:1.45rem}
+.mini-legend{display:flex;gap:18px;align-items:center;font-family:var(--mono);font-size:.72rem;color:var(--ink-2)}
+.mini-legend span{display:inline-flex;gap:6px;align-items:center}
+.ov-box{position:relative;border:1.5px dashed var(--hair);border-radius:6px;padding:12px 14px 8px}
+#ov{display:block;overflow:visible}
+.ov-hint{margin:8px 0 0;font-size:1.25rem}
+.ov-nav{display:none;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.ov-nav button{font-family:var(--mono);font-size:.74rem;background:none;border:0;border-bottom:1px dashed var(--ink-3);padding:3px 0;color:var(--ink);cursor:pointer}
+.ov-nav button[aria-current="step"]{border-bottom:2px solid var(--ink);font-weight:500}
+
+/* ---------- key ---------- */
+.key{margin-top:34px}
+.key h2{font-size:1.45rem;margin-bottom:14px}
+.key-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px}
+.key-grid li{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:start}
+.key-grid p{margin:0;font-size:.92rem;line-height:1.42}
+.key-grid b{font-weight:600}
+.kg svg{display:block}
+.estimate-note{margin:18px 0 0;font-size:1.45rem}
+
+/* ---------- story ---------- */
+.story-wrap{margin-top:56px}
+.story{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:56px;align-items:start}
+.sticky{position:sticky;top:20px;height:min(calc(100vh - 40px),860px)}
+.panel{height:100%;display:flex;flex-direction:column;position:relative}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;padding:4px 0 8px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.svgwrap{flex:1;min-height:0;position:relative}
+#main{position:absolute;left:0;top:0;display:block;outline:none}
+#main:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.caption{display:none;margin:0}
+.steps{padding:min(10vh,90px) 0 min(42vh,400px)}
+.step{min-height:min(78vh,640px);padding:4px 0 24px 24px;border-left:1.5px dashed transparent;transition:border-color .35s}
+.step.is-active{border-left-color:var(--ink-2)}
+.step h3{font-size:1.75rem;margin:.15em 0 .45em}
+.step p{margin:0 0 .8em;max-width:34em}
+.step .hand{font-size:1.4rem}
+.facts{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--hair);max-width:34em}
+.facts li{display:grid;grid-template-columns:8.6em 1fr;gap:2px 14px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:.93rem;line-height:1.4}
+.facts .w{font-family:var(--mono);font-size:.7rem;color:var(--ink-2);padding-top:3px;display:flex;gap:6px;align-items:flex-start}
+.facts .sh{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.7rem;color:var(--ink-2);margin-top:2px}
+.gi{display:inline-block;width:16px;height:16px;vertical-align:-3px;flex:none}
+.gi svg{display:block;width:16px;height:16px}
+
+/* ---------- svg marks ---------- */
+svg text{font-family:var(--mono)}
+.st{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .4s}
+.st-E{stroke:var(--econ)}
+.st-D{stroke:var(--ds)}
+.halo{fill:none;stroke:var(--surface);stroke-linecap:butt;stroke-linejoin:round}
+.fut{opacity:.6}
+.dim{opacity:.3}
+.fut.dim{opacity:.2}
+.lane{fill:none;stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:.5 3.5;stroke-linecap:round}
+.f-econ{fill:var(--econ)} .f-ds{fill:var(--ds)} .f-sf{fill:var(--surface)} .f-none{fill:none}
+.s-sf{stroke:var(--surface)} .s-ink{stroke:var(--ink)} .s-ink3{stroke:var(--ink-3)}
+.ax line{stroke:var(--hair);stroke-width:1}
+.ax text{font-size:10px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.band{fill:rgba(94,84,75,.055)}
+.band-edge{stroke:var(--hair);stroke-width:1}
+.mv line{stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.mv .hit,.mk .hit{fill:transparent}
+svg .mvl{font-family:var(--hand);font-size:17px;fill:var(--ink)}
+svg .mvl tspan.sub{font-size:14px;fill:var(--ink-2)}
+#ov .mvl{font-size:15px}
+.stay{stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:2.5 3;fill:none;stroke-linecap:round}
+svg .thl{font-family:var(--hand);font-size:17px;fill:var(--ink-2)}
+svg .note{font-family:var(--hand);font-size:18px;fill:var(--ink-2)}
+svg .note-t{font-size:10.5px;letter-spacing:.08em;fill:var(--ink);font-weight:500}
+.leader{stroke:var(--ink-3);stroke-width:.9;stroke-dasharray:2 2.5;fill:none}
+.mk{outline:none;transition:opacity .4s}
+.mk .focus{fill:none;stroke:none;stroke-width:1.5}
+.mk:hover .focus,.mk:focus-visible .focus{stroke:var(--ink)}
+.mk.dim{opacity:.4}
+.needle path,.needle ellipse{stroke:var(--ink-2);stroke-width:1}
+.needle path{fill:var(--paper)}
+.needle ellipse{fill:var(--surface)}
+.xh{stroke:var(--ink);stroke-width:1;opacity:.55;pointer-events:none}
+.ovch{cursor:pointer;outline:none}
+.ovch text{font-size:10.5px;fill:var(--ink-2);letter-spacing:.03em}
+.ovch path{fill:none;stroke:var(--ink-3);stroke-width:1}
+.ovch .ovhit{fill:transparent;stroke:none}
+.ovch:hover text{fill:var(--ink)}
+.ovch.on text{fill:var(--ink);font-weight:500}
+.ovch.on path{stroke:var(--ink);stroke-width:2}
+.ovch:focus-visible .ovhit{stroke:var(--ink);stroke-width:1.5}
+
+/* ---------- tooltip ---------- */
+#tip{position:fixed;z-index:50;max-width:310px;background:var(--paper);border:1px solid var(--hair);box-shadow:0 3px 14px rgba(42,36,32,.13);padding:10px 12px 10px;font-size:.84rem;line-height:1.35;pointer-events:none;border-radius:3px;left:0;top:0}
+#tip[hidden]{display:none}
+.tt-val{font-family:var(--mono);font-size:.78rem;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:7px}
+.tt-val.sub{color:var(--ink-2);font-weight:400}
+.tt-title{font-weight:600;margin-top:7px}
+.tt-meta{color:var(--ink-2);font-family:var(--mono);font-size:.7rem;margin-top:2px}
+.tt-note{color:var(--ink-2);margin-top:5px}
+.tt-flag{font-family:var(--hand);font-size:1.1rem;color:var(--ink-2);margin-top:5px;line-height:1.1}
+
+/* ---------- table fallback ---------- */
+.table-wrap{margin-top:8px}
+.table-wrap summary{cursor:pointer;font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);padding:10px 0}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:6px}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.moves-line{font-size:.9rem;color:var(--ink-2);margin:12px 0 0}
+
+/* ---------- research ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:start}
+.papers{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--hair)}
+.paper{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.paper .pk svg{display:block;margin-top:4px}
+.paper .meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin:0}
+.paper h3{font-size:1.12rem;font-weight:500;margin:4px 0 4px;line-height:1.3}
+.paper .auth,.paper .venue{font-size:.9rem;color:var(--ink-2);margin:0}
+.paper .auth b{color:var(--ink);font-weight:600}
+.paper.next .hand{font-size:1.35rem;margin:0}
+.sec-sub{margin:.2em 0 0}
+
+/* ---------- teaching sampler ---------- */
+.sampler{margin-top:18px}
+.s-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.s-head{padding:0 0 4px}
+.s-course{font-size:.95rem;line-height:1.35}
+.s-course .org{display:flex;gap:7px;align-items:center;font-family:var(--mono);font-size:.68rem;color:var(--ink-2);margin-top:3px}
+.s-cells{display:grid;grid-template-columns:repeat(7,32px)}
+.s-cells span{width:32px;height:26px;display:grid;place-items:center}
+.s-years span{font-family:var(--mono);font-size:.6rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.s-cells svg{display:block}
+
+/* ---------- life + contact ---------- */
+.life p,.contact p{max-width:34em}
+.life ul{padding-left:1.1em;margin:.4em 0 0;max-width:34em}
+.life li{margin:.25em 0}
+.contact .mail{font-size:1.5rem}
+.mail-missing{display:inline-block;border:1.5px dashed var(--ink-3);border-radius:4px;padding:2px 12px;font-family:var(--hand);color:var(--ink-2)}
+footer{padding:40px 0 64px;color:var(--ink-2);font-size:.85rem}
+
+/* ---------- small screens ---------- */
+@media (max-width:1100px){
+  .key-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+}
+@media (max-width:899px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:36px}
+  .intro{font-size:1.15rem}
+  .ov-box{padding:8px 6px 4px}
+  .ov-nav{display:flex}
+  .key-grid{grid-template-columns:1fr;gap:14px}
+  .key-grid li{grid-template-columns:96px 1fr}
+  .story{display:block}
+  .sticky{position:sticky;top:0;z-index:5;height:300px;margin:0 -16px;padding:4px 16px 0;background-color:var(--surface);border-bottom:1px solid var(--hair);background-image:repeating-linear-gradient(0deg,rgba(110,85,50,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(110,85,50,.035) 0 1px,transparent 1px 4px)}
+  .caption{display:block;font-size:1.22rem;line-height:1.12;min-height:2.3em;padding:2px 0 6px}
+  .steps{padding:28px 0 min(46vh,400px)}
+  .step{min-height:min(72vh,620px);padding-left:14px}
+  .step h3{font-size:1.5rem}
+  .facts li{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr;gap:48px}
+  .s-row{grid-template-columns:1fr}
+  .rule{margin:48px auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media (forced-colors:active){
+  .st-E{stroke:CanvasText} .st-D{stroke:LinkText}
+}
+</style>
+</head>
+<body class="linen">
+<a class="skip" href="#research">Skip to research</a>
+
+<header class="hero wrap">
+  <p class="mono">Economics · causal machine learning · data science</p>
+  <h1>Federica Mascolo</h1>
+  <p class="intro">I am finishing a PhD in economics at the University of St.&nbsp;Gallen, where I use causal machine learning to study labour-market policy. In January 2027 I start as a data scientist at SWISS (Lufthansa Group).</p>
+  <p class="hand lead-note">My path between economics and data science went back and forth more than once, so I sewed it as two threads.</p>
+</header>
+
+<section class="wrap overview" aria-labelledby="ov-h">
+  <div class="sec-head">
+    <h2 id="ov-h">The whole cloth at a glance, 2014 → 2027</h2>
+    <div class="mini-legend" aria-hidden="true"><span><i class="lk econ"></i>economics</span><span><i class="lk ds"></i>data science</span></div>
+  </div>
+  <div class="ov-box">
+    <svg id="ov" role="group" aria-label="Overview of my path from 2014 to 2027 as two threads. The chapter labels below the threads jump to each chapter."></svg>
+  </div>
+  <nav class="ov-nav" id="ovNav" aria-label="Chapters"></nav>
+  <p class="hand ov-hint">Click a chapter to jump to it. Hover the threads for the details of each stretch.</p>
+</section>
+
+<section class="wrap key" aria-labelledby="key-h">
+  <h2 id="key-h">How to read this pattern</h2>
+  <ul class="key-grid">
+    <li><span class="kg" data-g="strands"></span><p><b>One strand ≈ 5% of my working time.</b> The two threads always add up to 20 strands, all of my time. Count them, or hover for the share.</p></li>
+    <li><span class="kg" data-g="threads"></span><p><b>Two threads.</b> Economics in smooth madder-red strands, on the left (or top). Data science in an indigo running stitch, on the right (or bottom).</p></li>
+    <li><span class="kg" data-g="braid"></span><p><b>Braided: both at once.</b> During the PhD the threads stop taking turns and twist together. Causal machine learning is where they meet.</p></li>
+    <li><span class="kg" data-g="marks"></span><p><b>Knot = a paper.</b> Red for economics, half red and half indigo when it belongs to both. <b>Bead = something I built.</b></p></li>
+    <li><span class="kg" data-g="moves"></span><p><b>× = I moved city.</b> A dashed line between two crosses is a temporary stay: an exchange, an internship.</p></li>
+    <li><span class="kg" data-g="basting"></span><p><b>Long, loose stitches = not sewn yet</b> (the future). A dotted lane means 0%: no data science yet.</p></li>
+  </ul>
+  <p class="hand estimate-note">The shares of time are my own rough estimates, not timesheets. The SWISS share is a guess.</p>
+</section>
+
+<section class="wrap story-wrap" aria-labelledby="story-h">
+  <h2 id="story-h" class="sr">My path, chapter by chapter</h2>
+  <div class="story" id="story">
+    <div class="sticky">
+      <div class="panel" id="panel">
+        <div class="panel-head">
+          <span class="mono" id="chapLabel">Overview · the whole cloth</span>
+          <span class="mini-legend" aria-hidden="true"><span><i class="lk econ"></i>economics</span><span><i class="lk ds"></i>data science</span></span>
+        </div>
+        <div class="svgwrap"><svg id="main" tabindex="0" role="group" aria-label="My path as two threads, economics and data science. The panel zooms into the chapter you are reading. Use the arrow keys to step through each stretch of time; tab to reach papers and projects."></svg></div>
+        <p class="caption hand" id="caption" aria-hidden="true"></p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step" data-step="0">
+        <p class="mono">Before you scroll</p>
+        <h3>Two threads, one cloth</h3>
+        <p>The panel shows my working time since 2014 as two threads: economics in madder red, data science in indigo. The thicker a thread, the more of my time it took. As you scroll, the panel zooms into one chapter at a time, and the other chapters fold up around it.</p>
+        <p class="hand">Hover or tab onto a knot, a bead or a stretch of thread for details. Everything is also written out here, and in the table at the end.</p>
+      </article>
+
+      <article class="step" data-step="1">
+        <p class="mono">Chapter 1 · 2014 – 2018</p>
+        <h3>Bologna</h3>
+        <p>I studied economics at the University of Bologna: a BSc, then an MSc. For three years the cloth is all economics, and the data-science lane is still empty. In the MSc the first few strands of data work appear.</p>
+        <ul class="facts">
+          <li><span class="w">Sep 2014 – Jul 2017</span><span>BSc Economics, University of Bologna (109/110)<span class="sh"><i class="lk ds"></i>0% data science</span></span></li>
+          <li><span class="w">from Sep 2017</span><span>MSc Economics, University of Bologna<span class="sh"><i class="lk ds"></i>≈15% data science · ≈85% economics</span></span></li>
+        </ul>
+      </article>
+
+      <article class="step" data-step="2">
+        <p class="mono">Chapter 2 · 2018 – 2020</p>
+        <h3>Amsterdam, and back</h3>
+        <p>An exchange semester at VU Amsterdam (Sep–Dec 2018), then back to Bologna. In the summer of 2019 the threads swapped for the first time: as a research assistant I built end-to-end machine-learning pipelines on student administrative data, to predict and reduce dropout.</p>
+        <p>Then I swung back to economics: the last term of my MSc (110/110 cum laude), and teaching Intermediate Macroeconomics to Master students at Johns Hopkins SAIS.</p>
+        <ul class="facts">
+          <li><span class="w">May – Sep 2019</span><span>Research assistant, University of Bologna<span class="sh"><i class="lk ds"></i>≈70% data science · ≈30% economics</span></span></li>
+          <li><span class="w">Oct – Dec 2019</span><span>MSc, final term<span class="sh"><i class="lk ds"></i>≈15% data science</span></span></li>
+          <li><span class="w">Jan – Mar 2020</span><span>Teaching, Johns Hopkins SAIS<span class="sh"><i class="lk ds"></i>≈10% data science</span></span></li>
+          <li><span class="w"><i class="gi" data-g="bead"></i>Aug 2019</span><span>Built: an ML pipeline predicting student dropout</span></li>
+        </ul>
+      </article>
+
+      <article class="step" data-step="3">
+        <p class="mono">Chapter 3 · 2020 – 2021</p>
+        <h3>Frankfurt · European Central Bank</h3>
+        <p>In April 2020 I moved to Frankfurt as a trainee in the ECB's Monetary Policy Data Center. Most of the work was data engineering: automated validation and update pipelines for loan-level data in PySpark and SQL, and cleaning and maintaining firm-level data (Orbis).</p>
+        <p>From April 2021, as a research analyst, economics came back: the quality of ECB microdata on banks, firms and loans, analysis and charts for Governing Council reports and press conferences, and research on loan guarantees.</p>
+        <ul class="facts">
+          <li><span class="w">Apr 2020 – Mar 2021</span><span>Trainee, Monetary Policy Data Center<span class="sh"><i class="lk ds"></i>≈80% data science · ≈20% economics</span></span></li>
+          <li><span class="w">Apr – Dec 2021</span><span>Research analyst, Monetary Policy Data Center<span class="sh"><i class="lk ds"></i>≈60% data science · ≈40% economics</span></span></li>
+          <li><span class="w"><i class="gi" data-g="bead"></i>Sep 2020</span><span>Built: automated validation pipelines for loan-level data</span></li>
+          <li><span class="w"><i class="gi" data-g="bead"></i>Jul 2021</span><span>Built: analysis and charts for Governing Council reports and press conferences</span></li>
+          <li><span class="w"><i class="gi" data-g="knotE"></i>Nov 2021</span><span>Paper: an ECB working paper on loan guarantees, <i>title to come</i></span></li>
+        </ul>
+      </article>
+
+      <article class="step" data-step="4">
+        <p class="mono">Chapter 4 · Jan – Feb 2022</p>
+        <h3>OECD</h3>
+        <p>Two months as an external consultant in the OECD Economics Department. I built a text-analysis tool that sorts OECD macro-policy abstracts into policy categories. It is the most data-heavy stretch of the whole cloth and also the shortest, so the panel magnifies it. In February 2022 I moved to Zürich.</p>
+        <ul class="facts">
+          <li><span class="w">Jan – Feb 2022</span><span>External consultant, OECD Economics Department<span class="sh"><i class="lk ds"></i>≈85% data science · ≈15% economics</span></span></li>
+          <li><span class="w"><i class="gi" data-g="bead"></i>Feb 2022</span><span>Built: a text classifier for OECD macro-policy documents</span></li>
+        </ul>
+      </article>
+
+      <article class="step" data-step="5">
+        <p class="mono">Chapter 5 · 2022 – 2026</p>
+        <h3>Zürich · St. Gallen</h3>
+        <p>PhD in Economics and Econometrics at the University of St.&nbsp;Gallen (Swiss Institute for Empirical Economic Research). Here the threads stop taking turns. I use causal machine learning on Swiss unemployment microdata (SECO, BFS) to estimate how the effects of labour-market programmes differ between people, and turn those estimates into targeting rules. The question is economic and the tools are machine learning: about half and half, braided.</p>
+        <p>In the summer of 2024 I interned at the EBRD in London, working with firm-level data on 1.8 million firms (Orbis) and contributing to the Transition Report on industrial policies and firms.</p>
+        <ul class="facts">
+          <li><span class="w">Feb 2022 – Dec 2026</span><span>PhD, University of St. Gallen<span class="sh"><i class="lk ds"></i>≈50% data science · ≈50% economics</span></span></li>
+          <li><span class="w">Jun – Sep 2024</span><span>PhD internship, EBRD, London<span class="sh"><i class="lk ds"></i>≈50% · ≈50%</span></span></li>
+          <li><span class="w"><i class="gi" data-g="knotM"></i>Jul 2024</span><span>Paper: policy trees for treatment assignment (<i>Algorithms</i>)</span></li>
+          <li><span class="w"><i class="gi" data-g="knotM"></i>Oct 2024</span><span>Preprint: causal ML analysis of Swiss active labour-market policies (arXiv)</span></li>
+          <li><span class="w"><i class="gi" data-g="knotE"></i>Nov 2024</span><span>Report: contribution to the EBRD Transition Report 2024</span></li>
+        </ul>
+      </article>
+
+      <article class="step" data-step="6">
+        <p class="mono">Chapter 6 · from January 2027</p>
+        <h3>SWISS</h3>
+        <p>In January 2027 I start as a data scientist at SWISS (Lufthansa Group) in Zürich. My guess is that data science becomes the thicker thread again, with economics still there at about a fifth. This part is basted, not sewn: long, loose stitches until I know more.</p>
+        <ul class="facts">
+          <li><span class="w">from Jan 2027</span><span>Data scientist, SWISS (Lufthansa Group)<span class="sh"><i class="lk ds"></i>≈80% data science · a guess</span></span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <details class="table-wrap">
+    <summary>Read the whole pattern as a table</summary>
+    <div class="tscroll">
+      <table id="ptable">
+        <caption class="sr">Every stretch of my path with its share of data science and economics</caption>
+        <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Where</th><th scope="col">Data science</th><th scope="col">Economics</th><th scope="col">Share is…</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="moves-line" id="movesLine"></p>
+  </details>
+</section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<div class="wrap two">
+  <section id="research" aria-labelledby="res-h">
+    <h2 id="res-h">Research</h2>
+    <p class="hand sec-sub">The knots so far, newest first.</p>
+    <ol class="papers" id="papers"></ol>
+  </section>
+
+  <section id="teaching" aria-labelledby="teach-h">
+    <h2 id="teach-h">Teaching</h2>
+    <p class="hand sec-sub">A small sampler: one cross-stitch for each year I taught a course.</p>
+    <div class="sampler" id="sampler"></div>
+  </section>
+</div>
+
+<div class="wrap"><hr class="rule"></div>
+
+<div class="wrap two">
+  <section class="life" aria-labelledby="life-h">
+    <h2 id="life-h">Off the loom</h2>
+    <p id="interests"></p>
+    <ul id="volunteering"></ul>
+    <p id="languages" style="color:var(--ink-2);font-size:.92rem;margin-top:.8em"></p>
+  </section>
+  <section class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>The best way to reach me is email.</p>
+    <p class="mail" id="mailLine"></p>
+    <p>My published papers and preprints are also on <a id="scholar" href="#">Google Scholar</a>.</p>
+  </section>
+</div>
+
+<footer class="wrap">
+  <hr class="rule" style="margin:0 0 20px">
+  Prototype v2, “the braid”. Shares of time are my own rough estimates; the SWISS share is a guess. The ECB working-paper title is still to come.
+</footer>
+
+<div id="tip" hidden aria-hidden="true"></div>
+
+<script>
+(function () {
+'use strict';
+const C = window.CAREER;
+const NS = 'http://www.w3.org/2000/svg';
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const ym = (y, mo) => y + (mo - 1) / 12;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = t => { const y = Math.floor(t + 1e-6); const mi = Math.min(11, Math.round((t - y) * 12)); return MON[mi] + ' ' + y; };
+const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const pct = x => Math.round(x * 100);
+const f1 = x => (Math.round(x * 10) / 10).toString();
+
+/* ---------------- model, in time ---------------- */
+const P = C.periods.map(p => { const nD = Math.round(p.dsShare * 20); return Object.assign({}, p, { nD, nE: 20 - nD }); });
+const T0 = P[0].a, T1 = P[P.length - 1].b;
+const TB0 = ym(2022, 3), TB1 = ym(2027, 1), HALF = 10;   // the braid: the PhD years, 10 half-turns
+const periodAt = t => { for (let i = 0; i < P.length; i++) if (t < P[i].b - 1e-9) return i; return P.length - 1; };
+
+const CH = [
+  { n: 1, short: 'Bologna',   title: 'Bologna',             sub: '2014 – 2018',    t0: T0,          t1: ym(2018, 9) },
+  { n: 2, short: 'Amsterdam', title: 'Amsterdam, and back', sub: '2018 – 2020',    t0: ym(2018, 9), t1: ym(2020, 4) },
+  { n: 3, short: 'Frankfurt', title: 'Frankfurt · ECB',      sub: '2020 – 2021',    t0: ym(2020, 4), t1: ym(2022, 1) },
+  { n: 4, short: 'OECD',      title: 'OECD',                sub: 'Jan – Feb 2022', t0: ym(2022, 1), t1: ym(2022, 3) },
+  { n: 5, short: 'Zürich',    title: 'Zürich · St. Gallen',  sub: '2022 – 2026',    t0: ym(2022, 3), t1: ym(2027, 1) },
+  { n: 6, short: 'SWISS',     title: 'SWISS',               sub: 'from 2027',      t0: ym(2027, 1), t1: T1 },
+];
+const chOf = t => { for (let i = 0; i < CH.length; i++) if (t < CH[i].t1 - 1e-9) return i; return CH.length - 1; };
+
+const CAPTIONS = [
+  'The whole cloth. Scroll, and the panel zooms into each chapter.',
+  'Bologna: all economics at first, then the first few strands of data.',
+  'Amsterdam, and back: the threads swap for one summer, then swap back.',
+  'Frankfurt: data pipelines at the ECB, then economics comes back.',
+  'OECD: two months, magnified. The thickest data-science thread.',
+  'Zürich: the threads stop taking turns and braid. Causal ML is where they meet.',
+  'SWISS: basted, not sewn yet. The share is a guess.',
+];
+
+// strand intervals: strand k of a thread exists while that thread has more than k strands
+const nOf = (th, i) => th === 'E' ? P[i].nE : P[i].nD;
+const INTERVALS = [];
+['E', 'D'].forEach(th => {
+  for (let k = 0; k < 20; k++) {
+    let cur = null;
+    P.forEach((p, i) => {
+      const n = nOf(th, i);
+      if (n > k) { if (!cur) cur = { th, k, t0: p.a, nPrev: i > 0 ? nOf(th, i - 1) : null }; cur.t1 = p.b; }
+      else if (cur) { cur.nNext = n; INTERVALS.push(cur); cur = null; }
+    });
+    if (cur) { cur.nNext = null; INTERVALS.push(cur); }
+  }
+});
+const SPLITS = CH.slice(1).map(c => c.t0);
+for (let j = 1; j < HALF; j++) SPLITS.push(TB0 + j * (TB1 - TB0) / HALF);
+SPLITS.sort((a, b) => a - b);
+const PIECES = [];
+INTERVALS.forEach(iv => {
+  const cuts = [iv.t0, ...SPLITS.filter(x => x > iv.t0 + 1e-9 && x < iv.t1 - 1e-9), iv.t1];
+  for (let j = 0; j < cuts.length - 1; j++) {
+    const a = cuts[j], b = cuts[j + 1], mid = (a + b) / 2;
+    let layer = iv.th === 'E' ? 'Eb' : 'D';
+    if (mid > TB0 && mid < TB1) {
+      const hh = Math.floor((mid - TB0) / ((TB1 - TB0) / HALF));
+      if (iv.th === 'E' && hh % 2 === 0) layer = 'Et';   // economics crosses over
+      if (iv.th === 'D' && hh % 2 === 1) layer = 'Dt';   // data science crosses over
+    }
+    PIECES.push({ iv, a, b, ch: chOf(mid), layer, future: mid >= CH[5].t0 });
+  }
+});
+
+const PROJ_SHORT = ['ML pipeline: student dropout', 'validation pipelines (PySpark, SQL)', 'charts for Governing Council reports', 'text classifier for policy abstracts'];
+const PAPER_SHORT = ['ECB working paper, title to come', 'policy-trees paper (Algorithms)', 'Swiss labour-market preprint (arXiv)', 'EBRD Transition Report'];
+const MARKS = [
+  ...C.projects.map((d, i) => ({ kind: 'bead', t: d.t, field: 'ds', d, short: PROJ_SHORT[i] })),
+  ...C.papers.map((d, i) => ({ kind: 'knot', t: d.t, field: d.field, d, short: PAPER_SHORT[i] })),
+].sort((a, b) => a.t - b.t);
+const STAY = { Amsterdam: 'exchange', London: 'internship' };
+
+// handwritten notes per chapter; {mk: i} points to MARKS[i]
+const NOTES = [
+  [{ t: P[0].a, text: 'BSc: all economics, no data yet' }, { t: P[1].a, text: 'MSc: the first few strands of data' }],
+  [{ t: P[2].a, text: 'research assistant: the first swap' }, { mk: 0 }, { t: P[3].a, text: 'back to finish the MSc' }, { t: P[4].a, text: 'teaching macro at Johns Hopkins SAIS' }],
+  [{ t: P[5].a, text: 'ECB trainee: mostly data pipelines' }, { mk: 1 }, { t: P[6].a, text: 'research analyst: economics comes back' }, { mk: 2 }, { mk: 3 }],
+  [{ t: P[7].a, text: 'two months, magnified' }, { mk: 4 }],
+  [{ t: P[8].a, text: 'PhD: the threads start to braid' }, { t: P[9].a, text: 'internship at the EBRD, London' }, { mk: 5 }, { mk: 6 }, { mk: 7 }, { t: ym(2025, 10), text: 'causal ML: where the two meet' }],
+  [{ t: P[11].a, text: 'data scientist at SWISS' }, { t: ym(2027, 6), text: 'basted, not sewn: a guess' }],
+];
+
+/* ---------------- helpers ---------------- */
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function knotSVG(field, r) {
+  const ring = `<circle r="${r + 1}" class="f-none s-sf" stroke-width="2"/>`;
+  const body = field === 'mix'
+    ? `<path d="M0,${-r}A${r},${r} 0 0 0 0,${r}Z" class="f-econ"/><path d="M0,${-r}A${r},${r} 0 0 1 0,${r}Z" class="f-ds"/>`
+    : `<circle r="${r}" class="${field === 'econ' ? 'f-econ' : 'f-ds'}"/>`;
+  const swirl = r >= 4 ? `<circle r="${f1(r * 0.42)}" class="f-none s-sf" stroke-width="1"/>` : '';
+  return ring + body + swirl;
+}
+function beadSVG(w, hh) {   // a faceted bead threaded along the strand: w across, hh along
+  const a = f1(w / 2), b = f1(hh / 2);
+  const d = `M0,${-b}L${a},0L0,${b}L${-a},0Z`;
+  return `<path d="${d}" class="f-sf s-sf" stroke-width="4" stroke-linejoin="round"/>` +
+         `<path d="${d}" class="f-sf s-ink" stroke-width="1.3" stroke-linejoin="round"/>` +
+         (hh >= 8 ? `<line x1="0" y1="${f1(-hh * 0.22)}" x2="0" y2="${f1(hh * 0.22)}" class="s-ink3" stroke-width="1.2" stroke-linecap="round"/>` : '');
+}
+function crossSVG(r) { return `<line x1="${-r}" y1="${-r}" x2="${r}" y2="${r}" class="s-ink" stroke-width="1.5" stroke-linecap="round"/><line x1="${-r}" y1="${r}" x2="${r}" y2="${-r}" class="s-ink" stroke-width="1.5" stroke-linecap="round"/>`; }
+
+/* ---------------- tooltip ---------------- */
+const tip = document.getElementById('tip');
+function showTip(nodes, cx, cy) {
+  tip.replaceChildren(...nodes); tip.hidden = false;
+  const w = tip.offsetWidth, hh = tip.offsetHeight;
+  let x = cx + 16, y = cy - hh - 12;
+  if (x + w > innerWidth - 8) x = cx - w - 16;
+  if (x < 8) x = 8;
+  if (y < 8) y = cy + 18;
+  if (y + hh > innerHeight - 8) y = innerHeight - hh - 8;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { tip.hidden = true; }
+function keyRow(cls, text, sub) {
+  const d = h('div', 'tt-val' + (sub ? ' sub' : ''));
+  cls.forEach(c => d.append(h('i', 'lk ' + c)));
+  d.append(document.createTextNode(text)); return d;
+}
+function periodTip(p) {
+  const out = [];
+  out.push(keyRow(['ds'], p.nD === 0 ? '0% data science' : `≈${pct(p.dsShare)}% data science · ${p.nD} strands`));
+  out.push(keyRow(['econ'], p.nE === 20 ? '100% economics · all 20 strands' : `≈${pct(1 - p.dsShare)}% economics · ${p.nE} strands`, true));
+  out.push(h('div', 'tt-title', p.title));
+  out.push(h('div', 'tt-note', p.org));
+  out.push(h('div', 'tt-meta', p.when + (p.city ? ' · ' + p.city : '')));
+  if (p.note && p.note !== 'The next chapter') out.push(h('div', 'tt-note', p.note));
+  out.push(h('div', 'tt-flag', p.dsShareIsGuess ? 'the share is a guess: not sewn yet' : 'shares are my rough estimate'));
+  return out;
+}
+function markTip(mk) {
+  const d = mk.d, out = [];
+  if (mk.kind === 'bead') {
+    out.push(h('div', 'tt-val', 'Built · ' + fmt(d.t)));
+    out.push(h('div', 'tt-title', d.title));
+    out.push(h('div', 'tt-meta', d.org));
+  } else {
+    out.push(h('div', 'tt-val', d.status.charAt(0).toUpperCase() + d.status.slice(1) + ' · ' + fmt(d.t)));
+    out.push(h('div', 'tt-title', d.titleIsPlaceholder ? 'Title to come' : d.title));
+    if (d.titleIsPlaceholder) out.push(h('div', 'tt-note', 'A working paper on loan guarantees; the title is not final yet.'));
+    out.push(h('div', 'tt-meta', d.authors));
+    out.push(h('div', 'tt-meta', d.venue));
+    out.push(d.field === 'mix' ? keyRow(['econ', 'ds'], 'economics × data science', true) : keyRow(['econ'], 'economics', true));
+  }
+  return out;
+}
+function markLabel(mk) {
+  const d = mk.d;
+  if (mk.kind === 'bead') return `Bead, something I built, ${fmt(d.t)}: ${d.title}, ${d.org}.`;
+  return `Knot, ${d.status}, ${fmt(d.t)}: ${d.titleIsPlaceholder ? 'title to come' : d.title}. ${d.venue}. Field: ${d.field === 'mix' ? 'economics and data science' : 'economics'}.`;
+}
+function moveTip(mv, i) {
+  const prev = i > 0 ? C.moves[i - 1] : null;
+  const back = prev && prev.temporary;
+  const out = [h('div', 'tt-val', fmt(mv.t)), h('div', 'tt-title', (i === 0 ? 'Start in ' : back ? 'Back to ' : 'Moved to ') + mv.city)];
+  if (mv.temporary) out.push(h('div', 'tt-note', 'A temporary stay (' + STAY[mv.city] + ').'));
+  return out;
+}
+addEventListener('scroll', () => {
+  const a = document.activeElement;
+  if (!tip.hidden && !(a && a.closest && a.closest('svg'))) hideTip();
+}, { passive: true });
+
+/* ---------------- the cloth view (used for the sticky panel and the overview strip) ---------------- */
+function createView(svg, o) {
+  svg.textContent = '';
+  svg.setAttribute('viewBox', `0 0 ${o.W} ${o.H}`);
+  svg.setAttribute('width', o.W); svg.setAttribute('height', o.H);
+  const V = o.orient === 'v';
+  const xy = (u, v) => V ? [o.cross + v, u] : [u, o.cross + v];
+  const T = (u, v) => { const q = xy(u, v); return V ? `translate(${f1(q[0])},${f1(q[1])})` : `matrix(0,1,1,0,${f1(q[0])},${f1(q[1])})`; };
+  const s = o.s, g = o.g, A = g / 2 + 5 * s;
+  const shift = t => (t <= TB0 || t >= TB1) ? 0 : A * (1 - Math.cos(Math.PI * HALF * (t - TB0) / (TB1 - TB0)));
+  const view = { o, active: -1, step: 0, uEnd: 0 };
+
+  const gBand = el('g', {}, svg);
+  const gAxis = el('g', { class: 'ax' }, svg);
+  const gMoves = el('g', {}, svg);
+  const gNeedle = el('g', { class: 'needle' }, svg);
+  gNeedle.innerHTML = `<g transform="scale(${o.needleScale || 1})"><path d="M-2.4,-8 Q0,-12.5 2.4,-8 L1.9,30 L0,46 L-1.9,30 Z"/><ellipse cx="0" cy="0" rx="0.9" ry="3.6"/></g>`;
+  const gCloth = el('g', {}, svg);
+  const lane = el('path', { class: 'lane' }, gCloth);
+  const LY = {}; ['Eb', 'Dh', 'D', 'Eh', 'Et'].forEach(k => LY[k] = el('g', {}, gCloth));
+  const gThl = el('g', {}, svg);
+  const gMarks = el('g', {}, svg);
+  const gNotes = el('g', {}, svg);
+  const gOv = el('g', {}, svg);
+  const xh = el('line', { class: 'xh', visibility: 'hidden' }, svg);
+
+  // strands (each piece is one strand between two cut points; halos give the over/under of the braid)
+  const pieceEls = PIECES.map(p => {
+    const th = p.iv.th;
+    const lay = p.layer === 'Et' ? 'Et' : (th === 'E' ? 'Eb' : 'D');
+    const attrs = { class: `st st-${th}${p.future ? ' fut' : ''}`, 'stroke-width': o.sw };
+    if (p.future) { attrs['stroke-dasharray'] = o.dashF; attrs['stroke-dashoffset'] = f1(p.iv.k * 2.3); }
+    else if (th === 'D') { attrs['stroke-dasharray'] = o.dashD; attrs['stroke-dashoffset'] = f1(p.iv.k * 1.7); }
+    const path = el('path', attrs, LY[lay]);
+    let halo = null;
+    if (p.layer === 'Et') halo = el('path', { class: 'halo', 'stroke-width': f1(s + 1.8) }, LY.Eh);
+    if (p.layer === 'Dt') halo = el('path', { class: 'halo', 'stroke-width': f1(s + 1.8) }, LY.Dh);
+    return { p, path, halo };
+  });
+
+  let thE = null, thD = null;
+  if (o.threadLabels) {
+    thE = el('text', { class: 'thl', 'text-anchor': 'end' }, gThl); thE.textContent = 'economics';
+    thD = el('text', { class: 'thl' }, gThl); thD.textContent = 'data science';
+  }
+
+  // moves between cities
+  const stays = [];
+  C.moves.forEach((mv, i) => { if (mv.temporary && C.moves[i + 1]) stays.push({ a: mv.t, b: C.moves[i + 1].t, line: el('line', { class: 'stay' }, gMoves) }); });
+  const mvEls = C.moves.map((mv, i) => {
+    const prev = i > 0 ? C.moves[i - 1] : null;
+    const back = !!(prev && prev.temporary);
+    const gg = el('g', { class: 'mv' }, gMoves);
+    gg.innerHTML = crossSVG(back ? 2.6 : 3.6) + `<circle class="hit" r="${o.hitR}"/>`;
+    gg.addEventListener('pointerenter', () => { const r = gg.getBoundingClientRect(); showTip(moveTip(mv, i), r.left + r.width / 2, r.top); });
+    gg.addEventListener('pointerleave', hideTip);
+    let label = null;
+    if (!back && o.moveLabels) {
+      label = el('text', { class: 'mvl' }, gMoves);
+      if (mv.temporary && V) {
+        const a = el('tspan', {}, label); a.textContent = mv.city;
+        const b = el('tspan', { class: 'sub', dy: 14 }, label); b.textContent = STAY[mv.city];
+        label._two = [a, b];
+      } else {
+        label.textContent = mv.city + (mv.temporary && o.W > 560 ? ', ' + STAY[mv.city] : '');
+      }
+    }
+    return { mv, i, g: gg, label, back };
+  });
+
+  // knots and beads
+  const mkEls = MARKS.map(mk => {
+    const gg = el('g', { class: 'mk' }, gMarks);
+    if (o.focusMarks) { gg.setAttribute('tabindex', '0'); gg.setAttribute('role', 'img'); gg.setAttribute('aria-label', markLabel(mk)); }
+    const glyph = mk.kind === 'bead' ? beadSVG(o.beadW, o.beadH) : knotSVG(mk.field, o.markR);
+    gg.innerHTML = `<circle class="hit" r="${o.hitR}"/>${glyph}<circle class="focus" r="${o.markR + 4.5}"/>`;
+    const show = () => { const r = gg.getBoundingClientRect(); showTip(markTip(mk), r.left + r.width / 2, r.top + 4); };
+    gg.addEventListener('pointerenter', show);
+    gg.addEventListener('pointerleave', hideTip);
+    gg.addEventListener('focus', show);
+    gg.addEventListener('blur', hideTip);
+    return { mk, g: gg, u: 0, v: 0, x: 0, y: 0 };
+  });
+
+  // overview chapter brackets (clickable)
+  let chEls = null;
+  if (o.chapters) {
+    chEls = CH.map((c, i) => {
+      const narrow = o.W < 640;
+      const gg = el('g', { class: 'ovch', tabindex: narrow ? '-1' : '0', role: 'link', 'aria-label': `Jump to chapter ${c.n}: ${c.title}, ${c.sub}` }, gOv);
+      const rect = el('rect', { class: 'ovhit', rx: 3 }, gg);
+      const br = el('path', {}, gg);
+      const ld = el('path', {}, gg);
+      const tx = el('text', {}, gg); tx.textContent = narrow ? String(c.n) : `${c.n} ${c.short}`;
+      const go = () => jumpTo(i + 1);
+      gg.addEventListener('click', go);
+      gg.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+      return { gg, rect, br, ld, tx };
+    });
+  }
+
+  // across-position of strand k at time t (u = its position along the time axis)
+  function vOf(iv, t, u, uS, uE, uEnd) {
+    const k = iv.k;
+    let off = s * (0.5 + k);
+    const fan = Math.min(o.fan, Math.max(3, (uE - uS) * 0.3));   // short stretches still reach their full width
+    if (iv.nPrev != null) { const r = smooth((u - uS) / fan); if (r < 1) { const base = s * (0.5 + Math.max(iv.nPrev - 1, 0)); off = base + (off - base) * r; } }
+    if (iv.nNext != null) { const r = smooth((uE - u) / fan); if (r < 1) { const base = s * (0.5 + Math.max(iv.nNext - 1, 0)); off = base + (off - base) * r; } }
+    const sh = shift(t);
+    let v = iv.th === 'E' ? -(g / 2) - off + sh : (g / 2) + off - sh;
+    v += o.wob * Math.sin(t * 41 + k * 2.3 + (iv.th === 'E' ? 0 : 1.1));
+    if (iv.nNext == null) v *= smooth((uEnd - u) / o.needleLen);   // every strand goes through the needle's eye
+    return v;
+  }
+  const centerV = (th, t) => {
+    const p = P[periodAt(t)]; const n = th === 'E' ? p.nE : p.nD; const sh = shift(t);
+    return th === 'E' ? -(g / 2) - n * s / 2 + sh : g / 2 + n * s / 2 - sh;
+  };
+  const rightEdge = t => {
+    if (t > TB0 && t < TB1) return A + 5 * s;
+    const p = P[periodAt(t)]; return g / 2 + Math.max(p.nD, 0.5) * s;
+  };
+
+  view.layout = function (Ls) {
+    const starts = []; let acc = o.u0; Ls.forEach(x => { starts.push(acc); acc += x; });
+    const uEnd = acc; view.uEnd = uEnd;
+    const U = t => { const i = chOf(t), c = CH[i]; return starts[i] + (t - c.t0) / (c.t1 - c.t0) * Ls[i]; };
+    const Uinv = u => {
+      for (let i = 0; i < CH.length; i++) {
+        if (u < starts[i] + Ls[i] || i === CH.length - 1) { const c = CH[i]; return c.t0 + Math.max(0, Math.min(1, (u - starts[i]) / Ls[i])) * (c.t1 - c.t0); }
+      }
+    };
+    view.U = U; view.Uinv = Uinv;
+
+    gBand.textContent = '';
+    if (view.active >= 0) {
+      const c = CH[view.active]; const a = U(c.t0), b = U(c.t1);
+      if (V) {
+        el('rect', { class: 'band', x: 0, y: f1(a), width: o.W, height: f1(b - a) }, gBand);
+        el('line', { class: 'band-edge', x1: 0, x2: o.W, y1: f1(a), y2: f1(a) }, gBand);
+        el('line', { class: 'band-edge', x1: 0, x2: o.W, y1: f1(b), y2: f1(b) }, gBand);
+      } else {
+        el('rect', { class: 'band', x: f1(a), y: o.bandY0, width: f1(b - a), height: o.bandY1 - o.bandY0 }, gBand);
+      }
+    }
+
+    for (const e of pieceEls) {
+      const p = e.p, iv = p.iv;
+      const uS = U(iv.t0), uE = U(iv.t1), ua = U(p.a), ub = U(p.b);
+      const n = Math.max(2, Math.ceil(Math.abs(ub - ua) / 2.5) + 1);
+      let d = '';
+      for (let j = 0; j < n; j++) {
+        const f = j / (n - 1), t = p.a + (p.b - p.a) * f, u = ua + (ub - ua) * f;
+        const q = xy(u, vOf(iv, t, u, uS, uE, uEnd));
+        d += (j ? 'L' : 'M') + q[0].toFixed(2) + ',' + q[1].toFixed(2);
+      }
+      e.path.setAttribute('d', d);
+      if (e.halo) e.halo.setAttribute('d', d);
+      e.path.classList.toggle('dim', !!(o.dim && view.active >= 0 && p.ch !== view.active));
+    }
+    { // the empty data-science lane (0%) during the BSc
+      const a = U(P[0].a), b = U(P[0].b), v = g / 2 + s * 0.5;
+      const q0 = xy(a + 2, v), q1 = xy(b, v);
+      lane.setAttribute('d', `M${f1(q0[0])},${f1(q0[1])}L${f1(q1[0])},${f1(q1[1])}`);
+      lane.classList.toggle('dim', !!(o.dim && view.active > 0));
+    }
+    gNeedle.setAttribute('transform', V ? `translate(${o.cross},${f1(uEnd)})` : `translate(${f1(uEnd)},${o.cross}) rotate(-90)`);
+
+    if (thE) {
+      const y = o.u0 - 14;
+      thE.setAttribute('x', o.cross - 6); thE.setAttribute('y', y);
+      thD.setAttribute('x', o.cross + 6); thD.setAttribute('y', y);
+    }
+
+    gAxis.textContent = '';
+    if (V) {
+      el('line', { x1: o.axisX, x2: o.axisX, y1: o.u0, y2: f1(uEnd) }, gAxis);
+      let last = -1e9;
+      for (let y = 2015; y <= 2027; y++) {
+        const u = U(y);
+        el('line', { x1: o.axisX - 2, x2: o.axisX + 2, y1: f1(u), y2: f1(u) }, gAxis);
+        if (u - last < 15) continue; last = u;
+        const tx = el('text', { x: o.axisX - 7, y: f1(u + 3.5), 'text-anchor': 'end' }, gAxis); tx.textContent = y;
+      }
+    } else {
+      el('line', { x1: o.u0, x2: f1(uEnd), y1: o.axisY, y2: o.axisY }, gAxis);
+      let last = -1e9;
+      for (let y = 2015; y <= 2027; y++) {
+        const u = U(y);
+        el('line', { x1: f1(u), x2: f1(u), y1: o.axisY - 3, y2: o.axisY + 3 }, gAxis);
+        if (u - last < o.yearGap) continue; last = u;
+        const tx = el('text', { x: f1(u), y: o.axisY + 14, 'text-anchor': 'middle' }, gAxis); tx.textContent = y;
+      }
+    }
+
+    let lastLab = -1e9; const rowR = [-1e9, -1e9];
+    mvEls.forEach(me => {
+      const u = U(me.mv.t);
+      me.g.setAttribute('transform', V ? `translate(${o.movesX},${f1(u)})` : `translate(${f1(u)},${o.movesY})`);
+      if (!me.label) return;
+      if (V) {
+        const y = Math.max(u + 5, lastLab + 18);
+        me.label.setAttribute('x', o.movesX + 10); me.label.setAttribute('y', f1(y));
+        if (me.label._two) me.label._two.forEach(ts => ts.setAttribute('x', o.movesX + 10));
+        lastLab = y + (me.label._two ? 14 : 0);
+      } else {
+        const w = me.label.getComputedTextLength();
+        const x = Math.max(1, Math.min(o.W - w - 1, u - 5));
+        const row = x > rowR[0] + 8 ? 0 : x > rowR[1] + 8 ? 1 : -1;
+        me.label.style.visibility = row < 0 ? 'hidden' : 'visible';   // no room: the cross stays, the tooltip names it
+        if (row < 0) return;
+        rowR[row] = x + w;
+        me.label.setAttribute('x', f1(x)); me.label.setAttribute('y', o.moveRows[row]);
+      }
+    });
+    stays.forEach(st => {
+      const a = U(st.a), b = U(st.b);
+      if (V) { st.line.setAttribute('x1', o.movesX); st.line.setAttribute('x2', o.movesX); st.line.setAttribute('y1', f1(a + 5)); st.line.setAttribute('y2', f1(b - 4)); }
+      else { st.line.setAttribute('y1', o.movesY); st.line.setAttribute('y2', o.movesY); st.line.setAttribute('x1', f1(a + 5)); st.line.setAttribute('x2', f1(b - 4)); }
+      st.line.style.visibility = (b - a) > 10 ? 'visible' : 'hidden';
+    });
+
+    // knots and beads ride on their thread; dodge along time when two would collide
+    const placed = [];
+    mkEls.forEach(me => {
+      const mk = me.mk;
+      let u = U(mk.t);
+      const v = mk.field === 'mix' ? 0 : centerV(mk.kind === 'bead' ? 'D' : (mk.field === 'econ' ? 'E' : 'D'), mk.t);
+      for (const q of placed) {
+        const dv = v - q.v, du = u - q.u;
+        if (Math.hypot(du, dv) < o.minD) u = q.u + Math.sqrt(Math.max(0, o.minD * o.minD - dv * dv)) + 0.5;
+      }
+      placed.push({ u, v });
+      me.u = u; me.v = v; const q = xy(u, v); me.x = q[0]; me.y = q[1];
+      me.g.setAttribute('transform', T(u, v));
+      me.g.classList.toggle('dim', !!(o.dim && view.active >= 0 && chOf(mk.t) !== view.active));
+    });
+
+    if (o.notes) drawNotes(U);
+    if (chEls) layoutChapters(U);
+  };
+
+  function drawNotes(U) {
+    gNotes.textContent = '';
+    let items;
+    if (view.step <= 0) {
+      items = CH.map(c => ({ t: c.t0, text: `${c.n} · ${c.title}`, chapter: true }));
+    } else {
+      const c = CH[view.step - 1];
+      items = [{ t: c.t0, text: `Chapter ${c.n} · ${c.sub}`.toUpperCase(), title: true }]
+        .concat(NOTES[view.step - 1].map(n => n.mk != null ? { t: MARKS[n.mk].t, text: MARKS[n.mk].short, mk: n.mk } : n));
+    }
+    const x0 = o.notesX, maxW = o.W - x0 - 6;
+    const nodes = items.map(it => {
+      const tx = el('text', { class: it.title ? 'note-t' : 'note', x: x0, y: 0 }, gNotes);
+      tx.textContent = it.text;
+      let lines = 1;
+      if (!it.title && tx.getComputedTextLength() > maxW) {
+        const words = it.text.split(' '); let best = 1, bd = 1e9;
+        for (let k = 1; k < words.length; k++) { const d = Math.abs(words.slice(0, k).join(' ').length - words.slice(k).join(' ').length); if (d < bd) { bd = d; best = k; } }
+        tx.textContent = '';
+        const a = el('tspan', { x: x0 }, tx); a.textContent = words.slice(0, best).join(' ');
+        const b = el('tspan', { x: x0, dy: 17 }, tx); b.textContent = words.slice(best).join(' ');
+        lines = 2;
+      }
+      const hgt = it.title ? 20 : lines * 17 + 4;
+      const want = it.title ? U(it.t) + 6 : it.mk != null ? mkEls[it.mk].u - 9 : U(it.t) - 5;
+      return { it, tx, hgt, want };
+    });
+    nodes.sort((a, b) => ((a.it.title ? 0 : 1) - (b.it.title ? 0 : 1)) || (a.want - b.want));
+    let y = -1e9;
+    nodes.forEach(n => { n.y = Math.max(n.want, y); y = n.y + n.hgt; });
+    const limit = o.H - 6;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const maxY = (i === nodes.length - 1 ? limit : nodes[i + 1].y) - nodes[i].hgt;
+      if (nodes[i].y > maxY) nodes[i].y = maxY;
+    }
+    nodes.forEach(n => {
+      n.tx.setAttribute('y', f1(n.y + (n.it.title ? 12 : 14)));
+      let ax = null, ay = null;
+      if (n.it.mk != null) { const me = mkEls[n.it.mk]; ax = me.x + o.markR + 4; ay = me.y; }
+      else if (!n.it.title) { ax = o.cross + rightEdge(n.it.t + 0.02) + 5; ay = U(n.it.t) + 4; }
+      if (ax != null) {
+        const ty = n.y + 9, mx = (ax + x0) / 2;
+        el('path', { class: 'leader', d: `M${f1(ax)},${f1(ay)}C${f1(mx)},${f1(ay)} ${f1(mx)},${f1(ty)} ${f1(x0 - 5)},${f1(ty)}` }, gNotes);
+      }
+    });
+  }
+
+  function layoutChapters(U) {
+    const rowR = [-1e9, -1e9];
+    chEls.forEach((ce, i) => {
+      const c = CH[i]; const a = U(c.t0) + 1.5, b = U(c.t1) - 1.5, y = o.chY;
+      ce.br.setAttribute('d', `M${f1(a)},${y - 5}V${y}H${f1(b)}V${y - 5}`);
+      const w = ce.tx.getComputedTextLength();
+      const x = Math.max(1, Math.min(o.W - w - 1, (a + b) / 2 - w / 2));
+      const row = x > rowR[0] + 10 ? 0 : 1;
+      rowR[row] = x + w;
+      const ty = o.chRows[row];
+      ce.tx.setAttribute('x', f1(x)); ce.tx.setAttribute('y', ty);
+      const mid = (a + b) / 2;
+      ce.ld.setAttribute('d', row === 1 ? `M${f1(mid)},${y + 2}V${ty - 10}` : 'M0,0');
+      ce.ld.style.visibility = row === 1 ? 'visible' : 'hidden';
+      const x0 = Math.min(a, x) - 3, x1 = Math.max(b, x + w) + 3;
+      ce.rect.setAttribute('x', f1(x0)); ce.rect.setAttribute('y', y - 9);
+      ce.rect.setAttribute('width', f1(x1 - x0)); ce.rect.setAttribute('height', ty - y + 14);
+      ce.gg.classList.toggle('on', view.active === i);
+    });
+  }
+
+  view.setActive = function (st) { view.step = st; view.active = st - 1; };
+
+  // hover: a crosshair snaps to the stretch of time under the pointer
+  function showPeriodAt(u, cx, cy) {
+    const pi = periodAt(view.Uinv(u));
+    if (V) { xh.setAttribute('x1', o.cross - 62); xh.setAttribute('x2', o.cross + 62); xh.setAttribute('y1', f1(u)); xh.setAttribute('y2', f1(u)); }
+    else { xh.setAttribute('y1', o.cross - 30); xh.setAttribute('y2', o.cross + 28); xh.setAttribute('x1', f1(u)); xh.setAttribute('x2', f1(u)); }
+    xh.setAttribute('visibility', 'visible');
+    showTip(periodTip(P[pi]), cx, cy);
+  }
+  svg.addEventListener('pointermove', ev => {
+    if (ev.target.closest('.mk, .mv, .ovch')) { xh.setAttribute('visibility', 'hidden'); return; }
+    const r = svg.getBoundingClientRect();
+    const u = V ? (ev.clientY - r.top) * o.H / r.height : (ev.clientX - r.left) * o.W / r.width;
+    if (u < o.u0 || u > view.uEnd) { xh.setAttribute('visibility', 'hidden'); hideTip(); return; }
+    showPeriodAt(u, ev.clientX, ev.clientY);
+  });
+  svg.addEventListener('pointerleave', () => { xh.setAttribute('visibility', 'hidden'); hideTip(); });
+
+  // keyboard: arrow keys step through the stretches of time
+  if (o.keyboard) {
+    let ki = -1;
+    const focusPeriod = () => {
+      const p = P[ki]; const u = (view.U(p.a) + view.U(Math.min(p.b, T1))) / 2;
+      const r = svg.getBoundingClientRect(); const q = xy(u, 0);
+      showPeriodAt(u, r.left + (q[0] + 40) * r.width / o.W, r.top + q[1] * r.height / o.H);
+    };
+    svg.addEventListener('focus', ev => {
+      if (ev.target !== svg) return;
+      if (ki < 0) ki = Math.max(0, view.active >= 0 ? P.findIndex(p => chOf(p.a) === view.active) : 0);
+      focusPeriod();
+    });
+    svg.addEventListener('blur', ev => { if (ev.target === svg) { xh.setAttribute('visibility', 'hidden'); hideTip(); } });
+    svg.addEventListener('keydown', ev => {
+      if (ev.target !== svg) return;
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') ki = Math.min(P.length - 1, ki + 1);
+      else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') ki = Math.max(0, ki - 1);
+      else if (ev.key === 'Escape') { hideTip(); xh.setAttribute('visibility', 'hidden'); return; }
+      else return;
+      ev.preventDefault(); focusPeriod();
+    });
+  }
+
+  // focus + context: the active chapter gets half the length, the others fold up
+  view.targetLengths = function (st) {
+    const Ltot = o.uEndTarget - o.u0;
+    const d = CH.map(c => c.t1 - c.t0);
+    if (st <= 0) { const sum = d.reduce((a, b) => a + b, 0); return d.map(x => Ltot * x / sum); }
+    const f = st - 1, focusL = Ltot * o.focusShare;
+    const w = d.map((x, i) => i === f ? 0 : Math.pow(x, 0.6)); const ws = w.reduce((a, b) => a + b, 0);
+    let deficit = 0;
+    const L = w.map((x, i) => { if (i === f) return 0; const l = x / ws * (Ltot - focusL); if (l < o.minL) { deficit += o.minL - l; return o.minL; } return l; });
+    L[f] = focusL - deficit;
+    return L;
+  };
+  return view;
+}
+
+/* ---------------- key glyphs ---------------- */
+function svgBox(w, hh, inner) { return `<svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" aria-hidden="true">${inner}</svg>`; }
+function hLines(n, y0, sp, x0, x1, cls, dash, sw) {
+  let out = '';
+  for (let k = 0; k < n; k++) { const y = f1(y0 + k * sp); out += `<path class="st ${cls}" stroke-width="${sw || 1.3}" ${dash ? `stroke-dasharray="${dash}" stroke-dashoffset="${f1(k * 1.7)}"` : ''} d="M${x0},${y}L${x1},${y}"/>`; }
+  return out;
+}
+function miniBraid() {
+  const W = 96, H = 40, cy = 20, s = 2.2, n = 4, g = 2, A = g / 2 + n * s / 2, half = 24;
+  const strand = (th, k, x0, x1) => {
+    let d = '';
+    for (let x = x0; x <= x1 + 0.01; x += 2) {
+      const sh = A * (1 - Math.cos(Math.PI * x / half)); const off = s * (0.5 + k);
+      const v = th === 'E' ? -(g / 2) - off + sh : (g / 2) + off - sh;
+      d += (x === x0 ? 'M' : 'L') + f1(x) + ',' + f1(cy + v);
+    }
+    return d;
+  };
+  const halves = [[0, 24], [24, 48], [48, 72], [72, 96]];
+  let out = '';
+  halves.forEach(([a, b], i) => { if (i % 2 === 1) for (let k = 0; k < n; k++) out += `<path class="st st-E" stroke-width="1.3" d="${strand('E', k, a, b)}"/>`; });
+  halves.forEach(([a, b], i) => { if (i % 2 === 1) for (let k = 0; k < n; k++) out += `<path class="halo" stroke-width="${s + 1.8}" d="${strand('D', k, a, b)}"/>`; });
+  halves.forEach(([a, b]) => { for (let k = 0; k < n; k++) out += `<path class="st st-D" stroke-width="1.3" stroke-dasharray="3.5 1.5" stroke-dashoffset="${f1(k * 1.7)}" d="${strand('D', k, a, b)}"/>`; });
+  halves.forEach(([a, b], i) => {
+    if (i % 2 === 0) {
+      for (let k = 0; k < n; k++) out += `<path class="halo" stroke-width="${s + 1.8}" d="${strand('E', k, a, b)}"/>`;
+      for (let k = 0; k < n; k++) out += `<path class="st st-E" stroke-width="1.3" d="${strand('E', k, a, b)}"/>`;
+    }
+  });
+  return svgBox(W, H, out);
+}
+const GLYPHS = {
+  strands: () => svgBox(96, 40, hLines(5, 6, 4.4, 4, 92, 'st-E', null, 1.4) + `<text x="4" y="38" style="font-family:var(--hand);font-size:14px;fill:var(--ink-2)">5 strands ≈ 25%</text>`),
+  threads: () => svgBox(96, 40, hLines(6, 5, 2.6, 4, 92, 'st-E') + hLines(6, 23, 2.6, 4, 92, 'st-D', '4 1.6')),
+  braid: miniBraid,
+  marks: () => svgBox(96, 30, `<g transform="translate(14,15)">${knotSVG('econ', 6)}</g><g transform="translate(42,15)">${knotSVG('mix', 6)}</g><g transform="translate(74,15) rotate(90)">${beadSVG(10, 16)}</g>`),
+  moves: () => svgBox(96, 30, `<g transform="translate(12,15)">${crossSVG(4)}</g><line class="stay" x1="45" x2="78" y1="15" y2="15"/><g transform="translate(40,15)">${crossSVG(4)}</g><g transform="translate(84,15)">${crossSVG(3)}</g>`),
+  basting: () => svgBox(96, 40, `<g opacity=".6">${hLines(3, 5, 2.6, 4, 92, 'st-E', '8 4.5')}${hLines(3, 15, 2.6, 4, 92, 'st-D', '8 4.5')}</g><path class="lane" d="M4,33L92,33"/>`),
+  bead: () => svgBox(16, 16, `<g transform="translate(8,8) rotate(90)">${beadSVG(9, 14)}</g>`),
+  knotE: () => svgBox(16, 16, `<g transform="translate(8,8)">${knotSVG('econ', 5.5)}</g>`),
+  knotM: () => svgBox(16, 16, `<g transform="translate(8,8)">${knotSVG('mix', 5.5)}</g>`),
+};
+document.querySelectorAll('[data-g]').forEach(n => { const fn = GLYPHS[n.dataset.g]; if (fn) n.innerHTML = fn(); n.setAttribute('aria-hidden', 'true'); });
+
+/* ---------------- sections built from the data ---------------- */
+(function buildTable() {
+  const tb = document.querySelector('#ptable tbody');
+  P.forEach(p => {
+    const tr = document.createElement('tr');
+    const cells = [
+      p.when, p.title, p.org + (p.city ? ', ' + p.city : ''),
+      (p.nD === 0 ? '0%' : '≈' + pct(p.dsShare) + '%') + ' · ' + p.nD + ' strands',
+      (p.nE === 20 ? '100%' : '≈' + pct(1 - p.dsShare) + '%') + ' · ' + p.nE + ' strands',
+      p.dsShareIsGuess ? 'a guess' : 'my rough estimate',
+    ];
+    cells.forEach((c, i) => tr.append(h('td', i === 3 || i === 4 ? 'num' : '', c)));
+    tb.append(tr);
+  });
+  document.getElementById('movesLine').textContent = 'Cities: ' +
+    C.moves.map(mv => mv.city + ' (' + fmt(mv.t) + (mv.temporary ? ', ' + STAY[mv.city] : '') + ')').join(' → ') +
+    '. My records give no city for the OECD consultancy.';
+})();
+
+(function buildPapers() {
+  const ol = document.getElementById('papers');
+  C.papers.slice().sort((a, b) => b.t - a.t).forEach(p => {
+    const li = h('li', 'paper');
+    const pk = h('span', 'pk'); pk.innerHTML = svgBox(22, 22, `<g transform="translate(11,11)">${knotSVG(p.field, 7)}</g>`); pk.setAttribute('aria-hidden', 'true');
+    const body = h('div');
+    const meta = h('p', 'meta');
+    meta.append(h('span', '', String(Math.floor(p.t))), h('span', '', '·'), h('span', '', p.status), h('span', '', '·'));
+    const fk = h('span'); fk.style.cssText = 'display:inline-flex;gap:6px;align-items:center';
+    if (p.field === 'mix') fk.append(h('i', 'lk econ'), h('i', 'lk ds'), document.createTextNode('economics × data science'));
+    else fk.append(h('i', 'lk econ'), document.createTextNode('economics'));
+    meta.append(fk);
+    const h3 = h('h3');
+    if (p.titleIsPlaceholder) h3.append(h('em', '', 'Title to come'), document.createTextNode(': a working paper on loan guarantees'));
+    else if (p.url) { const a = h('a', '', p.title); a.href = p.url; h3.append(a); }
+    else h3.textContent = p.title;
+    const auth = h('p', 'auth');
+    const parts = p.authors.split('F. Mascolo');
+    parts.forEach((part, i) => { auth.append(document.createTextNode(part)); if (i < parts.length - 1) auth.append(h('b', '', 'F. Mascolo')); });
+    body.append(meta, h3, auth, h('p', 'venue', p.venue));
+    li.append(pk, body); ol.append(li);
+  });
+  const nx = h('li', 'paper next');
+  const pk = h('span', 'pk'); pk.setAttribute('aria-hidden', 'true');
+  pk.innerHTML = svgBox(22, 22, `<circle cx="11" cy="11" r="7" fill="none" class="s-ink3" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>`);
+  const d = h('div'); d.append(h('p', 'hand', 'More papers are in progress. They will be tied in here.'));
+  nx.append(pk, d); ol.append(nx);
+})();
+
+(function buildSampler() {
+  const box = document.getElementById('sampler');
+  const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  const head = h('div', 's-row s-head'); head.setAttribute('aria-hidden', 'true');
+  head.append(h('span'));
+  const yrs = h('div', 's-cells s-years'); YEARS.forEach(y => yrs.append(h('span', '', String(y)))); head.append(yrs);
+  box.append(head);
+  C.teaching.forEach(c => {
+    const row = h('div', 's-row');
+    const left = h('div', 's-course');
+    left.append(h('div', '', c.course));
+    const org = h('div', 'org'); org.append(h('i', 'lk ' + (c.field === 'ds' ? 'ds' : 'econ')), document.createTextNode(c.org + ' · ' + (c.field === 'ds' ? 'data science' : 'economics')));
+    left.append(org, h('span', 'sr', 'Taught in ' + c.years.join(', ') + '.'));
+    const cells = h('div', 's-cells'); cells.setAttribute('aria-hidden', 'true');
+    YEARS.forEach(y => {
+      const sp = h('span');
+      const col = c.field === 'ds' ? 'var(--ds)' : 'var(--econ)';
+      sp.innerHTML = c.years.includes(y)
+        ? svgBox(18, 18, `<path d="M4,4L14,14M4,14L14,4" style="stroke:${col}" stroke-width="2.4" stroke-linecap="round"/>`)
+        : svgBox(18, 18, `<circle cx="9" cy="9" r="1.3" style="fill:var(--hair)"/>`);
+      cells.append(sp);
+    });
+    row.append(left, cells); box.append(row);
+  });
+})();
+
+(function buildLife() {
+  const it = C.person.interests;
+  document.getElementById('interests').textContent = 'Outside work I like ' + it.slice(0, -1).join(', ') + ' and ' + it[it.length - 1] + '. I also volunteer:';
+  const ul = document.getElementById('volunteering');
+  const VOL_COPY = {   // the notes from the data, in first person
+    'Poliferie': 'outreach about higher education to students across Italy. I designed and analysed the pre/post surveys.',
+    'Women in Data Science, Zurich': 'vice president. I curate speakers for conferences and workshops on data science and AI.',
+  };
+  C.volunteering.forEach(v => {
+    const li = h('li'); const b = h('b', '', v.title); b.style.fontWeight = 600;
+    const yrs = v.years.length > 1 ? v.years[0] + '–' + v.years[v.years.length - 1] : String(v.years[0]);
+    li.append(b, document.createTextNode(' (' + yrs + '): ' + (VOL_COPY[v.title] || v.note + '.')));
+    ul.append(li);
+  });
+  document.getElementById('languages').textContent = 'Languages: ' + C.languages.join(' · ');
+  const line = document.getElementById('mailLine');
+  const addr = C.person.contactEmail;
+  if (addr) { const a = h('a', '', addr); a.href = 'mailto:' + addr; line.append(a); }
+  else line.append(h('span', 'mail-missing', 'email address to be added'));
+  document.getElementById('scholar').href = C.person.links.scholar;
+})();
+
+/* ---------------- scrollytelling ---------------- */
+const mainSvg = document.getElementById('main');
+const ovSvg = document.getElementById('ov');
+const steps = Array.from(document.querySelectorAll('.step'));
+const chapLabel = document.getElementById('chapLabel');
+const caption = document.getElementById('caption');
+const ovNav = document.getElementById('ovNav');
+CH.forEach(c => { const b = h('button', '', c.n + ' ' + c.short); b.type = 'button'; b.dataset.n = c.n; b.addEventListener('click', () => jumpTo(c.n)); ovNav.append(b); });
+let mainView = null, ovView = null, step = -1, cur = null, raf = 0;
+const forcedParam = new URLSearchParams(location.search).get('step');
+const forced = forcedParam != null && forcedParam !== '' && !isNaN(+forcedParam) ? Math.max(0, Math.min(6, Math.round(+forcedParam))) : null;
+
+function build() {
+  const wrap = mainSvg.parentNode;
+  const mw = Math.max(280, Math.floor(wrap.clientWidth)), mh = Math.max(160, Math.floor(wrap.clientHeight));
+  const vertical = mw >= 420 && mh >= 420;
+  if (vertical) {
+    const cross = Math.round(Math.max(215, Math.min(250, mw * 0.42)));
+    mainView = createView(mainSvg, {
+      orient: 'v', W: mw, H: mh, s: 2.4, sw: 1.35, g: 6, fan: 22, u0: 52, uEndTarget: mh - 58, cross,
+      needleLen: 34, wob: 0.3, markR: 5.5, beadW: 9, beadH: 14, hitR: 12, minD: 13,
+      notes: true, notesX: cross + 66, axisX: 44, movesX: 60, moveLabels: true, threadLabels: true,
+      dim: true, dashD: '4 1.6', dashF: '8 4.5', focusMarks: true, keyboard: true, minL: 30, focusShare: 0.5,
+    });
+  } else {
+    const cross = Math.round(mh * 0.5) + 10;
+    mainView = createView(mainSvg, {
+      orient: 'h', W: mw, H: mh, s: 1.6, sw: 0.95, g: 4, fan: 14, u0: 8, uEndTarget: mw - 32, cross,
+      needleLen: 22, wob: 0.25, markR: 4.6, beadW: 8, beadH: 12, hitR: 12, minD: 11,
+      notes: false, axisY: mh - 20, yearGap: 30, movesY: cross - 48, moveRows: [cross - 58, cross - 74], moveLabels: true,
+      bandY0: 0, bandY1: mh - 26, dim: true, dashD: '3.4 1.4', dashF: '7 4', focusMarks: true, keyboard: true,
+      minL: 16, focusShare: 0.46, needleScale: 0.7,
+    });
+  }
+  const box = ovSvg.parentNode;
+  const cs = getComputedStyle(box);
+  const ow = Math.max(280, Math.floor(box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
+  const wide = ow > 700;
+  ovView = createView(ovSvg, {
+    orient: 'h', W: ow, H: 184, s: wide ? 1.15 : 0.9, sw: wide ? 0.8 : 0.62, g: 3, fan: 8, u0: 4, uEndTarget: ow - 26, cross: 84,
+    needleLen: 14, wob: 0.12, markR: wide ? 3.4 : 2.8, beadW: wide ? 5.5 : 4.6, beadH: wide ? 8.5 : 7, hitR: 8, minD: 7.5,
+    notes: false, axisY: 120, yearGap: wide ? 30 : 32, movesY: 48, moveRows: [37, 22], moveLabels: true,
+    bandY0: 10, bandY1: 136, chapters: true, chY: 146, chRows: [161, 177], dim: false,
+    dashD: '2.4 1', dashF: '4 2.5', focusMarks: false, keyboard: false, minL: 10, focusShare: 0.5, needleScale: 0.5,
+  });
+  const s0 = step < 0 ? (forced != null ? forced : 0) : step;
+  step = -1; cur = null;
+  setStep(s0, true);
+}
+
+function setStep(n, instant) {
+  n = Math.max(0, Math.min(6, n));
+  if (n === step && !instant) return;
+  step = n;
+  steps.forEach(s => s.classList.toggle('is-active', +s.dataset.step === n));
+  chapLabel.textContent = n === 0 ? 'Overview · the whole cloth' : `Chapter ${n} of 6 · ${CH[n - 1].title}`;
+  caption.textContent = CAPTIONS[n];
+  ovNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', +b.dataset.n === n ? 'step' : 'false'));
+  mainView.setActive(n);
+  ovView.setActive(n);
+  ovView.layout(ovView.targetLengths(0));
+  tween(mainView.targetLengths(n), instant || reduceMQ.matches);
+}
+function tween(target, instant) {
+  cancelAnimationFrame(raf);
+  if (!cur || instant) { cur = target.slice(); mainView.layout(cur); return; }
+  const from = cur.slice(), t0 = performance.now(), D = 720;
+  const tick = now => {
+    const f = Math.min(1, (now - t0) / D);
+    const e = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+    cur = from.map((x, i) => x + (target[i] - x) * e);
+    mainView.layout(cur);
+    if (f < 1) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function jumpTo(n) {
+  const st = steps.find(s => +s.dataset.step === n);
+  if (forced != null) setStep(n);
+  if (st) st.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'center' });
+}
+
+let io = null;
+function observe() {
+  if (io) io.disconnect();
+  if (forced != null || !('IntersectionObserver' in window)) return;
+  if (innerHeight > 2600) { setStep(0); return; }   // very tall windows (screenshots, portrait 4K) show the story without scroll states
+  const narrow = !matchMedia('(min-width: 900px)').matches;
+  io = new IntersectionObserver(entries => {
+    if (innerHeight > 2600) return;
+    entries.forEach(en => { if (en.isIntersecting) setStep(+en.target.dataset.step); });
+  }, { rootMargin: narrow ? '-62% 0px -32% 0px' : '-48% 0px -48% 0px' });
+  steps.forEach(s => io.observe(s));
+}
+
+build();
+observe();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const s = step; step = -1; build(); setStep(s, true); });
+let rz = 0, lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 80) return;
+    lastW = innerWidth; lastH = innerHeight; build(); observe();
+  }, 150);
+});
+})();
+</script>
+</body>
+</html>

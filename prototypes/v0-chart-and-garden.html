@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+<style>
+  .sketches {
+    --paper: #f5efe3; --ink: #2a2622; --ink-2: #6b6259;
+    --econ: #c2573a; --ds: #2b62a8; --econ-text: #a4432a; --ds-text: #234f88;
+    --hand: "Caveat", "Segoe Print", "Ink Free", cursive;
+    --serif: "Fraunces", Georgia, serif;
+  }
+  .intro { color: var(--muted-foreground); font: 13px/1.5 var(--font-sans); margin: 0 0 12px; }
+  .intro b { color: var(--foreground); font-weight: 600; }
+  .card { position: relative; background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 16px; margin: 0 0 18px; overflow: hidden; }
+  .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .card h3 { font: 650 21px/1.2 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .card .sub { font: 400 19px/1.25 var(--hand); color: var(--ink-2); margin: 2px 0 6px; }
+  .card .foot { font: 16px/1.3 var(--hand); color: var(--ink-2); margin-top: 4px; }
+  .card svg.fig { display: block; width: 100%; height: auto; overflow: visible; }
+  .hand { font-family: var(--hand); }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .halo { paint-order: stroke; stroke: #f5efe3; stroke-width: 5px; stroke-linejoin: round; }
+  .col { cursor: crosshair; outline: none; }
+  .flower { cursor: pointer; outline: none; }
+  .flower .bloom { transition: transform .18s ease; transform-origin: 0 0; }
+  .flower:hover .bloom, .flower:focus .bloom { transform: scale(1.3); }
+  .garden .petal { transition: opacity .15s; }
+  .garden.focusing .petal { opacity: .1; }
+  .garden.focusing .petal.on { opacity: 1; }
+  .tip {
+    position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .12s;
+    background: #fffaf0; color: var(--ink); border: 1px solid rgba(42,38,34,.28); border-radius: 6px;
+    padding: 7px 10px 8px; width: 232px; box-shadow: 2px 3px 0 rgba(42,38,34,.13);
+    font: 12.5px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .tip .yr { font: 600 21px/1.05 var(--hand); }
+  .tip .ph { color: var(--ink-2); margin-bottom: 3px; }
+  .tip .e { color: var(--econ-text); } .tip .d { color: var(--ds-text); }
+  .tip .muted { color: var(--ink-2); margin-top: 3px; }
+  .tip .share { margin: 2px 0 3px; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+  .chips .lbl { font: 18px var(--hand); color: var(--ink-2); margin-right: 4px; }
+  .chip { font: 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 5px 10px; border-radius: 999px; background: transparent; border: 1px solid currentColor; cursor: default; }
+  .chip.econ { color: var(--econ-text); } .chip.ds { color: var(--ds-text); } .chip.mix { color: var(--ink); }
+  .chip:hover, .chip:focus { color: #fffaf0; outline: none; }
+  .chip.econ:hover, .chip.econ:focus { background: var(--econ); border-color: var(--econ); }
+  .chip.ds:hover, .chip.ds:focus { background: var(--ds); border-color: var(--ds); }
+  .chip.mix:hover, .chip.mix:focus { background: linear-gradient(90deg, var(--econ) 50%, var(--ds) 50%); border-color: var(--ink); }
+  .chips .sep { width: 8px; }
+</style>
+</head>
+<body>
+<div class="sketches">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="rough" filterUnits="userSpaceOnUse" x="-200" y="-260" width="1100" height="700">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-s" filterUnits="userSpaceOnUse" x="-200" y="-260" width="1100" height="700">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <pattern id="hatch-econ" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#c2573a" stroke-width="1.1" opacity=".5"/>
+      </pattern>
+      <pattern id="hatch-ds" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#2b62a8" stroke-width="1.1" opacity=".5"/>
+      </pattern>
+      <linearGradient id="split" x1="0" x2="1" y1="0" y2="0">
+        <stop offset=".5" stop-color="#c2573a"/><stop offset=".5" stop-color="#2b62a8"/>
+      </linearGradient>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M1,1 L9,5 L1,9" fill="none" stroke="#2a2622" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <p class="intro"><b>Draft with your real path</b>, taken from your CV and Scholar. The time shares are the estimates you confirmed. Tool years and the SWISS value are my guesses: please correct them.</p>
+
+  <div class="card" id="card-cross">
+    <h3>1 · Back and forth, then both</h3>
+    <div class="sub">how much of my working time went to data science, job by job. Hover anywhere along the line.</div>
+    <svg class="fig" id="cross" viewBox="0 0 680 302" role="img" aria-label="Share of working time on data science from 2014 to 2027: zero during the bachelor, spikes during a research assistantship, the ECB and the OECD, then 50% throughout the PhD in causal machine learning"></svg>
+    <div class="foot">shares of time are my own rough estimates</div>
+    <div class="tip" id="tip-cross"></div>
+  </div>
+
+  <div class="card" id="card-garden">
+    <h3>2 · A garden of years</h3>
+    <div class="sub">one flower per year; each petal is a tool or method I used. Hover a flower, or a tool below.</div>
+    <svg class="fig garden" id="garden" viewBox="0 0 680 204" role="img" aria-label="One flower per year from 2014 to 2027 showing tools, papers, projects, courses taught and moves"></svg>
+    <svg class="fig" id="key" viewBox="0 0 680 160" aria-hidden="true"></svg>
+    <div class="chips" id="chips"><span class="lbl">follow one tool:</span></div>
+    <div class="tip" id="tip-garden"></div>
+  </div>
+
+</div>
+
+<script>
+// ================= data (from the CV + Scholar) =================
+const INK = '#2a2622', INK2 = '#6b6259', ECON = '#c2573a', DS = '#2b62a8', PAPER = '#f5efe3';
+const m = (y, mo) => y + (mo - 1) / 12;
+const T0 = 2014, T1 = 2028, X0 = 40, PW = 620;
+const x = t => X0 + (t - T0) / (T1 - T0) * PW;
+
+const MSC = {title: 'MSc Economics', org: 'University of Bologna', when: 'Sep 2017 – Dec 2019', city: 'Bologna (exchange at VU Amsterdam, autumn 2018)', note: '110/110 cum laude'};
+const PHD = {title: 'PhD in Economics & Econometrics', org: 'University of St. Gallen (SEW)', when: 'Feb 2022 – Dec 2026', city: 'Zürich', note: 'Causal ML on Swiss unemployment data: from heterogeneous effects to targeting rules'};
+// primary activity at each moment (contiguous) + share of time on data science
+const periods = [
+  {a: m(2014, 9), b: m(2017, 9), v: 0, title: 'BSc Economics', org: 'University of Bologna', when: 'Sep 2014 – Jul 2017', city: 'Bologna'},
+  {a: m(2017, 9), b: m(2019, 5), v: .15, ...MSC},
+  {a: m(2019, 5), b: m(2019, 10), v: .70, title: 'Research assistant', org: 'University of Bologna', when: 'May – Sep 2019', city: 'Bologna', note: 'End-to-end ML pipelines on student records to predict and reduce dropout'},
+  {a: m(2019, 10), b: m(2020, 1), v: .15, ...MSC},
+  {a: m(2020, 1), b: m(2020, 4), v: .10, title: 'Teaching Intermediate Macroeconomics', org: 'Johns Hopkins SAIS', when: 'Jan – Mar 2020', city: 'Bologna'},
+  {a: m(2020, 4), b: m(2021, 4), v: .80, title: 'Trainee, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr 2020 – Mar 2021', city: 'Frankfurt', note: 'Automated validation and update pipelines for loan-level data (PySpark, SQL)'},
+  {a: m(2021, 4), b: m(2022, 1), v: .60, title: 'Research analyst, Monetary Policy Data Center', org: 'European Central Bank', when: 'Apr – Dec 2021', city: 'Frankfurt', note: 'Microdata quality, charts for Governing Council reports, research on loan guarantees'},
+  {a: m(2022, 1), b: m(2022, 3), v: .85, title: 'External consultant, Economics Dept.', org: 'OECD', when: 'Jan – Feb 2022', note: 'Text-analysis tool that classifies macro-policy abstracts'},
+  {a: m(2022, 3), b: m(2024, 6), v: .50, ...PHD},
+  {a: m(2024, 6), b: m(2024, 10), v: .50, title: 'PhD internship', org: 'EBRD', when: 'Jun – Sep 2024', city: 'London', note: 'Firm-level data on 1.8M firms; Transition Report on industrial policies'},
+  {a: m(2024, 10), b: m(2027, 1), v: .50, ...PHD},
+  {a: m(2027, 1), b: T1, v: .80, future: true, title: 'Data scientist', org: 'SWISS (Lufthansa Group)', when: 'from January 2027', city: 'Zürich', note: 'the next chapter'},
+];
+const studies = [
+  {a: m(2014, 9), b: m(2017, 8), label: 'BSc · Bologna'},
+  {a: m(2017, 9), b: m(2020, 1), label: 'MSc · Bologna'},
+  {a: m(2022, 2), b: m(2027, 1), label: 'PhD · St. Gallen'},
+];
+const jobs = [
+  {a: m(2019, 5), b: m(2019, 10), label: 'RA', dx: -4},
+  {a: m(2020, 1), b: m(2020, 4), label: 'SAIS', dx: 2},
+  {a: m(2020, 4), b: m(2022, 1), label: 'ECB'},
+  {a: m(2022, 1), b: m(2022, 3), label: 'OECD'},
+  {a: m(2024, 6), b: m(2024, 10), label: 'EBRD'},
+  {a: m(2027, 1), b: T1 - .05, label: 'SWISS', future: true},
+];
+const outputs = [
+  {t: m(2019, 8), type: 'project', title: 'ML pipeline predicting student dropout'},
+  {t: m(2020, 9), type: 'project', title: 'Automated validation pipelines for loan-level data'},
+  {t: m(2021, 7), type: 'project', title: 'Charts for ECB Governing Council reports & press conferences'},
+  {t: m(2021, 11), type: 'paper', title: 'ECB working paper: loan guarantees & credit-risk reallocation'},
+  {t: m(2022, 2), type: 'project', title: 'OECD policy-text classifier'},
+  {t: m(2024, 7), type: 'paper', title: 'Policy trees for treatment assignment (Algorithms, 2024)'},
+  {t: m(2024, 10), type: 'paper', title: 'Swiss active labour-market policies: causal ML (arXiv 2410.23322)'},
+  {t: m(2024, 11), type: 'paper', title: 'EBRD Transition Report: industrial policies & firms'},
+];
+const teaching = [
+  {course: 'Intermediate Macroeconomics (Master), Johns Hopkins SAIS', years: [2020], field: 'econ'},
+  {course: 'Predictive Econometrics (MSc)', years: [2023, 2024, 2025, 2026], field: 'ds'},
+  {course: 'Data Handling (BSc)', years: [2024, 2025, 2026], field: 'ds'},
+  {course: 'Microeconomics (BSc)', years: [2024], field: 'econ'},
+  {course: 'Econometrics (BSc)', years: [2026], field: 'econ'},
+];
+const R = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+// petal angle: 0 = straight up. Economics on the left, data science on the right, causal ML in the middle.
+const tools = [
+  {id: 'theory',  label: 'economic theory', field: 'econ', ang: -140, years: [...R(2014, 2020), 2024]},
+  {id: 'stata',   label: 'Stata',           field: 'econ', ang: -110, years: R(2020, 2026)},
+  {id: 'policy',  label: 'policy analysis', field: 'econ', ang: -80,  years: R(2021, 2026)},
+  {id: 'metrics', label: 'econometrics',    field: 'econ', ang: -50,  years: R(2015, 2026)},
+  {id: 'cml',     label: 'causal ML',       field: 'mix',  ang: 0,    years: R(2022, 2026)},
+  {id: 'ml',      label: 'machine learning',field: 'ds',   ang: 40,   years: [2019, ...R(2022, 2027)]},
+  {id: 'python',  label: 'Python',          field: 'ds',   ang: 62,   years: R(2020, 2027)},
+  {id: 'r',       label: 'R',               field: 'ds',   ang: 84,   years: R(2020, 2026)},
+  {id: 'sql',     label: 'SQL',             field: 'ds',   ang: 106,  years: [2020, 2021, 2027]},
+  {id: 'pyspark', label: 'PySpark',         field: 'ds',   ang: 128,  years: [2020, 2021]},
+  {id: 'text',    label: 'text analysis',   field: 'ds',   ang: 150,  years: [2022]},
+];
+const cities = {2014: 'Bologna', 2018: 'Amsterdam', 2020: 'Frankfurt', 2022: 'Zürich', 2024: 'London'};
+const YEARS = R(2014, 2027);
+const centre = y => y <= 2018 ? 'study' : (y === 2019 || (y >= 2022 && y <= 2026)) ? 'both' : 'work';
+
+// ================= helpers =================
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs) { const t = el('text', Object.assign({x, y}, attrs), parent); t.textContent = s; return t; }
+const f = n => n.toFixed(1);
+function smooth(p) {
+  let d = `M${f(p[0][0])},${f(p[0][1])}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`;
+  }
+  return d;
+}
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
+function wobble(svg, d, amp, step) {
+  const p = el('path', {d}, svg), L = p.getTotalLength(), a1 = rnd() * 6, a2 = rnd() * 6, pts = [];
+  for (let l = 0; ; l += step) {
+    const ll = Math.min(l, L), a = p.getPointAtLength(ll), b = p.getPointAtLength(Math.min(L, ll + .5)), c = p.getPointAtLength(Math.max(0, ll - .5));
+    let nx = -(b.y - c.y), ny = b.x - c.x; const n = Math.hypot(nx, ny) || 1;
+    const o = amp * (Math.sin(ll / 23 + a1) * .6 + Math.sin(ll / 7.3 + a2) * .4);
+    pts.push([a.x + nx / n * o, a.y + ny / n * o]);
+    if (ll === L) break;
+  }
+  p.remove(); return smooth(pts);
+}
+function mark(parent, type, cx, cy, s) {
+  if (type === 'paper') return el('circle', {cx, cy, r: 3.4 * s, fill: ECON, stroke: INK, 'stroke-width': .6}, parent);
+  const r = 4.2 * s;
+  return el('path', {d: `M${cx},${cy - r} L${cx + r},${cy} L${cx},${cy + r} L${cx - r},${cy} Z`, fill: DS, stroke: INK, 'stroke-width': .6}, parent);
+}
+function asterisk(parent, cx, cy, r) {
+  for (const a of [0, 60, 120]) {
+    const rad = a * Math.PI / 180, dx = Math.sin(rad) * r, dy = Math.cos(rad) * r;
+    el('line', {x1: cx - dx, y1: cy - dy, x2: cx + dx, y2: cy + dy, stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round'}, parent);
+  }
+}
+function showTip(tip, card, svg, vx, vy, html) {
+  tip.innerHTML = html;
+  const vb = svg.viewBox.baseVal, sr = svg.getBoundingClientRect(), cr = card.getBoundingClientRect(), k = sr.width / vb.width;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = sr.left - cr.left + vx * k + 16;
+  if (left + tw > cr.width - 8) left = sr.left - cr.left + vx * k - 16 - tw;
+  const top = Math.max(8, Math.min(sr.top - cr.top + vy * k, cr.height - th - 8));
+  tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.opacity = 1;
+}
+const hideTip = tip => { tip.style.opacity = 0; };
+const pct = v => Math.round(v * 100) + '%';
+
+// ================= sketch 1: back and forth, then both =================
+(function () {
+  const svg = document.getElementById('cross'), card = document.getElementById('card-cross'), tip = document.getElementById('tip-cross');
+  const top = 34, bot = 214, ys = v => bot - v * (bot - top);
+  const seg = periods.filter(p => !p.future), tA = seg[0].a, tB = seg[seg.length - 1].b;
+
+  // step function of time shares, softened like a pen going round corners
+  const vAt = t => (seg.find(p => t >= p.a && t < p.b) || seg[seg.length - 1]).v;
+  const dt = .01, raw = [];
+  for (let i = 0; tA + i * dt <= tB + 1e-9; i++) raw.push([tA + i * dt, vAt(tA + i * dt)]);
+  const sig = .03, K = Math.ceil(3 * sig / dt), w = [];
+  for (let k = -K; k <= K; k++) w.push(Math.exp(-.5 * (k * dt / sig) ** 2));
+  const sm = raw.map((r, i) => { let s = 0, ws = 0; for (let k = -K; k <= K; k++) { const j = i + k; if (j < 0 || j >= raw.length) continue; s += raw[j][1] * w[k + K]; ws += w[k + K]; } return [r[0], s / ws]; });
+  const line = 'M' + sm.map(([t, v]) => `${f(x(t))},${f(ys(v))}`).join(' L');
+
+  el('path', {d: `${line} L${x(tB)},${top} L${x(tA)},${top} Z`, fill: 'url(#hatch-econ)', filter: 'url(#rough)'}, svg);
+  el('path', {d: `${line} L${x(tB)},${bot} L${x(tA)},${bot} Z`, fill: 'url(#hatch-ds)', filter: 'url(#rough)'}, svg);
+  el('path', {d: `M${x(tA)},${bot} L${x(T1)},${bot}`, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .7, filter: 'url(#rough)'}, svg);
+  el('path', {d: `M${x(tA)},${ys(.5)} L${x(T1)},${ys(.5)}`, fill: 'none', stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '5 5', opacity: .45}, svg);
+  for (const [v, s] of [[0, '0%'], [.5, '50%'], [1, '100%']]) txt(svg, X0 - 7, ys(v) + 3.5, s, {class: 'sans', 'font-size': 10, 'text-anchor': 'end', fill: INK2});
+  for (let y = 2015; y <= 2027; y += 2) {
+    el('line', {x1: x(y), x2: x(y), y1: bot, y2: bot + 3, stroke: INK2, 'stroke-width': 1}, svg);
+    txt(svg, x(y), bot + 14, y, {class: 'sans', 'font-size': 10, 'text-anchor': 'middle', fill: INK2});
+  }
+
+  // the line, inked twice, then the dashed future
+  el('path', {d: wobble(svg, line, 1, 5), fill: 'none', stroke: INK, 'stroke-width': 2.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+  el('path', {d: wobble(svg, line, 1.3, 5), fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .35, transform: 'translate(1.3,-1.5)'}, svg);
+  el('path', {d: `M${x(tB)},${ys(.5)} C${x(tB + .4)},${ys(.5)} ${x(tB + .35)},${ys(.8)} ${x(T1 - .1)},${ys(.8)}`, fill: 'none', stroke: INK, 'stroke-width': 1.8, 'stroke-dasharray': '4 4', 'stroke-linecap': 'round', 'marker-end': 'url(#arrow)'}, svg);
+
+  // labels and story notes
+  txt(svg, 50, ys(.80), 'economics', {class: 'hand halo', 'font-size': 26, 'font-weight': 600, fill: ECON});
+  txt(svg, x(2023.9), ys(.10), 'data science', {class: 'hand halo', 'font-size': 26, 'font-weight': 600, fill: DS});
+  const note = (tx, ty, lines, anchor, from, to) => {
+    if (from) el('path', {d: `M${from[0]},${from[1]} Q${(from[0] + to[0]) / 2},${Math.min(from[1], to[1]) - 6} ${to[0]},${to[1]}`, fill: 'none', stroke: INK, 'stroke-width': 1.1, 'marker-end': 'url(#arrow)', filter: 'url(#rough)'}, svg);
+    lines.forEach((l, i) => txt(svg, tx, ty + i * 17, l, {class: 'hand halo', 'font-size': i ? 16 : 17, 'font-weight': i ? 400 : 600, 'text-anchor': anchor, fill: INK}));
+  };
+  note(x(2018.9), ys(.78), ['first ML pipeline', '(student dropout)'], 'end', [x(2018.95), ys(.76)], [x(2019.45), ys(.71)]);
+  note(x(2020.85), ys(.93), ['ECB: building data pipelines'], 'middle');
+  note(x(2022.35), ys(.40), ['PhD in causal machine learning:', 'economics and ML at once'], 'start');
+  note(x(T1) - 2, ys(.93), ['next: data scientist at SWISS'], 'end');
+
+  // outputs strip along the top + its key
+  const outs = outputs.map(o => ({...o, px: x(o.t)})).sort((a, b) => a.px - b.px);
+  for (let i = 1; i < outs.length; i++) outs[i].px = Math.max(outs[i].px, outs[i - 1].px + 10);
+  outs.forEach(o => mark(svg, o.type, o.px, 14, 1));
+  mark(svg, 'paper', 46, 14, 1); txt(svg, 53, 18.5, 'paper', {class: 'hand', 'font-size': 16, fill: INK});
+  mark(svg, 'project', 98, 14, 1); txt(svg, 106, 18.5, 'project', {class: 'hand', 'font-size': 16, fill: INK});
+
+  // two lanes: what I studied, where I worked
+  [['study', studies, bot + 32], ['work', jobs, bot + 66]].forEach(([name, items, yb]) => {
+    txt(svg, X0 - 7, yb + 4, name, {class: 'hand', 'font-size': 15, 'text-anchor': 'end', fill: INK2});
+    for (const it of items) {
+      const a = x(it.a) + 1.5, b = Math.max(x(it.b) - 1.5, a + 3);
+      el('path', {d: `M${a},${yb - 5} L${a},${yb} L${b},${yb} L${b},${yb - 5}`, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .75, 'stroke-dasharray': it.future ? '3 3' : null, filter: it.future ? null : 'url(#rough)'}, svg);
+      txt(svg, (a + b) / 2 + (it.dx || 0), yb + 16, it.label, {class: 'hand', 'font-size': 15, 'text-anchor': 'middle', fill: INK});
+    }
+  });
+
+  // hover / focus: one band per period
+  const band = el('rect', {y: top - 4, height: bot - top + 4, fill: INK, opacity: 0, rx: 2}, svg);
+  for (const p of periods) {
+    let a = x(p.a), wdt = x(p.b) - x(p.a);
+    if (wdt < 9) { a -= (9 - wdt) / 2; wdt = 9; }
+    const r = el('rect', {class: 'col', x: a, y: 4, width: wdt, height: bot - 4, fill: 'transparent', tabindex: 0, 'aria-label': `${p.title}, ${p.org}, ${p.when}: ${pct(p.v)} data science`}, svg);
+    const on = () => {
+      band.setAttribute('x', x(p.a)); band.setAttribute('width', Math.max(2, x(p.b) - x(p.a))); band.setAttribute('opacity', .07);
+      showTip(tip, card, svg, x(p.b), top, `<div class="yr">${p.title}</div><div class="ph">${p.org} · ${p.when}${p.city ? ' · ' + p.city : ''}</div>`
+        + `<div class="share"><b>${pct(p.v)}</b> data science${p.future ? ' <i>(my guess)</i>' : ''}</div>` + (p.note ? `<div class="muted">${p.note}</div>` : ''));
+    };
+    const off = () => { band.setAttribute('opacity', 0); hideTip(tip); };
+    r.addEventListener('mouseenter', on); r.addEventListener('focus', on);
+    r.addEventListener('mouseleave', off); r.addEventListener('blur', off);
+  }
+})();
+
+// ================= sketch 2: a garden of years =================
+function petal(parent, t, dashed) {
+  const g = el('g', {class: 'petal', 'data-tool': t.id, transform: `rotate(${t.ang})`}, parent);
+  const fill = dashed ? 'none' : t.field === 'econ' ? ECON : t.field === 'ds' ? DS : 'url(#split)';
+  const st = {stroke: INK, 'stroke-width': dashed ? 1.1 : .7, 'stroke-dasharray': dashed ? '2 2' : null, fill, 'fill-opacity': .9};
+  if (t.field === 'econ') el('ellipse', Object.assign({cx: 0, cy: -12, rx: 4.6, ry: 8.2}, st), g);
+  else if (t.field === 'ds') el('path', Object.assign({d: 'M0,-4 Q5.6,-12 0,-21.5 Q-5.6,-12 0,-4 Z'}, st), g);
+  else el('path', Object.assign({d: 'M0,-4 Q7,-13 0,-24 Q-7,-13 0,-4 Z'}, st), g);
+}
+function drawFlower(parent, rootX, rootY, s) {
+  const g = el('g', {transform: `translate(${rootX},${rootY})`}, parent);
+  const L = s.stemLen, dx = s.dx || 0, bend = s.bend || 0;
+  el('path', {d: `M0,0 Q${bend},${-L / 2} ${dx},${-L}`, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-dasharray': s.future ? '3 3' : null, filter: s.future ? null : 'url(#rough)'}, g);
+  const on = t => [2 * (1 - t) * t * bend + t * t * dx, -t * L];
+  s.papers.forEach((o, i) => { const [sx, sy] = on(.12 + i * .1); mark(g, 'paper', sx - 4.5, sy, .8); });
+  s.projects.forEach((o, i) => { const [sx, sy] = on(.12 + i * .1); mark(g, 'project', sx + 4.5, sy, .8); });
+  s.courses.forEach((c, i) => {
+    const [sx, sy] = on(.5 + i * .11), side = i % 2 ? -1 : 1;
+    el('path', {d: 'M0,0 Q6,-4.5 12,0 Q6,4.5 0,0 Z', transform: `translate(${sx},${sy}) rotate(${side > 0 ? -28 : 208})`,
+      fill: c.field === 'econ' ? ECON : DS, 'fill-opacity': .35, stroke: INK, 'stroke-width': .7}, g);
+  });
+  const head = el('g', {transform: `translate(${dx},${-L})`}, g);
+  const bloom = el('g', {class: 'bloom'}, head);
+  const petals = el('g', {filter: s.future ? null : 'url(#rough-s)'}, bloom);
+  s.tools.forEach(t => petal(petals, t, s.future));
+  const r = 4.2;
+  el('circle', {r, fill: s.centre === 'work' ? INK : PAPER, stroke: INK, 'stroke-width': 1.3}, bloom);
+  if (s.centre === 'both') el('path', {d: `M0,${-r} A${r},${r} 0 0 0 0,${r} Z`, fill: INK}, bloom);
+  if (s.city) {
+    asterisk(bloom, 0, -33, 4);
+    txt(bloom, 0, -42, s.city, {class: 'hand', 'font-size': 14, 'text-anchor': 'middle', fill: INK});
+  }
+  return g;
+}
+const inYear = (p, y) => p.a < y + 1 && p.b > y;
+function yearTip(y) {
+  const seen = new Set(), acts = [];
+  periods.filter(p => inYear(p, y)).forEach(p => { const k = p.title + p.org; if (!seen.has(k)) { seen.add(k); acts.push(`${p.title}, ${p.org}`); } });
+  const ts = tools.filter(t => t.years.includes(y));
+  const grp = fld => ts.filter(t => t.field === fld).map(t => t.label).join(', ');
+  const e = grp('econ'), c = grp('mix'), d = grp('ds');
+  const outs = outputs.filter(o => Math.floor(o.t) === y);
+  const cs = teaching.filter(t => t.years.includes(y));
+  return `<div class="yr">${y}${y === 2027 ? ' · next' : ''}</div><div class="ph">${acts.join('<br>')}${cities[y] ? `<br>moved to ${cities[y]}` : ''}</div>`
+    + `<div>${[e && `<span class="e">${e}</span>`, c && `<b>${c}</b>`, d && `<span class="d">${d}</span>`].filter(Boolean).join(' · ')}</div>`
+    + (cs.length ? `<div class="muted">taught: ${cs.map(t => t.course.replace(/,.*$/, '')).join('; ')}</div>` : '')
+    + (outs.length ? `<div class="muted">${outs.map(o => (o.type === 'paper' ? '● ' : '◆ ') + o.title).join('<br>')}</div>` : '');
+}
+(function () {
+  const svg = document.getElementById('garden'), card = document.getElementById('card-garden'), tip = document.getElementById('tip-garden');
+  const by = xx => 172 + 3.5 * Math.sin(xx / 37) + 1.8 * Math.sin(xx / 13);
+  const base = []; for (let xx = 30; xx <= 670; xx += 8) base.push([xx, by(xx)]);
+  el('path', {d: wobble(svg, smooth(base), .8, 6), fill: 'none', stroke: INK, 'stroke-width': 1.5, 'stroke-linecap': 'round'}, svg);
+  for (const y of YEARS) {
+    const rx = x(y + .5), ry = by(rx);
+    const spec = {
+      tools: tools.filter(t => t.years.includes(y)), centre: centre(y), city: cities[y], future: y === 2027,
+      papers: outputs.filter(o => Math.floor(o.t) === y && o.type === 'paper'),
+      projects: outputs.filter(o => Math.floor(o.t) === y && o.type === 'project'),
+      courses: teaching.filter(t => t.years.includes(y)),
+      stemLen: 108 + (rnd() - .5) * 10, dx: (rnd() - .5) * 6, bend: (rnd() - .5) * 10,
+    };
+    const g = drawFlower(svg, rx, ry, spec);
+    g.setAttribute('class', 'flower'); g.setAttribute('tabindex', 0);
+    g.setAttribute('aria-label', `${y}: ${spec.tools.map(t => t.label).join(', ')}`);
+    el('rect', {x: -21, y: -spec.stemLen - 50, width: 42, height: spec.stemLen + 56, fill: 'transparent'}, g);
+    const on = () => showTip(tip, card, svg, rx, 0, yearTip(y));
+    g.addEventListener('mouseenter', on); g.addEventListener('focus', on);
+    g.addEventListener('mouseleave', () => hideTip(tip)); g.addEventListener('blur', () => hideTip(tip));
+    txt(svg, rx, 194, y === 2027 ? '2027 →' : y, {class: 'sans', 'font-size': 9.5, 'text-anchor': 'middle', fill: INK2});
+  }
+
+  // how to read a flower
+  const key = document.getElementById('key');
+  const kg = el('g', {transform: 'translate(200,152) scale(1.9)'}, key);
+  const pick = ids => tools.filter(t => ids.includes(t.id));
+  drawFlower(kg, 0, 0, {tools: pick(['metrics', 'policy', 'cml', 'ml', 'python']), centre: 'both',
+    papers: [1], projects: [1], courses: [{field: 'ds'}], stemLen: 44, dx: 0, bend: -3});
+  const ann = (x1, y1, x2, y2, tx, ty, lines, anchor) => {
+    el('path', {d: `M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - 8} ${x2},${y2}`, fill: 'none', stroke: INK, 'stroke-width': 1, 'marker-end': 'url(#arrow)', filter: 'url(#rough)'}, key);
+    lines.forEach((l, i) => txt(key, tx, ty + i * 17, l, {class: 'hand', 'font-size': 17, 'text-anchor': anchor, fill: INK}));
+  };
+  ann(124, 44, 160, 60, 120, 38, ['economics', 'on the left'], 'end');
+  ann(254, 10, 206, 24, 258, 14, ['causal ML: where the two meet'], 'start');
+  ann(280, 66, 242, 66, 284, 64, ['data science on the right'], 'start');
+  ann(280, 106, 228, 100, 284, 110, ['a course I taught'], 'start');
+  ann(132, 140, 184, 140, 128, 144, ['papers'], 'end');
+  ann(280, 140, 216, 142, 284, 146, ['projects'], 'start');
+  ['centre: ○ studying ◐ both ● working', '✳ a new city', 'each tool keeps its place,', 'so you can follow it over the years', 'dashed = the next chapter']
+    .forEach((l, i) => txt(key, 452, 30 + i * 21, l, {class: 'hand', 'font-size': 18, fill: INK}));
+
+  // tool chips: hover/focus highlights that petal in every year
+  const chips = document.getElementById('chips');
+  tools.forEach((t, i) => {
+    if (i && t.field !== tools[i - 1].field) chips.appendChild(Object.assign(document.createElement('span'), {className: 'sep'}));
+    const b = document.createElement('button');
+    b.className = 'chip ' + t.field; b.textContent = t.label;
+    const on = () => { svg.classList.add('focusing'); svg.querySelectorAll('.petal').forEach(p => p.classList.toggle('on', p.dataset.tool === t.id)); };
+    const off = () => { svg.classList.remove('focusing'); svg.querySelectorAll('.petal.on').forEach(p => p.classList.remove('on')); };
+    b.addEventListener('mouseenter', on); b.addEventListener('focus', on);
+    b.addEventListener('mouseleave', off); b.addEventListener('blur', off);
+    chips.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
