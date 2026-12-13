@@ -110,8 +110,7 @@ a:hover, a:focus-visible { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid #2a2622; outline-offset: 3px; border-radius: 3px; }
 
 /* header */
-header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 0; }
-header.top .mono { font: 600 20px/1 var(--hand); }
+header.top { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 22px 0 0; }
 nav.menu { display: flex; gap: 18px; font: 14px/1 var(--sans); }
 nav.menu a { text-decoration: none; color: var(--ink-2); }
 nav.menu a:hover, nav.menu a:focus-visible { color: var(--ink); }
@@ -202,7 +201,6 @@ footer { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; paddi
 
 <div class="page">
   <header class="top">
-    <span class="mono">F. Mascolo</span>
     <nav class="menu" aria-label="Sections">
       <a href="#path">Path</a><a href="#skills">Skills</a><a href="#skills" data-open="ask">Research</a><a href="#skills" data-open="explain">Teaching</a><a href="#contact">Contact</a>
     </nav>
